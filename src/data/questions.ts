@@ -7,68 +7,92 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'B. Indonesia',
     blockColor: 'bg-[#3b8526]',
     accentHex: '#3b8526',
-    description: 'Teks Deskripsi, Teks Prosedur, Teks Rekon, Kosakata Serapan, dan Komunikasi Daring',
-    materiTitle: 'Materi Inti Wajib Paham: Bahasa Indonesia (Kurikulum Merdeka)',
+    description: 'Bab 1 Demi Keluarga (Teks Deskripsi), Bab 2 Buku-Buku Berbicara (Prosedur), Bab 3 Komunikasi Ujung Jari (Rekon)',
+    materiTitle: 'Materi Inti Wajib Paham: Bahasa Indonesia Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa Bahasa Indonesia SMP/MTs Kurikulum Merdeka — Kemendikbudristek (SIBI)',
-      url: 'https://buku.kemdikbud.go.id'
+      title: 'Buku Siswa Bahasa Indonesia SMP/MTs Kelas IX Edisi Revisi — Kemendikbudristek (SIBI)',
+      url: 'https://buku.kemendikdasmen.go.id/katalog/bahasa-indonesia-untuk-smpmts-kelas-ix-edisi-revisi'
     },
     materiSections: [
       {
-        title: 'Bab 1 · Teks Deskripsi & Kepaduan Paragraf',
-        summary: 'Teks deskripsi melukiskan objek nyata (tempat, suasana, keluarga, benda) secara indrawi agar pembaca seolah melihat atau merasakan langsung.',
+        title: 'Bab 1 · Demi Keluarga (Teks Deskripsi, Sudut Pandang, Kohesi & Koherensi)',
+        summary: 'Teks deskripsi melukiskan suasana keluarga, rumah, atau ruang nyata secara rinci indrawi sehingga pembaca seolah melihat atau merasakan langsung.',
         keyPoints: [
-          'Struktur Teks Deskripsi: Identifikasi (gambaran umum objek, nama, lokasi) → Deskripsi Bagian (rincian ruang/ciri fisik) → Simpulan/Kesan.',
-          'Jenis Deskripsi: Spasial (tata letak ruang), Objektif (fakta apa adanya), dan Subjektif (melibatkan kesan/emosi penulis).',
-          'Sudut Pandang: Orang pertama pelaku utama memakai kata ganti "aku/kami" sebagai tokoh sentral.',
-          'Kohesi vs Koherensi: Kohesi adalah kepaduan bentuk lahiriah (repetisi kata kunci, pronomina/kata ganti); Koherensi adalah kepaduan makna dan kelogisan antar-kalimat dalam satu gagasan pokok.'
+          'Konsep Keluarga & Teks "Yang Lebih Penting dari Aku": Keluarga besar mencakup ayah, ibu, anak, serta kerabat seperti kakek dan nenek. Sudut pandang orang pertama pelaku utama memakai kata ganti "aku/kami" sebagai tokoh utama.',
+          'Struktur Teks Deskripsi: Identifikasi (gambaran umum, nama, lokasi, tahun) → Deskripsi Bagian (rincian ruang/objek) → Simpulan/Kesan.',
+          'Jenis Deskripsi: Spasial (tata letak ruang, misal rak di sisi barat, meja di tengah), Objektif (fakta nyata), Subjektif (melibatkan kesan/perasaan penulis).',
+          'Kohesi vs Koherensi: Kohesi = kepaduan bentuk lahiriah (repetisi kata kunci & pronomina/kata ganti); Koherensi = kepaduan makna dan kelogisan gagasan (rusak jika ada kalimat menyimpang topik).',
+          'Kosakata Daerah & Infografik: Kata daerah ("sungkan", "guyub") menghidupkan nuansa lokal; menilai infografik dimulai dari kesesuaian judul dan kejelasan alur baca.'
         ],
         formulasOrRules: [
           'Konjungsi Subordinatif Tujuan: "agar", "supaya" (menghubungkan klausa bertingkat).',
-          'Konjungsi Antarkalimat: "Oleh karena itu,", "Namun,", "Dengan demikian," di awal kalimat WAJIB diikuti tanda koma (,).',
-          'Kosakata Daerah (sungkan, guyub) dipakai untuk menghidupkan nuansa lokal.'
+          'Konjungsi Antarkalimat: "Oleh karena itu,", "Namun,", "Dengan demikian," di awal kalimat WAJIB diikuti tanda koma (,).'
         ],
-        thinkingPattern: 'Jika soal menanyakan kepaduan bentuk kata (pengulangan/kata ganti) pilih KOHESI; jika ada kalimat melenceng topiknya berarti melanggar KOHERENSI.',
+        thinkingPattern: 'Jika soal menanyakan kepaduan bentuk kata (pengulangan kata/kata ganti "mereka") = KOHESI; jika ada kalimat melenceng topik = melanggar KOHERENSI.',
         sources: [
-          { title: 'SIBI Buku Teks Bahasa Indonesia Kemendikbudristek', url: 'https://buku.kemdikbud.go.id' },
-          { title: 'EYD V — Penggunaan Tanda Koma Konjungsi Antarkalimat', url: 'https://ejaan.kemdikbud.go.id' }
+          {
+            title: 'Buku Bahasa Indonesia Kelas IX Edisi Revisi — SIBI Kemendikdasmen',
+            url: 'https://buku.kemendikdasmen.go.id/katalog/bahasa-indonesia-untuk-smpmts-kelas-ix-edisi-revisi'
+          },
+          {
+            title: 'Kompas Skola — Mengenal Teks Deskripsi: Pengertian, Struktur, & Ciri',
+            url: 'https://www.kompas.com/skola/read/2026/09/21/230000769/mengenal-teks-deskripsi-lengkap-dengan-pengertian-struktur-ciri-ciri-dan?page=all'
+          },
+          {
+            title: 'EYD V Kemendikbud — Tanda Koma Konjungsi Antarkalimat',
+            url: 'https://ejaan.kemdikbud.go.id'
+          }
         ]
       },
       {
-        title: 'Bab 2 · Teks Prosedur, Wawancara, & Kata Serapan',
-        summary: 'Mengubah cerita/pengalaman menjadi panduan langkah kerja berurutan, menyusun wawancara ADiKSiMBa, serta memahami penyerapan kosakata asing.',
+        title: 'Bab 2 · Buku-Buku Berbicara (Teks Prosedur, Kata Serapan, Wawancara, & Esai)',
+        summary: 'Mengubah kutipan cerpen menjadi panduan teks prosedur, memahami penyerapan kosakata asing, serta menyusun wawancara dan esai singkat.',
         keyPoints: [
-          'Struktur Teks Prosedur: Tujuan → Alat & Bahan → Langkah-langkah Kronologis → Penegasan Ulang.',
-          'Ciri Kebahasaan Prosedur: Kalimat imperatif/perintah ("Catatlah!"), keterangan cara ("dengan rapi"), dan konjungsi temporal ("selanjutnya", "kemudian").',
-          'Tahapan Wawancara: Persiapan (menyusun daftar pertanyaan ADiKSiMBa & membuat janji) → Pelaksanaan → Penyusunan Laporan (memuat Hasil Wawancara berupa transkrip/narasi jawaban narasumber).',
+          'Mengubah Cerpen ke Teks Prosedur: Mengubah kalimat naratif cerita menjadi kalimat perintah (imperatif) yang berurutan logis.',
+          'Struktur & Kebahasaan Prosedur: Tujuan → Alat & Bahan (daftar perlengkapan) → Langkah-langkah Kronologis (konjungsi temporal: "selanjutnya", "kemudian") → Penegasan Ulang. Kalimat imperatif ("Catatlah!") + keterangan cara ("dengan rapi").',
+          'Tahapan Wawancara: Persiapan (menyusun daftar pertanyaan ADiKSiMBa & membuat janji temu) → Pelaksanaan → Penyusunan Laporan (memuat Hasil Wawancara berupa transkrip/narasi jawaban narasumber).',
           'Esai Singkat: Bagian pendahuluan wajib memuat latar belakang masalah dan TESIS (pernyataan sikap/gagasan utama penulis).'
         ],
         formulasOrRules: [
           'Adopsi: Diserap utuh tanpa ubah ejaan (museum, radio, internet, video).',
           'Adaptasi: Disesuaikan ejaan/pelafalannya (literacy → literasi, organization → organisasi).',
-          'Pungutan / Terjemahan Konsep: Diubah ke padanan kata Indonesia (download → unduh, upload → unggah, online → daring).'
+          'Pungutan / Terjemahan Konsep: Dialihkan ke padanan konsep Indonesia (download → unduh, upload → unggah, online → daring).'
         ],
-        thinkingPattern: 'Cek kata asalnya: ejaan sama persis = Adopsi; bunyi mirip tapi ejaan disesuaikan = Adaptasi; berganti kata baru berbahasa Indonesia = Terjemahan/Pungutan.',
+        thinkingPattern: 'Cek bentuk kata serapan: ejaan sama persis = Adopsi; bunyi mirip ejaan diubah = Adaptasi; berganti kata baru bahasa Indonesia = Pungutan/Terjemahan.',
         sources: [
-          { title: 'KBBI Daring Kemendikbudristek', url: 'https://kbbi.kemdikbud.go.id' }
+          {
+            title: 'KBBI Daring Kemendikbudristek — Definisi Kosakata & Internet',
+            url: 'https://kbbi.kemdikbud.go.id'
+          },
+          {
+            title: 'Buku Bahasa Indonesia Kelas IX Bab 2 — SIBI Kemendikdasmen',
+            url: 'https://buku.kemendikdasmen.go.id/katalog/bahasa-indonesia-untuk-smpmts-kelas-ix-edisi-revisi'
+          }
         ]
       },
       {
-        title: 'Bab 3 · Teks Rekon, Fakta-Opini-Asumsi, & Netiket',
-        summary: 'Teks rekon menceritakan kembali peristiwa masa lalu secara kronologis, melatih pembedaan fakta vs opini vs asumsi, serta etika digital.',
+        title: 'Bab 3 · Komunikasi Ujung Jari (Teks Rekon, Fakta-Opini-Asumsi, & Netiket)',
+        summary: 'Menceritakan kembali peristiwa masa lalu secara kronologis, membedakan fakta-opini-asumsi, dan menerapkan etika komunikasi digital.',
         keyPoints: [
-          'Jenis Teks Rekon: Rekon Pribadi (pengalaman langsung penulis), Rekon Faktual (sejarah/arsip nyata seperti penemuan telepon), dan Rekon Imajinatif.',
-          'Struktur Teks Rekon: Orientasi (tokoh, waktu, tempat) → Urutan Peristiwa (kronologis + keterangan waktu lampau) → Reorientasi (komentar/kesan penutup yang sifatnya OPSIONAL).',
-          'Netiket & Surat Pembaca: Saring sebelum sharing (verifikasi sumber sebelum meneruskan pesan berantai). Surat pembaca ditulis lugas, bahasa baku, santun, dan beridentitas jelas.'
+          'Definisi Internet (KBBI) & Jenis Teks Rekon: Internet = jaringan komunikasi elektronik penghubung komputer. Rekon Pribadi = pengalaman langsung penulis; Rekon Faktual = catatan peristiwa nyata/sejarah (misal penemuan telepon 1876).',
+          'Struktur Teks Rekon: Orientasi (pengenalan tokoh, waktu, tempat) → Urutan Peristiwa (kronologis + keterangan waktu lampau seperti "Pada tahun 1990-an") → Reorientasi (kesan/komentar penutup yang bersifat OPSIONAL).',
+          'Netiket & Surat Pembaca: Saring sebelum sharing (verifikasi sumber sebelum meneruskan pesan berantai). Surat pembaca harus lugas, bahasa baku, santun, dan beridentitas pengirim jelas.'
         ],
         formulasOrRules: [
-          'Fakta: Peristiwa nyata terverifikasi/data sejarah ("pada abad ke-19").',
+          'Fakta: Peristiwa/data nyata terverifikasi ("pada abad ke-19").',
           'Opini: Pendapat subjektif ("Menurut saya...").',
           'Asumsi: Dugaan belum terbukti ("mungkin", "barangkali", "sepertinya", "diperkirakan").'
         ],
-        thinkingPattern: 'Cari kata penanda! "Menurut saya" = Opini; "Sepertinya/Mungkin/Diperkirakan" = Asumsi; Data/tahun/kejadian nyata = Fakta.',
+        thinkingPattern: 'Cari kata penanda! "Menurut saya" = Opini; "Sepertinya/Mungkin/Diperkirakan" = Asumsi; Tahun/sejarah nyata = Fakta.',
         sources: [
-          { title: 'Portal Literasi Digital Siberkreasi Kominfo', url: 'https://literasidigital.id' }
+          {
+            title: 'Kompas Skola — Teks Rekon: Pengertian, Struktur, dan Fungsinya',
+            url: 'https://www.kompas.com/skola/read/2023/03/03/110000369/teks-rekon--pengertian-struktur-dan-fungsinya'
+          },
+          {
+            title: 'Ruangguru — Pengertian, Jenis, & Struktur Teks Rekon Kelas 9',
+            url: 'https://www.ruangguru.com/blog/teks-rekon'
+          }
         ]
       }
     ]
@@ -79,34 +103,36 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'B. Inggris',
     blockColor: 'bg-[#0284c7]',
     accentHex: '#0284c7',
-    description: 'Narrative Text, Simple Past, Opinions, Indirect Speech, Descriptive Text & Present Perfect',
-    materiTitle: 'Materi Inti Wajib Paham: English for Nusantara (Kurikulum Merdeka)',
+    description: 'Narrative Text & Simple Past, Opinions, Indirect Speech, Descriptive Text (Lusi Island) & Present Perfect',
+    materiTitle: 'Materi Inti Wajib Paham: English for Nusantara Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa English for Nusantara SMP/MTs — Kemendikbudristek',
-      url: 'https://buku.kemdikbud.go.id'
+      title: 'Buku Panduan & Materi English for Nusantara SMP/MTs Kelas IX — Kemendikbudristek',
+      url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Inggris_BG_KLS_IX.pdf'
     },
     materiSections: [
       {
-        title: 'Chapter 1 · Narrative Text & Simple Past Tense',
-        summary: 'Narrative texts tell imaginative stories or legends (such as the origin of Sidoarjo or folktales) to entertain and convey moral lessons.',
+        title: 'Chapter 1 · Narrative Text, Simple Past Tense, & Expressing Opinions',
+        summary: 'Narrative texts tell legends or folktales (such as the origin of Sidoarjo and Ken Arok) using Simple Past Tense, saying/thinking verbs, and opinion expressions.',
         keyPoints: [
-          'Generic Structure: Orientation (characters, time, setting) → Complication (conflict rises to climax) → Resolution (problem solved) → Re-orientation (moral lesson).',
-          'Types of Stories: Legend explains the origin of a place/name; Fable features talking animals.',
-          'Saying & Thinking Verbs: said, told, asked, thought, promised (distinct from action verbs like walked/swam).',
-          'Expressing Opinion & Doubt: "From my point of view..." (opinion), "I couldn\'t agree more!" (strong agreement), "I\'m afraid I have to disagree" (polite disagreement), "It\'s hard to say / Maybe..." (doubt/uncertainty).'
+          'Generic Structure: Orientation (characters, time, setting) → Complication (conflict rises to climax) → Resolution (problem solved) → Re-orientation (moral lesson). Legend = explains origin of a place/name.',
+          'Saying & Thinking Verbs: said, told, asked, thought, promised (distinct from action verbs like walked, swam, jumped).',
+          'Giving Opinion & Responses: "From my point of view..." (opinion), "I couldn\'t agree more!" (strong agreement), "I\'m afraid I have to disagree" (polite disagreement), "It\'s hard to say / Maybe..." (doubt/uncertainty).'
         ],
         formulasOrRules: [
           'Simple Past Verbal: (+) S + V2 (swim → swam) | (-) S + did not + V1 (did not build) | (?) Did + S + V1?',
           'Simple Past Nominal: S + was (singular: I/he/she/the hero) / were (plural: you/we/they/the villagers).'
         ],
-        thinkingPattern: 'In negative Simple Past ("did not ..."), NEVER use V2! Always return to V1 ("did not build", not "did not built").',
+        thinkingPattern: 'In negative Simple Past ("did not ..."), NEVER keep V2! Always return to V1 ("did not build", not "did not built").',
         sources: [
-          { title: 'English for Nusantara — SIBI Kemendikbudristek', url: 'https://buku.kemdikbud.go.id' }
+          {
+            title: 'English for Nusantara Kelas IX PDF — Kemendikbudristek',
+            url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Inggris_BG_KLS_IX.pdf'
+          }
         ]
       },
       {
         title: 'Chapter 2 · Direct & Indirect (Reported) Speech',
-        summary: 'Reporting what someone said without quoting exact words requires backshifting tenses, pronouns, and time expressions.',
+        summary: 'Reporting statements, imperatives, and Yes/No questions by backshifting tenses, pronouns, and time expressions.',
         keyPoints: [
           'Statement Backshift: Simple Present ("live") → Simple Past ("lived"); Future ("will") → ("would").',
           'Pronoun & Time Shift: "I" matches speaker ("he/she"); "tomorrow" → "the next day"; "yesterday" → "the day before".',
@@ -114,31 +140,36 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
           'Yes/No Question (Past): "Did you finish...?" → asked + if/whether + S + had + V3 ("had finished").'
         ],
         formulasOrRules: [
-          'Direct Present → Indirect Past (V1 → V2)',
-          'Direct "will" → Indirect "would"',
+          'Direct Present → Indirect Past (V1 → V2) | Direct "will" → Indirect "would"',
           'Direct "Don\'t + V1" → Indirect "told [obj] not to + V1"'
         ],
-        thinkingPattern: 'Always check 3 changes in Indirect Speech: 1) Pronoun, 2) Tense backshift, 3) Time word (tomorrow → next day).',
+        thinkingPattern: 'Always verify 3 shifts in Indirect Speech: 1) Pronoun, 2) Tense backshift, 3) Time expression (tomorrow → the next day).',
         sources: [
-          { title: 'British Council LearnEnglish — Reported Speech', url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/reported-speech-statements' }
+          {
+            title: 'British Council LearnEnglish — Reported Speech Statements',
+            url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/reported-speech-statements'
+          }
         ]
       },
       {
-        title: 'Chapter 3 · Descriptive Text & Present Perfect Tense',
-        summary: 'Describing specific places (like Lusi Island) using Simple Present Tense, and expressing experiences/duration (Reog Cemandi) with Present Perfect Tense.',
+        title: 'Chapter 3 · Descriptive Text (Lusi Island) & Present Perfect Tense (Reog Cemandi)',
+        summary: 'Describing specific places using Simple Present Tense and expressing cultural experiences/duration with Present Perfect Tense.',
         keyPoints: [
-          'Descriptive Structure: Identification (name & location) → Description (specific parts, flora/fauna, attractions). Uses Simple Present Tense (singular subject + V1+s, plural subject + V1) & linking verbs + adjectives ("is lush and peaceful").',
-          'Present Perfect Function: Actions/experiences in the past without specific time, or continuing from past to present.',
-          'Simple Past vs Present Perfect: Specific past time ("last Sunday") = Simple Past; Unspecified experience ("three times", "ever", "never") = Present Perfect.'
+          'Descriptive Text: Social function = describe a specific place (e.g., Lusi Island). Structure: Identification (name & location) → Description (specific parts, flora/fauna, attractions). Uses Simple Present Tense (singular + V1+s, plural + V1) and linking verbs + adjectives ("is lush and peaceful").',
+          'Simple Present Question: "Does the boat trip...?" → "Yes, it does."',
+          'Simple Past vs Present Perfect: Specific past time ("last Sunday") = Simple Past; Unspecified experience/count ("three times", "ever", "never", "already") = Present Perfect.'
         ],
         formulasOrRules: [
-          'Present Perfect: S + have (I/you/we/they) / has (he/she/it/Nadia) + V3 (Past Participle: sing-sung, win-won, wear-worn, write-written, go-gone).',
-          'Negative: S + have/has + not + V3 ... yet (place "yet" at the end of negative/question sentences).',
-          'FOR = total duration ("for 50 years") | SINCE = starting point ("since early this morning").'
+          'Present Perfect: S + have (I/you/we/they) / has (he/she/it/Nadia) + V3 (sing–sung, win–won, wear–worn, write–written, go–gone).',
+          'Negative + "yet": S + have/has + not + V3 ... yet (place "yet" at end).',
+          'FOR = duration ("for 50 years") | SINCE = starting point ("since early this morning").'
         ],
-        thinkingPattern: 'See a specific past time like "yesterday/last Sunday"? Pick Simple Past (V2). See "for/since/ever/never/yet" or count of experience? Pick Present Perfect (have/has + V3).',
+        thinkingPattern: 'See specific past time ("last Sunday")? Use Simple Past (V2). See "for/since/ever/never/yet/three times"? Use Present Perfect (have/has + V3).',
         sources: [
-          { title: 'British Council — Present Perfect vs Past Simple', url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/present-perfect' }
+          {
+            title: 'British Council LearnEnglish — Present Perfect Grammar',
+            url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/present-perfect'
+          }
         ]
       }
     ]
@@ -149,65 +180,73 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'B. Jawa',
     blockColor: 'bg-[#b45309]',
     accentHex: '#b45309',
-    description: 'Upacara Adat Mantu, Macapat Dhandhanggula, Cangkriman, Aksara Jawa, & Wayang Ramayana',
-    materiTitle: 'Materi Inti Wajib Paham: Bahasa Jawa / Mulok Jawa Timur',
+    description: 'Upacara Adat Mantu, Macapat Dhandhanggula, Cangkriman, Aksara Swara-Rekan-Murda, & Wayang Ramayana',
+    materiTitle: 'Materi Inti Wajib Paham: Bahasa Jawa Kelas IX (Kirtya Basa Jatim)',
     textbookReference: {
-      title: 'Kirtya Basa / Sastri Basa Jawa Timur — Dinas Pendidikan Prov. Jawa Timur',
-      url: 'https://dindik.jatimprov.go.id'
+      title: 'Kirtya Basa Kelas IX & Koleksi Aksara Jawa Lanjutan — BBGTK Kemendikdasmen',
+      url: 'https://galerimedia.bbgtkjateng.org/koleksi-media/aksara-jawa-lanjutan-penggunaan-aksara-murda-aksara-rekan-atau-aksara-swara'
     },
     materiSections: [
       {
         title: 'Wulangan 1 · Upacara Adat Penganten Jawa',
-        summary: 'Tata cara mantu adat Jawa ngemu pralambang donga lan pitutur luhur tumrap penganten sarimbit.',
+        summary: 'Struktur teks dheskripsi upacara adat mantu sarta pralambang filosofis ubarampe lan urutaning prosesi penganten Jawa.',
         keyPoints: [
-          'Struktur Teks Dheskripsi: Idhentifikasi (ngenali upacara) → Dheskripsi Bagean (ngrinci ubarampe tarub/prosesi) → Dudutan.',
-          'Ubarampe Pasang Tarub: Tebu wulung/Arjuna sepasang = antebing kalbu (mantep atine); Gedhang raja setandhan = watak luhur mulya kaya raja.',
-          'Urutan Prosesi: Midodareni (wengi sadurunge ijab, calon penganten putri dipingit) → Wiji Dadi (penganten kakung ngidak endhog, putri mijiki sikile) → Kacar-kucur / Tampa Kaya (maringake dhuwit receh, beras kuning minangka tanggung jawab nafkah) → Lungguh ing Krobongan (senthong tengah).'
+          'Struktur Teks Dheskripsi: Idhentifikasi (ngenali jeneng upacara) → Dheskripsi Bagean (ngrinci ubarampe tarub & prosesi) → Dudutan.',
+          'Ubarampe Pasang Tarub: Tebu Wulung / Arjuna sepasang = antebing kalbu (mantep atine); Gedhang Raja setandhan = watak luhur mulya kaya raja.',
+          'Prosesi Mantu: Midodareni (wengi sadurunge ijab, calon penganten putri dipingit) → Wiji Dadi (ngidak endhog banjur mijiki sikile kakung) → Kacar-kucur / Tampa Kaya (maringake dhuwit receh, beras kuning minangka nafkah garwa) → Krobongan (senthong tengah pajangan penganten).'
         ],
         formulasOrRules: [
           'Tebu Wulung = Antebing Kalbu | Gedhang Raja = Watak Luhur',
-          'Wiji Dadi = Ngidak Endhog | Kacar-kucur = Nafkah Garwa'
+          'Wiji Dadi = Ngidak Endhog | Kacar-kucur = Tanggung Jawab Nafkah'
         ],
-        thinkingPattern: 'Eling-eling kata kuncine: ngidak endhog = Wiji Dadi; ngiling dhuwit/beras = Kacar-kucur; wengi sadurunge ijab = Midodareni.',
+        thinkingPattern: 'Elingi ciri saben prosesi: ngidak endhog = Wiji Dadi; ngiling dhuwit/beras = Kacar-kucur; wengi sadurunge ijab = Midodareni.',
         sources: [
-          { title: 'Portal Budaya & Sastra Jawa Kemdikbud', url: 'https://kebudayaan.kemdikbud.go.id' }
+          {
+            title: 'Portal Sastra & Budaya Jawa — Sastra.org',
+            url: 'https://www.sastra.org'
+          }
         ]
       },
       {
-        title: 'Wulangan 2 · Tembang Dhandhanggula & Cangkriman',
-        summary: 'Sinau paugeran tembang macapat Dhandhanggula, piwulang Serat Tripama, lan batangan cangkriman.',
+        title: 'Wulangan 2 · Tembang Dhandhanggula, Serat Tripama, & Cangkriman',
+        summary: 'Paugeran tembang macapat Dhandhanggula, piwulang Tri Prakara Patih Suwanda ing Serat Tripama, sandi asma, lan cangkriman.',
         keyPoints: [
-          'Tembang Dhandhanggula: Watake luwes, resep, manis. Dumadi saka 10 gatra saben sapada.',
-          'Serat Tripama (KGPAA Mangkunegara IV): Patih Suwanda nduweni watak Tri Prakara: Guna (pinter/mumpuni), Kaya (sugih pengalaman/bandha), Purun (wani mbela negara).',
-          'Sandi Asma: Jeneng pangripta sing disamarake ing wiwitan gatra/pedhotan wanda. Nggancarake tembang diwiwiti kanthi negesi tembung angel (kawi).',
+          'Tembang Dhandhanggula: Watake luwes, resep, manis. Dumadi saka 10 gatra saben sapada. Nggancarake (parafrase) tembang diwiwiti kanthi negesi tembung angel/kawi.',
+          'Serat Tripama (KGPAA Mangkunegara IV): Patih Suwanda nduweni watak Tri Prakara: Guna (pinter/mumpuni olah kaprajuritan), Kaya (sugih pengalaman/bandha), Purun (wani/kendel mbela negara).',
+          'Sandi Asma: Jeneng pangripta sing disamarake ing wiwitan gatra/pedhotan wanda.',
           'Cangkriman Wancahan & Pepindhan: Pakboletus (tapak kebo lelene satus), Burnaskopen (bubur panas kokopen), Sega sekepel dirubung tinggi (salak), Pitik walik saba kebon (nanas).'
         ],
         formulasOrRules: [
           'Guru Wilangan & Guru Lagu Dhandhanggula (10 gatra): 10i, 10a, 8e, 7u, 9i, 7a, 6u, 8a, 12i, 7a'
         ],
-        thinkingPattern: 'Apalake 10 gatra Dhandhanggula wiwit "10i, 10a, 8e, 7u..." lan tegese Tri Prakara: Guna = pinter, Kaya = mumpuni/sugih, Purun = kendel/wani.',
+        thinkingPattern: 'Apalake urutane Dhandhanggula: 10i, 10a, 8e, 7u, 9i, 7a, 6u, 8a, 12i, 7a. Guna tegese pinter/mumpuni.',
         sources: [
-          { title: 'Sastra Jawa Digital — Serat Tripama', url: 'https://www.sastra.org' }
+          {
+            title: 'Arsip Digital Serat Tripama — Sastra.org',
+            url: 'https://www.sastra.org'
+          }
         ]
       },
       {
-        title: 'Wulangan 3 · Aksara Jawa Khusus, Wayang Ramayana, & Krama Alus',
-        summary: 'Aturan aksara Swara, Rekan, Murda, Angka Jawa, sarta paraga utama Ramayana lan unggah-ungguh basa.',
+        title: 'Wulangan 3 · Aksara Jawa Lanjutan (Swara, Rekan, Murda, Angka) & Ramayana',
+        summary: 'Kaidah panulisan aksara khusus Kelas IX, angka Jawa, paraga wayang Ramayana, sarta unggah-ungguh basa krama alus.',
         keyPoints: [
-          'Aksara Swara (5: ꦄ A, ꦆ I, ꦈ U, ꦌ E, ꦎ O): Kanggo tembung manca/sasi (Agustus, Oktober); ora kena dadi pasangan lan ora kena sandhangan swara.',
-          'Aksara Rekan (5 nganggo cecak telu ing dhuwure): Kanggo serapan Arab (zakat = ꦗ꦳ꦏꦠ꧀, fitrah = ꦥ꦳ꦶꦠꦿꦃ).',
-          'Aksara Murda (8: Na, Ka, Ta, Sa, Pa, Nya, Ga, Ba): Kanggo pakurmatan kutha/gelar, cukup ditulis SIJI ing ngarep dhewe (Surabaya = ꦯꦸꦫꦧꦪ).',
-          'Angka Jawa: Wajib diapit Pada Pangkat (꧇). Tuladha: ꧇꧑꧗꧇ ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀ ꧇꧑꧙꧔꧕꧇ = 17 Agustus 1945.',
-          'Wayang Ramayana (Empu Walmiki): Raden Kumbakarna (satriya Alengka sing mbela tanah kelairan), Raden Gunawan Wibisana (jujur wicaksana mihak Prabu Rama), Anoman/Senggana (kethek putih duta menyang Taman Argasoka).',
-          'Basa Krama Alus/Inggil: lunga → tindak, teka → rawuh, mangan → dhahar, ngomong → dhawuh.'
+          'Aksara Swara (5: ꦄ A, ꦆ I, ꦈ U, ꦌ E, ꦎ O): Kanggo tembung manca/sasi (Agustus = ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀, Oktober = ꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ); ora kena dadi pasangan lan ora kena sandhangan swara.',
+          'Aksara Rekan (5 nganggo cecak telu): Kanggo serapan Arab (zakat = ꦗ꦳ꦏꦠ꧀, fitrah = ꦥ꦳ꦶꦠꦿꦃ).',
+          'Aksara Murda (8: Na, Ka, Ta, Sa, Pa, Nya, Ga, Ba): Kanggo pakurmatan kutha/gelar, cukup ditulis SIJI ing ngarep dhewe (Surabaya = ꦯꦸꦫꦧꦪ, Sidoarjo = ꦯꦶꦢꦺꦴꦲꦂꦗ).',
+          'Angka Jawa: Wajib diapit Pada Pangkat (꧇). Tuladha: ꦠꦁꦒꦭ꧀꧇꧑꧗꧇ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀꧇꧑꧙꧔꧕꧇ = Tanggal 17 Agustus 1945.',
+          'Wayang Ramayana (Empu Walmiki): Raden Kumbakarna (satriya Alengka mbela tanah kelairan), Raden Gunawan Wibisana (jujur wicaksana mihak Prabu Rama), Anoman/Senggana (kethek putih duta menyang Taman Argasoka). Basa Krama Alus: lunga → tindak, teka → rawuh, mangan → dhahar, ngomong → dhawuh.'
         ],
         formulasOrRules: [
-          'Swara = A I U E O (tanpa sandhangan) | Rekan = cecak 3 (zakat/fitrah)',
+          'Swara = tanpa sandhangan | Rekan = cecak 3 (zakat/fitrah)',
           'Murda = 1 wae ing ngarep | Angka = diapit Pada Pangkat (꧇...꧇)'
         ],
-        thinkingPattern: 'Yen ana cecak telu ing dhuwur aksara = Aksara Rekan; yen diapit titik loro ganda (꧇) = Angka Jawa; yen maca Ramayana, elingi Walmiki (dudu Wiyasa/Mahabharata).',
+        thinkingPattern: 'Ciri cepet maca aksara Jawa: cecak telu = Rekan; diapit titik loro ganda (꧇) = Angka Jawa; pujangga Ramayana = Empu Walmiki.',
         sources: [
-          { title: 'Pedoman Penulisan Aksara Jawa Kongres Bahasa Jawa', url: 'https://badanbahasa.kemdikbud.go.id' }
+          {
+            title: 'BBGTK Kemendikdasmen — Aksara Jawa Lanjutan: Swara, Rekan, & Murda',
+            url: 'https://galerimedia.bbgtkjateng.org/koleksi-media/aksara-jawa-lanjutan-penggunaan-aksara-murda-aksara-rekan-atau-aksara-swara'
+          }
         ]
       }
     ]
@@ -218,63 +257,72 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'Informatika',
     blockColor: 'bg-[#4338ca]',
     accentHex: '#4338ca',
-    description: 'Berpikir Komputasional, Tree & Graph, Logika Boolean, Integrasi Office, Blog/Vlog, & Keamanan Siber',
-    materiTitle: 'Materi Inti Wajib Paham: Informatika Fase D (Kurikulum Merdeka)',
+    description: 'Bangunan Informatika Kelas IX, Tree & Graph, Logika Boolean, Integrasi Office, Blog/Vlog, & Keamanan Siber',
+    materiTitle: 'Materi Inti Wajib Paham: Informatika Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa Informatika SMP/MTs Kelas IX — Kemendikbudristek (SIBI)',
-      url: 'https://buku.kemdikbud.go.id'
+      title: 'Buku Siswa Informatika SMP/MTs Kelas IX Edisi Revisi — Kemendikbudristek (SIBI)',
+      url: 'https://buku.kemendikdasmen.go.id/katalog/informatika-untuk-smpmts-kelas-ix-edisi-revisi'
     },
     materiSections: [
       {
-        title: 'Bab 1 · Bangunan Informatika, Tree/Graph, & Logika Boolean',
-        summary: 'Berpikir Komputasional menjadi fondasi utama seluruh pilar Informatika, memadukan seluruh elemen di kelas IX untuk memecahkan masalah nyata.',
+        title: 'Bab 1 & 2 · Bangunan Informatika, Berpikir Komputasional (Tree, Graph, Boolean)',
+        summary: 'Berpikir Komputasional menjadi fondasi utama Bangunan Informatika kelas IX yang memadukan seluruh elemen untuk memecahkan masalah nyata.',
         keyPoints: [
-          'Struktur Data Pohon (Tree): Hierarkis tanpa siklus (acyclic). Simpul paling atas = Root, simpul paling bawah tanpa anak = Leaf (daun).',
-          'Struktur Data Graf (Graph): Bebas arah/berarah dan boleh membentuk siklus (cycle). Persimpangan = Vertex, ruas jalan berbobot jarak = Edge (contoh: Google Maps).',
-          'Profil Pelajar Pancasila: Kerja tim yang adil dan menghargai perbedaan = Bergotong Royong & Berkebinekaan Global.'
+          'Fokus Kelas IX & Profil Pelajar Pancasila: Memadukan seluruh elemen informatika untuk memecahkan masalah. Kerja tim yang adil dan menghargai perbedaan = Bergotong Royong & Berkebinekaan Global.',
+          'Struktur Data Pohon (Tree): Hierarkis tanpa siklus (acyclic). Simpul paling atas = Root, simpul ujung tanpa anak = Leaf (daun).',
+          'Struktur Data Graf (Graph): Bebas arah/berarah dan boleh membentuk siklus (cycle). Persimpangan jalan = Vertex, ruas jalan berbobot jarak = Edge (contoh: Google Maps).'
         ],
         formulasOrRules: [
-          'AND: TRUE hanya jika KEDUA masukan TRUE.',
-          'OR: TRUE jika SALAH SATU masukan TRUE.',
-          'NOT: Membalik nilai (NOT SALAH = BENAR). Contoh: (BENAR AND SALAH) OR (NOT SALAH) = SALAH OR BENAR = BENAR.'
+          'AND: TRUE hanya jika KEDUA masukan TRUE (pintu lab: kartu valid AND PIN benar).',
+          'OR: TRUE jika SALAH SATU TRUE | NOT: Membalik nilai.',
+          'Jika P = BENAR dan Q = SALAH, maka (P AND Q) OR (NOT Q) = SALAH OR BENAR = BENAR.'
         ],
-        thinkingPattern: 'Tree = silsilah/folder (tanpa putaran); Graph = peta jalan (boleh melingkar). Untuk logika Boolean, kerjakan di dalam tanda kurung terlebih dahulu.',
+        thinkingPattern: 'Tree = silsilah/folder (tanpa siklus); Graph = peta jalan (boleh melingkar). Pada Boolean, evaluasi bagian dalam kurung dahulu.',
         sources: [
-          { title: 'Buku Siswa Informatika Kelas IX — SIBI Kemendikbudristek', url: 'https://buku.kemdikbud.go.id' }
+          {
+            title: 'Buku Informatika Kelas IX Edisi Revisi — SIBI Kemendikdasmen',
+            url: 'https://buku.kemendikdasmen.go.id/katalog/informatika-untuk-smpmts-kelas-ix-edisi-revisi'
+          }
         ]
       },
       {
-        title: 'Bab 2 · Integrasi Aplikasi Perkantoran, Analisis Data, & Blog/Vlog',
-        summary: 'Menghubungkan data Word-Excel secara otomatis, mengolah statistik spreadsheet, dan membuat konten digital berhak cipta.',
+        title: 'Bab 3 & 4 · Integrasi Aplikasi Perkantoran, Analisis Data, & Blog/Vlog',
+        summary: 'Mengintegrasikan Word-Excel, mengelola blog/vlog berhak cipta, serta mengolah data mentah menjadi informasi.',
         keyPoints: [
-          'Integrasi Word & Excel: Paste Special → Paste Link (Object Linking) agar grafik di Word ikut berubah otomatis saat Excel diubah; Mail Merge untuk mencetak ratusan sertifikat/surat massal dari tabel Excel.',
+          'Integrasi Word & Excel: Paste Special → Paste Link agar grafik di Word ikut berubah otomatis saat data Excel diubah; Mail Merge untuk mencetak ratusan sertifikat/surat massal dari tabel spreadsheet.',
           'Format Berkas: .docx (Word), .xlsx (Excel), .csv (Comma Separated Values = data tabel teks terpisah koma).',
-          'Blog vs Vlog: Di Blog, Posts berurutan kronologis untuk artikel rutin, sedangkan Pages untuk halaman statis (Profil/Kontak). Praproduksi Vlog = ide + naskah + storyboard; Pascaproduksi wajib memakai musik bebas royalti/berizin.',
-          'Analisis Data: Data (daftar harga mentah) → diolah menjadi Informasi (grafik keputusan). Langkah pertama analisis data = tentukan kriteria/tujuan kebutuhan. Pie Chart cocok untuk persentase bagian dari 100%.'
+          'Blog vs Vlog: Pada Blog, Posts berurutan kronologis untuk tulisan berkala, Pages untuk halaman statis (Profil/Kontak). Praproduksi Vlog = ide + naskah + storyboard; Pascaproduksi wajib memakai musik bebas royalti/berizin.',
+          'Analisis Data: Data (daftar harga mentah) → diolah menjadi Informasi (grafik penentu stok). Langkah awal analisis data = tentukan kriteria/tujuan. Pie Chart paling tepat menampilkan persentase proporsi dari 100%.'
         ],
         formulasOrRules: [
-          '=AVERAGE(B2:B20) → rata-rata | =SUM() → jumlah | =MAX() → tertinggi | =COUNT() → cacah data',
-          '=IF(C2>=75;"Tuntas";"Remedial") → menghasilkan "Tuntas" jika nilai minimal 75.'
+          '=AVERAGE(B2:B20) → rata-rata | =SUM() → jumlah | =MAX() → tertinggi | =COUNT() → cacah sel',
+          '=IF(C2>=75;"Tuntas";"Remedial") → keluar "Tuntas" jika nilai minimal 75.'
         ],
-        thinkingPattern: 'Butuh grafik Word ikut update dari Excel? Pilih Paste Special (Link). Butuh cetak 250 sertifikat beda nama? Pilih Mail Merge.',
+        thinkingPattern: 'Grafik Word otomatis ikut Excel = Paste Special (Link). Cetak 250 sertifikat otomatis = Mail Merge. Persentase 100% = Pie Chart.',
         sources: [
-          { title: 'Dokumentasi Fungsi Spreadsheet & Analisis Data Kemendikbud', url: 'https://buku.kemdikbud.go.id' }
+          {
+            title: 'Katalog Informatika Kelas IX — SIBI Kemendikdasmen',
+            url: 'https://buku.kemendikdasmen.go.id/katalog/informatika-untuk-smpmts-kelas-ix-edisi-revisi'
+          }
         ]
       },
       {
-        title: 'Bab 3 · Sistem Komputer, Jaringan, & Keamanan Digital',
-        summary: 'Perawatan perangkat keras, konsep CPU & LAN, serta perlindungan dari kejahatan siber.',
+        title: 'Bab 5, 6, & 8 · Sistem Komputer, Jaringan LAN, & Keamanan Digital',
+        summary: 'Praktik baik merawat perangkat keras/lunak, CPU & LAN, serta kewaspadaan kejahatan siber dan jejak digital.',
         keyPoints: [
-          'Praktik Baik Sistem Komputer: Jauhkan cairan/makanan (cegah korsleting), wajib Shut Down lewat OS (cegah kerusakan sistem berkas), dan klik Safely Remove Hardware / Eject sebelum mencabut flashdisk.',
-          'Perangkat Keras & Jaringan: CPU (otak pemroses instruksi), LAN (Local Area Network dalam 1 gedung/sekolah).',
-          'Keamanan Digital: Phishing (tautan palsu mencuri NIK/OTP), 2FA / Autentikasi Dua Faktor (kode verifikasi kedua ke ponsel), Jejak Digital (digital footprint terekam permanen), dan Cyberbullying (perundungan maya).'
+          'Praktik Baik Komputer: Jauhkan cairan/makanan (cegah korsleting), matikan lewat Shut Down (cegah kerusakan sistem operasi & berkas), klik Safely Remove Hardware / Eject sebelum mencabut flashdisk.',
+          'Perangkat & Jaringan: CPU (otak pemroses & pengendali instruksi), LAN (Local Area Network dalam lingkup 1 gedung sekolah/lab).',
+          'Keamanan & Etika Siber: Phishing (tautan palsu mencuri NIK/OTP), 2FA / Autentikasi Dua Faktor (verifikasi kode kedua ke ponsel), Jejak Digital (sulit dihapus permanen), dan Cyberbullying (perundungan maya).'
         ],
         formulasOrRules: [
-          'Keamanan Akun: Password Kuat + 2FA (Verifikasi 2 Langkah) + Jangan klik tautan hadiah/OTP.'
+          'Keamanan Berlapis: Password Kuat + 2FA + Jangan pernah isi NIK/OTP pada tautan mencurigakan.'
         ],
-        thinkingPattern: 'Penipuan lewat tautan palsu minta NIK/OTP = Phishing. Kode ekstra ke HP selain password = 2FA.',
+        thinkingPattern: 'Penipuan tautan hadiah minta NIK/OTP = Phishing. Kode verifikasi kedua ke HP = 2FA.',
         sources: [
-          { title: 'BSSN — Panduan Keamanan Siber & Etika Digital', url: 'https://bssn.go.id' }
+          {
+            title: 'Badan Siber dan Sandi Negara (BSSN) — Literasi Keamanan Siber',
+            url: 'https://bssn.go.id'
+          }
         ]
       }
     ]
@@ -285,65 +333,66 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'IPS',
     blockColor: 'bg-[#d97706]',
     accentHex: '#d97706',
-    description: 'Perubahan Sosial, Globalisasi, Kearifan Lokal, Uang & Bank/LKBB, Masyarakat Jaringan, & Literasi Finansial',
-    materiTitle: 'Materi Inti Wajib Paham: IPS SMP/MTs (Kurikulum Merdeka)',
+    description: 'Tema 1 Manusia & Perubahan (Sosial, Globalisasi, Kearifan Lokal) & Tema 2 Perkembangan Ekonomi Digital',
+    materiTitle: 'Materi Inti Wajib Paham: IPS Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa IPS SMP/MTs Kelas IX — Kemendikbudristek (SIBI)',
-      url: 'https://buku.kemdikbud.go.id'
+      title: 'Buku Siswa IPS SMP/MTs Kelas IX Edisi Revisi PDF — Kemendikbudristek',
+      url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/IPS_BS_KLS_IX_Rev_.pdf'
     },
     materiSections: [
       {
-        title: 'Tema 1 · Perubahan Sosial, Globalisasi, & Kearifan Lokal',
-        summary: 'Memahami dinamika masyarakat dari lambat hingga cepat, reaksi budaya akibat teknologi, dan pelestarian kearifan lokal.',
+        title: 'Tema 1 · Manusia dan Perubahan (Perubahan Sosial, Globalisasi, & Kearifan Lokal)',
+        summary: 'Memahami bentuk perubahan sosial, reaksi budaya terhadap teknologi, modernisasi vs westernisasi, serta pelestarian kearifan lokal.',
         keyPoints: [
-          'Bentuk Perubahan: Evolusi (lambat alami ratusan tahun) vs Revolusi (cepat sendi pokok); Planned Change (direncanakan pemerintah, misal jalan tol & wajib belajar 12 tahun). Faktor internal: jumlah penduduk & penemuan baru; Penghambat: sikap tradisional kaku.',
-          'Discovery vs Invention: Discovery (penemuan ide awal di lab) → Invention (sudah diakui, diproduksi massal, dan diterapkan masyarakat).',
-          'Reaksi Budaya: Cultural Shock (gegar/keguncangan batin akibat nilai baru) vs Cultural Lag (ketertinggalan aturan/kesadaran dibanding teknologi modern).',
-          'Modernisasi vs Westernisasi: Modernisasi = rasionalitas & IPTEK tanpa hilang jati diri; Westernisasi = meniru gaya hidup Barat. Akulturasi = perpaduan budaya tanpa menghilangkan ciri asli; Ciri manusia modern (Alex Inkeles) = terbuka hal baru & menghargai waktu.',
-          'Kearifan Lokal & Globalisasi: Perusahaan multinasional & ekspor UMKM = globalisasi ekonomi. Tradisi Nyadran di Sidoarjo = kearifan lokal; pelestarian dengan terjun langsung mempraktikkan seni daerah = Culture Experience.'
+          'Bentuk Perubahan Sosial: Evolusi (lambat ratusan tahun, misal berburu ke bercocok tanam) vs Revolusi (cepat); Planned Change (direncanakan pemerintah, misal jalan tol & wajib belajar 12 tahun). Faktor internal: pertambahan penduduk & penemuan; Penghambat: sikap tradisional kaku.',
+          'Discovery vs Invention: Discovery (penemuan ide/alat awal di lab) → Invention (diakui, diproduksi massal, dan diterapkan masyarakat).',
+          'Cultural Shock vs Cultural Lag: Cultural Shock (gegar budaya/bingung menghadapi nilai baru); Cultural Lag (ketertinggalan aturan/kesadaran dibanding teknologi modern, misal jalan tol canggih tapi melanggar rambu).',
+          'Modernisasi vs Westernisasi & Akulturasi: Modernisasi berorientasi rasionalitas & IPTEK; ciri manusia modern (Alex Inkeles) = terbuka hal baru & menghargai waktu. Akulturasi = perpaduan dua budaya tanpa menghilangkan ciri asli.',
+          'Globalisasi & Kearifan Lokal: Perusahaan multinasional & ekspor UMKM = globalisasi ekonomi. Tradisi Nyadran Sidoarjo = kearifan lokal; pelestarian dengan mempraktikkan langsung kesenian = Culture Experience.'
         ],
         formulasOrRules: [
-          'Discovery (temuan awal) → Invention (diterapkan massal)',
-          'Cultural Shock (kaget budaya baru) vs Cultural Lag (aturan tertinggal dari alat modern)'
+          'Discovery (awal) → Invention (diterapkan massal)',
+          'Cultural Shock (kaget nilai baru) vs Cultural Lag (aturan tertinggal dari teknologi)'
         ],
-        thinkingPattern: 'Bila teknologi sudah canggih (jalan tol/motor) tapi kesadaran aturan lalu lintas belum ikut maju, itu pasti CULTURAL LAG (ketertinggalan budaya nonmateriil).',
+        thinkingPattern: 'Jika teknologi sudah modern tapi perilaku/aturan tertinggal = CULTURAL LAG. Jika budaya berpadu tanpa hilang jati diri = AKULTURASI.',
         sources: [
-          { title: 'Buku Siswa IPS Kelas IX — SIBI Kemendikbudristek', url: 'https://buku.kemdikbud.go.id' }
+          {
+            title: 'Buku Siswa IPS Kelas IX Edisi Revisi PDF — Kemendikbudristek',
+            url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/IPS_BS_KLS_IX_Rev_.pdf'
+          },
+          {
+            title: 'Kompas Skola — Perubahan Sosial: Arti, Bentuk, dan Faktornya',
+            url: 'https://www.kompas.com/skola/read/2020/03/05/140000869/perubahan-sosial-arti-dan-bentuknya?page=all'
+          }
         ]
       },
       {
-        title: 'Tema 2 · Uang, Perbankan, & Lembaga Keuangan Bukan Bank (LKBB)',
-        summary: 'Evolusi pertukaran dari barter ke uang modern serta peran Bank Indonesia dan LKBB (Pegadaian & Asuransi).',
+        title: 'Tema 2 · Perkembangan Ekonomi Digital (Uang, Bank/LKBB, Masyarakat Jaringan, & Finansial)',
+        summary: 'Mengenal syarat dan fungsi uang, Bank Indonesia & LKBB, etika masyarakat jaringan, fintech/e-commerce, dan pengelolaan uang pribadi.',
         keyPoints: [
-          'Hambatan Barter: Sulit menemukan kesesuaian kebutuhan ganda (double coincidence of wants).',
-          'Syarat Uang: Divisibility (mudah dibagi ke pecahan Rp1.000–Rp50.000 tanpa turun nilai), Durability (tahan lama), Portability (mudah dibawa), Acceptability (diterima umum).',
-          'Fungsi Asli Uang: Alat tukar & Satuan hitung (label harga sepatu Rp350.000 vs tas Rp175.000).',
-          'Bank Sentral & LKBB: Bank Indonesia (jaga kestabilan rupiah, atur QRIS/BI-FAST); Pegadaian (pinjaman cepat dengan jaminan emas/barang yang bisa ditebus); Perusahaan Asuransi (himpun premi untuk perlindungan risiko sakit/kecelakaan).'
+          'Uang, Bank Sentral & LKBB: Hambatan barter = sulit temukan kebutuhan ganda. Syarat uang dibagi pecahan kecil-besar = Divisibility; label harga pembanding nilai = Satuan Hitung. Bank Indonesia = Bank Sentral (atur QRIS/BI-FAST & kestabilan rupiah). Pegadaian = pinjaman cepat jaminan emas; Perusahaan Asuransi = bayar premi lindungi risiko sakit/kecelakaan.',
+          'Masyarakat Jaringan (Manuel Castells): Interaksi terhubung jaringan digital lintas ruang waktu & berjejak permanen. Prinsip REP: Educate (saring sebelum sharing/anti-hoaks), Protect (jaga kerahasiaan NIK & OTP).',
+          'Ekonomi Digital: Jualan lewat marketplace = E-commerce; pembayaran QRIS/dompet digital = Fintech; waspadai perilaku konsumtif (impulsive buying).',
+          'Literasi Finansial Pelajar: Dahulukan kebutuhan pokok sebelum keinginan; catat pemasukan-pengeluaran dan menabung.'
         ],
         formulasOrRules: [
-          'Bank Sentral RI = Bank Indonesia (BI) | Kredit Jaminan Barang = Pegadaian | Premi Perlindungan Risiko = Asuransi'
-        ],
-        thinkingPattern: 'Lihat kata kuncinya: "membandingkan harga" = Satuan Hitung; "berbagai pecahan nominal" = Divisibility; "jaminkan emas tanpa menjual" = Pegadaian; "bayar premi" = Asuransi.',
-        sources: [
-          { title: 'Bank Indonesia — Edukasi Rupiah & Sistem Pembayaran', url: 'https://www.bi.go.id' }
-        ]
-      },
-      {
-        title: 'Tema 3 · Masyarakat Jaringan, Ekonomi Digital, & Literasi Finansial',
-        summary: 'Interaksi masyarakat jaringan (Manuel Castells), fintech/e-commerce, dan pengelolaan keuangan pribadi.',
-        keyPoints: [
-          'Masyarakat Jaringan (Network Society): Struktur sosial terhubung jaringan digital lintas ruang & waktu dengan jejak permanen.',
-          'Prinsip Kewarganegaraan Digital (REP): Respect, Educate (saring sebelum sharing / cek hoaks), Protect (jaga kerahasiaan NIK & kode OTP).',
-          'Ekonomi Digital: E-commerce (jualan via marketplace) dan Fintech (pembayaran QRIS/dompet digital); waspadai dampak negatif berupa perilaku konsumtif (impulsive buying).',
-          'Literasi Finansial Pelajar: Dahulukan kebutuhan pokok sebelum keinginan; catat pemasukan-pengeluaran dan menabung; patuhi prinsip 2L OJK.'
-        ],
-        formulasOrRules: [
-          'Pedoman Anggaran 50-30-20: 50% Kebutuhan Pokok, 30% Keinginan, 20% Tabungan / Dana Darurat / Investasi.',
+          'Aturan Anggaran 50-30-20: 50% Kebutuhan Pokok, 30% Keinginan, 20% Tabungan / Dana Darurat / Investasi.',
           'Prinsip 2L OJK: LEGAL (berizin resmi OJK) dan LOGIS (keuntungan masuk akal).'
         ],
-        thinkingPattern: 'Prinsip REP: Cek berita anti-hoaks = Educate; Jaga NIK/password/OTP = Protect. Untuk anggaran 50-30-20: angka 20% selalu untuk Tabungan/Investasi.',
+        thinkingPattern: 'Cek hoaks = Educate; Jaga NIK/OTP = Protect; Jaminan emas = Pegadaian; Bayar premi = Asuransi; Alokasi 20% = Tabungan & Investasi.',
         sources: [
-          { title: 'OJK Sikapi Uangmu — Literasi Keuangan & Prinsip 2L', url: 'https://sikapiuangmu.ojk.go.id' }
+          {
+            title: 'Ruangguru — Literasi Finansial: Pengertian, Manfaat, & Penerapan',
+            url: 'https://www.ruangguru.com/blog/literasi-finansial'
+          },
+          {
+            title: 'OJK Sikapi Uangmu — Edukasi Keuangan & Waspada Investasi 2L',
+            url: 'https://sikapiuangmu.ojk.go.id'
+          },
+          {
+            title: 'Bank Indonesia — Edukasi Sistem Pembayaran & QRIS',
+            url: 'https://www.bi.go.id'
+          }
         ]
       }
     ]
@@ -354,61 +403,78 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'PAI & BP',
     blockColor: 'bg-[#15803d]',
     accentHex: '#15803d',
-    description: 'Menuntut Ilmu & Tajwid Waqaf, Iman kepada Hari Akhir, Adab Pergaulan, Penyembelihan, Akikah & Kurban',
-    materiTitle: 'Materi Inti Wajib Paham: PAI & Budi Pekerti (Kurikulum Merdeka)',
+    description: 'Bab 1 Semangat Menuntut Ilmu & Waqaf, Bab 2 Iman Hari Akhir, Bab 3 Adab Pergaulan, Bab 4 Penyembelihan, Akikah & Kurban',
+    materiTitle: 'Materi Inti Wajib Paham: PAI & Budi Pekerti Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa PAI dan Budi Pekerti SMP/MTs — Kemendikbudristek & Kemenag',
-      url: 'https://buku.kemdikbud.go.id'
+      title: 'Buku Siswa PAI dan Budi Pekerti SMP/MTs Kelas IX — Kemendikbudristek & Kemenag',
+      url: 'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-islam-dan-budi-pekerti-untuk-smpmts-kelas-ix'
     },
     materiSections: [
       {
-        title: 'Bab 1 · Semangat Menuntut Ilmu, Waqaf Tajwid, & Ilmuwan Muslim',
-        summary: 'Islam memuliakan orang beriman dan berilmu serta mengatur etika bacaan Al-Qur\'an (waqaf).',
+        title: 'Bab 1 · Al-Qur\'an Menginspirasi: Meraih Kesuksesan dengan Semangat Mencari Ilmu',
+        summary: 'Keutamaan orang beriman dan berilmu, hukum menuntut ilmu, tanda waqaf tajwid, serta keteladanan ilmuwan Daulah Abbasiyah.',
         keyPoints: [
-          'Q.S. Al-Mujadilah [58]: 11 → Allah mengangkat derajat orang beriman dan berilmu. Q.S. Az-Zumar [39]: 9 → Ulul Albab (orang berakal sehat yang berpikir).',
-          'Hukum Menuntut Ilmu (H.R. Ibnu Abdil Barri): Fardu Ain bagi setiap muslim & muslimah. Adabnya: hormati guru dan amalkan ilmu.',
-          'Ilmuwan Daulah Abbasiyah (Baitul Hikmah): Al-Khawarizmi (Bapak Aljabar, kitab Al-Jabr wal Muqabalah).'
+          'Dalil Ilmu: Q.S. Al-Mujadilah [58]: 11 (Allah angkat derajat orang beriman dan berilmu); Q.S. Az-Zumar [39]: 9 (Ulul Albab = orang berakal sehat yang berpikir).',
+          'Hukum & Adab Menuntut Ilmu (H.R. Ibnu Abdil Barri): Fardu Ain bagi setiap muslim dan muslimah; hormati guru dan amalkan ilmu.',
+          'Ilmuwan Muslim Daulah Abbasiyah (Baitul Hikmah): Al-Khawarizmi (Bapak Aljabar, kitab Al-Jabr wal Muqabalah).'
         ],
         formulasOrRules: [
           'Waqaf Lazim (مـ) = Wajib berhenti.',
-          'Al-Waslu Aula (صلى) = Lebih utama menyambung/lanjut bacaan.',
+          'Al-Waslu Aula (صلى) = Lebih utama menyambung bacaan.',
           'Al-Waqfu Aula (قلى) = Lebih utama berhenti.'
         ],
-        thinkingPattern: 'Bedakan 3 tanda waqaf ini: Mim kecil (مـ) = wajib berhenti; Shod-Lam-Ya (صلى) = lanjut lebih utama; Qof-Lam-Ya (قلى) = berhenti lebih utama.',
+        thinkingPattern: 'Jangan terbalik: Mim kecil (مـ) = wajib berhenti; صلى = lanjut lebih utama; قلى = berhenti lebih utama.',
         sources: [
-          { title: 'Qur\'an Kemenag RI — Q.S. Al-Mujadilah & Az-Zumar', url: 'https://quran.kemenag.go.id' }
+          {
+            title: 'Buku PAI & Budi Pekerti Kelas IX — SIBI Kemendikdasmen',
+            url: 'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-islam-dan-budi-pekerti-untuk-smpmts-kelas-ix'
+          },
+          {
+            title: 'Qur\'an Kemenag RI — Q.S. Al-Mujadilah: 11 & Az-Zumar: 9',
+            url: 'https://quran.kemenag.go.id'
+          }
         ]
       },
       {
-        title: 'Bab 2 · Iman kepada Hari Akhir & Adab Pergaulan Islami',
-        summary: 'Keyakinan pada Rukun Iman ke-5, tahapan kehidupan akhirat, serta etika bergaul dengan teman, orang tua, adik, dan lawan jenis.',
+        title: 'Bab 2 & Bab 3 · Meyakini Hari Akhir & Menumbuhkan Sikap Peduli (Adab Pergaulan)',
+        summary: 'Rukun Iman ke-5, tahapan alam akhirat, serta etika bergaul Islami di media sosial, teman sebaya, orang tua, anak muda, dan lawan jenis.',
         keyPoints: [
-          'Kiamat Sugra vs Kubra: Sugra (kematian, gempa, tsunami); Kubra (kehancuran seluruh alam semesta seperti dalam Q.S. Al-Qari\'ah; waktunya hanya diketahui Allah dalam Q.S. Al-A\'raf: 187; sains memprediksi matahari habis hidrogen ±6,5 miliar tahun lagi).',
-          'Adab Komunikasi & Pergaulan: Tabayyun (teliti kebenaran berita sebelum sebar); dengan teman sebaya saling hormat privasi; dengan orang lebih tua lemah lembut & santun; dengan yang lebih muda menyayangi & teladan baik; dengan lawan jenis bukan mahram dilarang KHALWAT (berdua-duaan di tempat sepi).'
+          'Iman kepada Hari Akhir (Rukun Iman ke-5): Kiamat Sugra (kematian, gempa, tsunami) vs Kiamat Kubra (hancurnya seluruh alam semesta seperti Q.S. Al-Qari\'ah; waktunya hanya Allah yang tahu dalam Q.S. Al-A\'raf: 187; astronomi memprediksi matahari habis hidrogen ±6,5 miliar tahun lagi).',
+          'Etika Pergaulan & Komunikasi Islami: Berita meragukan wajib TABAYYUN (cek kebenaran sumber); dengan teman sebaya saling hormat privasi & empati; dengan orang tua bertutur lembut & santun; dengan adik kelas menyayangi & teladan baik; dengan lawan jenis dilarang KHALWAT (berdua-duaan di tempat sepi).'
         ],
         formulasOrRules: [
-          'Urutan Alam Akhirat: Barzakh (kubur) → Ba\'ats (bangkit) → Mahsyar (berkumpul) → Hisab (hitung) → Mizan (timbang amal) → Jaza\' (balasan surga/neraka).'
+          'Urutan Kehidupan Akhirat: Barzakh → Ba\'ats → Mahsyar (dikumpulkan) → Hisab → Mizan (penimbangan amal) → Jaza\'.'
         ],
-        thinkingPattern: 'Hafalkan urutan 6 tahap akhirat: Barzakh → Ba\'ats → Mahsyar → Hisab → Mizan → Jaza\'. Mizan artinya penimbangan amal.',
+        thinkingPattern: 'Ingat urutan 6 tahap akhirat: Barzakh → Ba\'ats → Mahsyar → Hisab → Mizan → Jaza\'.',
         sources: [
-          { title: 'Kementerian Agama RI — Buku PAI SMP Kurikulum Merdeka', url: 'https://buku.kemdikbud.go.id' }
+          {
+            title: 'Qur\'an Kemenag RI — Q.S. Al-A\'raf: 187 & Al-Qari\'ah',
+            url: 'https://quran.kemenag.go.id'
+          }
         ]
       },
       {
-        title: 'Bab 3 · Penyembelihan Hewan, Akikah, & Kurban',
-        summary: 'Syarat sah penyembelihan hewan yang manusiawi sesuai syariat serta perbedaan ketentuan akikah dan kurban.',
+        title: 'Bab 4 · Penyembelihan Hewan, Ibadah Akikah, & Kurban',
+        summary: 'Ketentuan alat dan saluran penyembelihan syar\'i serta perbedaan pelaksanaan akikah dan kurban.',
         keyPoints: [
-          'Alat & Cara Penyembelihan: DILARANG memakai tulang, kuku, dan gigi. Wajib memutus 3 saluran leher: saluran napas (hulqum), saluran makanan (mari\'), dan dua urat nadi (wadajain). Sunah menghadap kiblat dan membaca Basmalah, salawat, takbir.',
-          'Akikah: Syukur kelahiran anak (afdhal hari ke-7). Anak laki-laki = 2 kambing, anak perempuan = 1 kambing (jadi 1 putra + 1 putri = 3 ekor kambing). Daging dibagikan MATANG.',
-          'Kurban (Q.S. Al-Kautsar: 1–3): Dilaksanakan setelah salat Iduladha (10 Zulhijah) hingga akhir hari Tasyrik (13 Zulhijah). 1 sapi/kerbau maksimal untuk 7 orang. Daging dibagikan MENTAH.'
+          'Penyembelihan Hewan: Alat DILARANG dari tulang, kuku, dan gigi. Wajib memutus 3 saluran leher: saluran napas, saluran makanan, dan dua urat nadi. Sunah menghadap kiblat serta membaca Basmalah, salawat, takbir.',
+          'Akikah: Syukur kelahiran bayi (waktu paling afdhal hari ke-7). Anak laki-laki = 2 kambing, perempuan = 1 kambing (kembar 1 putra + 1 putri = 3 kambing). Daging dibagikan MATANG.',
+          'Kurban (Q.S. Al-Kautsar: 1–3): Dilaksanakan usai salat Iduladha hingga akhir hari Tasyrik (10–13 Zulhijah). 1 sapi/kerbau maksimal patungan 7 orang. Daging dibagikan MENTAH.'
         ],
         formulasOrRules: [
-          'Akikah = Laki-laki 2, Perempuan 1 | Dibagikan MATANG | Hari ke-7.',
-          'Kurban = 1 Sapi maks 7 orang | Dibagikan MENTAH | 10–13 Zulhijah.'
+          'Akikah: Laki-laki 2, Perempuan 1 | Dibagikan MATANG | Hari ke-7.',
+          'Kurban: 1 Sapi maks 7 orang | Dibagikan MENTAH | 10–13 Zulhijah.'
         ],
-        thinkingPattern: 'Akikah dibagikan MATANG, Kurban dibagikan MENTAH. Jika ada bayi kembar 1 laki-laki + 1 perempuan = 2 + 1 = 3 ekor kambing.',
+        thinkingPattern: 'Kunci cepat: Akikah = MATANG (hari ke-7); Kurban = MENTAH (10–13 Zulhijah). Alat haram = tulang, kuku, gigi.',
         sources: [
-          { title: 'Bimas Islam Kemenag — Panduan Kurban & Akikah', url: 'https://bimasislam.kemenag.go.id' }
+          {
+            title: 'Kompas Skola — Materi PAI Kelas 9: Penyembelihan, Akikah, & Kurban',
+            url: 'https://www.kompas.com/skola/read/2026/11/03/200000669/kunci-jawaban-pai-kelas-9-halaman-110--penyembelihan-hewan-akikah-dan?page=all'
+          },
+          {
+            title: 'Kompas Skola — Doa Menyembelih Hewan Kurban & Waktu Pelaksanaan',
+            url: 'https://www.kompas.com/skola/read/2025/06/06/070000869/doa-menyembelih-hewan-qurban--lafaz-lengkap-dan-waktu-pelaksanaannya?page=all'
+          }
         ]
       }
     ]
@@ -419,45 +485,55 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'PJOK',
     blockColor: 'bg-[#b91c1c]',
     accentHex: '#b91c1c',
-    description: 'Permainan Invasi, Permainan Net, Permainan Lapangan, & Beladiri (Silat, Taekwondo, Karate)',
-    materiTitle: 'Materi Inti Wajib Paham: PJOK SMP/MTs (Kurikulum Merdeka)',
+    description: 'Unit 1–3 Permainan Invasi, Net, & Lapangan; Unit 4 Beladiri (Pencak Silat, Taekwondo, & Karate)',
+    materiTitle: 'Materi Inti Wajib Paham: PJOK Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa PJOK SMP/MTs Kelas IX — Kemendikbudristek (SIBI)',
-      url: 'https://buku.kemdikbud.go.id'
+      title: 'Buku Siswa PJOK SMP/MTs Kelas IX PDF — Kemendikbudristek',
+      url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/PJOK_BS_KLS_IX.pdf'
     },
     materiSections: [
       {
-        title: 'Bab 1 · Permainan Invasi, Permainan Net, & Permainan Lapangan',
-        summary: 'Memahami tujuan taktik dan teknik dasar gerak spesifik pada tiga kategori permainan olahraga.',
+        title: 'Unit 1–3 · Permainan Invasi, Permainan Net, & Permainan Lapangan',
+        summary: 'Variasi dan kombinasi gerak spesifik dalam permainan beregu invasi, net, dan lapangan sesuai buku PJOK Kelas IX.',
         keyPoints: [
-          'Permainan Invasi (Sepak Bola, Basket, Handball): Menyerang daerah lawan mencetak poin. Sepak Bola: umpan akurat pakai kaki bagian dalam; Throw-in sah jika kedua kaki menapak tanah & lempar dua tangan dari atas kepala. Basket: Pivot (berputar poros 1 kaki lindungi bola), Lay-up shoot (2 langkah lebar lalu lompat dekat ring). Handball: maksimal 3 langkah sambil pegang bola.',
-          'Permainan Net (Voli, Bulu Tangkis, Tenis Meja): Dipisahkan jaring tanpa kontak fisik. Voli: urutan smash = Awalan → Tolakan → Pukulan melayang → Mendarat; Blocking = bendungan di depan net. Bulu Tangkis: Forehand grip (seperti jabat tangan), Pukulan Lob (melambung jauh ke belakang). Tenis Meja: servis wajib melambungkan bola vertikal min. 16 cm dari telapak terbuka; Chop (mengiris bola bertahan/backspin).',
-          'Permainan Lapangan (Bola Bakar, Kasti, Rounders): Memukul, berlari, melempar jauh (melambung), dan menangkap. Bola Bakar: lari langsung semua tiang pulang = 2 poin. Kasti: mematikan pelari dengan lempar bola kena tubuh (bukan kepala). Rounders: 1 babak bergantian pemukul-penjaga = 1 Inning; menyentuhkan bola ke pelari sebelum base = Mengetik.'
+          'Permainan Invasi (Sepak Bola, Basket, Bola Tangan): Menyerang daerah lawan mencetak poin. Sepak Bola: umpan datar akurat dengan kaki bagian dalam; throw-in sah jika kedua kaki menapak tanah & lempar dua tangan dari atas kepala. Basket: Pivot (berputar bertumpu 1 kaki lindungi bola), Lay-up shoot (2 langkah lebar lalu lompat dekat ring). Bola Tangan: maksimal 3 langkah sambil pegang bola.',
+          'Permainan Net (Voli, Bulu Tangkis, Tenis Meja): Dipisahkan jaring tanpa kontak fisik. Voli: smash = Awalan → Tolakan → Pukulan melayang → Mendarat; Blocking = bendungan di depan net. Bulu Tangkis: Forehand grip (seperti berjabat tangan), Lob (melambung tinggi ke garis belakang). Tenis Meja: servis wajib melambungkan bola vertikal min. 16 cm dari telapak terbuka; Chop (mengiris bola menghasilkan backspin).',
+          'Permainan Lapangan (Bola Bakar, Kasti, Rounders): Memukul, berlari, melempar jauh (lemparan melambung), dan menangkap. Bola Bakar: lari langsung semua tiang pulang = 2 poin. Kasti: mematikan pelari dengan lempar bola kena tubuh bawah. Rounders: 1 babak pergantian pemukul-penjaga = 1 Inning; menyentuhkan bola ke pelari sebelum base = Mengetik.'
         ],
         formulasOrRules: [
-          'Handball = maks 3 langkah | Servis Tenis Meja = lambung min. 16 cm',
-          'Tahapan Smash Voli = Awalan → Tolakan → Melayang → Mendarat'
+          'Bola Tangan = maks 3 langkah | Servis Tenis Meja ITTF = lambung vertikal min. 16 cm',
+          'Urutan Smash Voli = Awalan → Tolakan → Pukulan Melayang → Mendarat'
         ],
-        thinkingPattern: 'Perhatikan kategori permainannya: ada gawang/ring = Invasi; ada jaring pemisah tanpa kontak = Net; memukul lalu lari ke tiang/base = Lapangan.',
+        thinkingPattern: 'Kenali ciri kategorinya: serang area lawan ke gawang/ring = Invasi; dipisah net tanpa kontak = Net; pukul lalu lari ke base/tiang = Lapangan.',
         sources: [
-          { title: 'Buku Siswa PJOK Kelas IX — SIBI Kemendikbudristek', url: 'https://buku.kemdikbud.go.id' }
+          {
+            title: 'Buku Siswa PJOK Kelas IX PDF — Kemendikbudristek',
+            url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/PJOK_BS_KLS_IX.pdf'
+          }
         ]
       },
       {
-        title: 'Bab 2 · Seni Beladiri (Pencak Silat, Taekwondo, & Karate)',
-        summary: 'Menguasai teknik pertahanan dan serangan khas serta induk organisasi dari tiga beladiri populer.',
+        title: 'Unit 4 · Seni Beladiri (Pencak Silat, Taekwondo, & Karate)',
+        summary: 'Memahami gerak spesifik hindaran, tangkisan, pukulan, tendangan, serta induk organisasi tiga beladiri populer.',
         keyPoints: [
-          'Pencak Silat (Nusantara, Induk: IPSI): Elakan (hindaran tanpa kontak fisik); Tendangan Sabit (lintasan melengkung perkenaan punggung kaki).',
-          'Taekwondo (Korea: Tae = kaki, Kwon = tangan, Do = seni; Induk: PBTI): Ap Chagi (tendangan lurus ke depan), Arae Makki (tangkisan bagian bawah di depan paha).',
-          'Karate (Okinawa Jepang: "Tangan Kosong"; Induk: FORKI): 2 nomor tanding = Kata (rangkaian jurus keindahan) & Kumite (pertarungan bebas). Oi Tsuki (pukulan lurus sambil melangkah sisi tangan & kaki sama), Mae Geri (tendangan lurus depan pakai koshi).'
+          'Pencak Silat (Nusantara, Induk: IPSI): Elakan (menghindar tanpa kontak fisik); Tendangan Sabit (lintasan melengkung perkenaan punggung kaki).',
+          'Taekwondo (Korea: Tae = kaki, Kwon = tangan, Do = seni; Induk: PBTI): Ap Chagi (tendangan lurus ke depan), Arae Makki (tangkisan bawah melindungi paha/tubuh bawah).',
+          'Karate (Okinawa Jepang: "Tangan Kosong"; Induk: FORKI): Nomor tanding Kata (rangkaian jurus) & Kumite (pertarungan). Oi Tsuki (pukulan lurus sambil melangkah tangan-kaki searah), Mae Geri (tendangan lurus ke depan dengan pangkal jari kaki/koshi).'
         ],
         formulasOrRules: [
           'IPSI = Pencak Silat | PBTI = Taekwondo | FORKI = Karate',
-          'Depan Lurus: Taekwondo = Ap Chagi, Karate = Mae Geri'
+          'Tendangan Depan Lurus: Taekwondo = Ap Chagi | Karate = Mae Geri'
         ],
-        thinkingPattern: 'Jangan tertukar istilah Korea & Jepang: "Chagi/Makki" selalu Taekwondo (Korea); "Geri/Tsuki/Kata/Kumite" selalu Karate (Jepang).',
+        thinkingPattern: 'Jangan tertukar istilah Korea & Jepang: "Chagi/Makki" milik Taekwondo (Korea); "Geri/Tsuki/Kata/Kumite" milik Karate (Jepang).',
         sources: [
-          { title: 'Kemenpora & KONI — Cabang Olahraga Beladiri', url: 'https://www.kemenpora.go.id' }
+          {
+            title: 'Kompas Skola — Pencak Silat: Arti, Sejarah, dan Teknik Dasar',
+            url: 'https://www.kompas.com/skola/read/2020/03/06/080000569/pencak-silat-arti-sejarahnya-dan-teknik-dasar?page=all'
+          },
+          {
+            title: 'Buku PJOK Kelas IX Unit Beladiri PDF — Kemendikbudristek',
+            url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/PJOK_BS_KLS_IX.pdf'
+          }
         ]
       }
     ]
@@ -468,45 +544,59 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'Prakarya',
     blockColor: 'bg-[#0f766e]',
     accentHex: '#0f766e',
-    description: 'Tekstil Serat Alam & Sintetis, Surface vs Structural Design, Mordanting, & Wirausaha',
-    materiTitle: 'Materi Inti Wajib Paham: Prakarya Kerajinan Tekstil (Kurikulum Merdeka)',
+    description: 'Unit 1 Kerajinan Tekstil Bahan Alam & Unit 2 Kerajinan Tekstil Bahan Buatan (Sintetis) serta Wirausaha',
+    materiTitle: 'Materi Inti Wajib Paham: Prakarya Kerajinan Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Panduan Guru & Siswa Prakarya: Kerajinan SMP/MTs — Kemendikbudristek',
-      url: 'https://buku.kemdikbud.go.id'
+      title: 'Buku Panduan Prakarya: Kerajinan SMP/MTs Kelas IX PDF — Kemendikbudristek',
+      url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Prakarya_Kerajinan_BG_KLS_IX.pdf'
     },
     materiSections: [
       {
-        title: 'Bab 1 · Kerajinan Tekstil Bahan Alam & Daerah',
-        summary: 'Mengolah serat alam tumbuhan/hewan menjadi produk tekstil ergonomis dan bernilai budaya.',
+        title: 'Unit 1 · Kerajinan Tekstil Bahan Alam & Kearifan Lokal Daerah',
+        summary: 'Klasifikasi serat alam tumbuhan/hewan, teknik surface vs structural design, pewarnaan alam (mordanting), dan potensi batik Sidoarjo.',
         keyPoints: [
-          'Bahan Tekstil & Serat Alam: Tumbuhan (selulosa: kapas, rami, eceng gondok, pelepah pisang — wajib dijemur kering agar tidak berjamur/membusuk); Hewan (protein: wol bulu domba, sutra kepompong Bombyx mori).',
-          'Surface Design vs Structural Design: Surface Design menghias permukaan kain jadi (batik tulis, sulam, sablon, ecoprint); Structural Design menyusun serat/benang menjadi kain utuh (menenun pakai ATBM, merajut, makrame).',
-          'Prinsip & Potensi Daerah: Ergonomis mengutamakan kenyamanan & keamanan pengguna; Jurnal visual mendokumentasikan sketsa & sampel potensi daerah; Kampung Batik Jetis adalah sentra batik unggulan Kabupaten Sidoarjo.'
+          'Bahan Tekstil & Serat Alam: Tekstil = bahan fleksibel hasil tenunan/rajutan/kempaan benang. Serat tumbuhan (selulosa: kapas, rami, eceng gondok, pelepah pisang — wajib dijemur kering cegah jamur/pembusukan); Serat hewan (protein: wol domba, sutra kepompong ulat Bombyx mori).',
+          'Surface Design vs Structural Design: Surface Design = menghias permukaan kain jadi (batik tulis, sulam, sablon, ecoprint); Structural Design = mengolah serat/benang jadi lembaran/produk utuh (menenun pakai ATBM, merajut, makrame).',
+          'Prinsip & Potensi Daerah: Prinsip Ergonomis = mengutamakan kenyamanan & keamanan pengguna; Jurnal visual = kumpulan sketsa motif & sampel bahan lokal; Kampung Batik Jetis adalah sentra batik legendaris Kabupaten Sidoarjo.'
         ],
         formulasOrRules: [
-          'Mordanting (Penguncian Zat Warna Alam): Larutan TAWAS → warna cerah/terang | Larutan TUNJUNG → warna tua/gelap.',
-          '4 Tahap Pembuatan: Perencanaan → Pelaksanaan → Penyelesaian Akhir (Finishing & QC gunting sisa benang) → Penyajian/Kemasan & Display.'
+          'Mordanting (Penguncian Warna Alam): Larutan TAWAS → warna cerah/terang | Larutan TUNJUNG → warna gelap/tua.',
+          '4 Tahap Pembuatan: Perencanaan → Pelaksanaan → Penyelesaian Akhir (Finishing gunting benang & QC) → Penyajian/Kemasan & Display.'
         ],
-        thinkingPattern: 'Jika sudah ada kain lalu dilukis/disulam = Surface Design; jika dimulai dari benang/tali dianyam/disimpul/ditenun = Structural Design.',
+        thinkingPattern: 'Kain sudah jadi lalu dihias (batik/sulam/sablon) = Surface Design; dimulai dari benang/serat dijalin (ATBM/rajut/makrame) = Structural Design.',
         sources: [
-          { title: 'Buku Prakarya Kerajinan — SIBI Kemendikbudristek', url: 'https://buku.kemdikbud.go.id' }
+          {
+            title: 'Buku Prakarya Kerajinan Kelas IX PDF — Kemendikbudristek',
+            url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Prakarya_Kerajinan_BG_KLS_IX.pdf'
+          },
+          {
+            title: 'Kompas Skola — Kerajinan Tekstil: Pengertian, Fungsi, dan Prinsipnya',
+            url: 'https://www.kompas.com/skola/read/2023/06/01/060000369/kerajinan-tekstil--pengertian-fungsi-dan-prinsipnya-?page=all'
+          }
         ]
       },
       {
-        title: 'Bab 2 · Kerajinan Tekstil Bahan Buatan (Sintetis) & Kewirausahaan',
-        summary: 'Karakteristik serat sintetis, teknik kreasi modern (sublimasi, quilting, patchwork, makrame), dan pengemasan ramah lingkungan.',
+        title: 'Unit 2 · Kerajinan Tekstil Bahan Buatan (Sintetis) & Kewirausahaan',
+        summary: 'Karakteristik serat sintetis & semisintetis, inovasi daur ulang PET, teknik quilting/sublimasi/patchwork/makrame, dan RAB.',
         keyPoints: [
-          'Jenis & Sifat Serat Buatan: Sintetis minyak bumi (poliester, nilon, akrilik — kuat, tak mudah kusut, cepat kering, tapi mudah meleleh terkena setrika panas dan non-biodegradable/sulit terurai tanah); Semisintetis (rayon/viskosa dari selulosa kayu — lembut, dingin, serap keringat); Spandeks/lycra (sangat elastis untuk pakaian olahraga).',
-          'Inovasi & Teknik Modern: Daur ulang botol plastik PET menjadi serat poliester daur ulang; Sablon Sublimasi Digital (tinta dipanaskan heat press ke kain poliester); Quilting (2 lapis kain diisi dakron lalu dijahit tindas timbul); Patchwork & Aplikasi (memanfaatkan kain perca); Makrame (seni simpul tali nilon/kur tanpa jarum).',
-          'Wirausaha & RAB: Kemasan ramah lingkungan (karton kraft/tas blacu) melindungi produk & menaikkan estetika; Biaya bahan baku langsung tas kanvas = kain kanvas, benang jahit, resleting; Fungsi benda hias aksesori (bros/gantungan kunci flanel).'
+          'Serat Buatan (Sintetis & Semisintetis): Poliester, nilon, akrilik berasal dari polimerisasi minyak bumi/batu bara (kuat, tidak mudah kusut, cepat kering, namun mudah meleleh kena setrika panas dan non-biodegradable/sulit terurai tanah). Rayon/viskosa (semisintetis selulosa kayu = lembut, dingin, serap keringat); Spandeks/lycra (elastis untuk baju olahraga).',
+          'Inovasi & Teknik Modern: Daur ulang botol plastik PET menjadi serat poliester daur ulang; Sablon Sublimasi Digital (heat press pada poliester); Quilting (2 lapis kain diisi dakron dijahit tindas timbul); Patchwork & Aplikasi (sambung/tempel kain perca); Makrame (simpul tali nilon/kur tanpa jarum).',
+          'Kemasan, Display & RAB: Kemasan karton kraft/blacu melindungi produk & tambah estetika; Display = penataan pameran karya; Biaya bahan baku utama tas kanvas = kain kanvas, benang jahit, resleting; Bros flanel = benda hias aksesori.'
         ],
         formulasOrRules: [
-          'Setrika kain sintetis = suhu rendah agar tidak meleleh.',
-          'Quilting = jahit tindas + isi dakron | Patchwork = sambung kain perca | Makrame = simpul tali.'
+          'Menyetrika kain sintetis (nilon/poliester) = pakai suhu rendah agar tidak meleleh.',
+          'Quilting = 2 kain + isi dakron | Patchwork = sambung kain perca | Makrame = simpul tali.'
         ],
-        thinkingPattern: 'Ingat ciri khas teknik: ada isian dakron empuk = Quilting; sambung kain sisa perca = Patchwork; simpul tali tanpa jarum = Makrame; tinta dipanasin heat press = Sublimasi.',
+        thinkingPattern: 'Ciri teknik: diisi dakron empuk = Quilting; sambung kain sisa perca = Patchwork; simpul tali tanpa jarum = Makrame; tinta heat press = Sublimasi.',
         sources: [
-          { title: 'Kementerian Perindustrian — Inovasi Tekstil & Daur Ulang PET', url: 'https://kemenperin.go.id' }
+          {
+            title: 'Kompas Skola — Jenis dan Karakteristik Kerajinan Tekstil',
+            url: 'https://www.kompas.com/skola/read/2023/04/14/053000269/jenis-dan-karakteristik-kerajinan-tekstil-'
+          },
+          {
+            title: 'Gramedia Literasi — Mengenal Kerajinan Tekstil, Jenis, dan Tekniknya',
+            url: 'https://www.gramedia.com/best-seller/kerajinan-tekstil/'
+          }
         ]
       }
     ]

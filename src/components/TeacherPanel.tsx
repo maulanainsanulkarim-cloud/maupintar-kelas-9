@@ -605,7 +605,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                   type="text"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  placeholder="Contoh: Rina atau 8A..."
+                  placeholder="Contoh: Rina atau 9A..."
                   className="mc-input w-full pl-9 pr-3 py-2 text-sm"
                 />
               </div>

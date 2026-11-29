@@ -39,7 +39,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   onOpenMateri
 }) => {
   const [studentName, setStudentName] = useState('');
-  const [studentClass, setStudentClass] = useState('8A');
+  const [studentClass, setStudentClass] = useState('9A');
   const [selectedSubject, setSelectedSubject] = useState<SubjectId>(initialSubject);
   const [examMode, setExamMode] = useState<ExamMode>('full');
   const [fullscreen, setFullscreen] = useState(true);
@@ -154,10 +154,10 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               />
               <div>
                 <p className="text-xs font-pixel text-[#62b849] tracking-wide mb-2">
-                  Kurikulum Merdeka · KKM 75 · Anti-Kecurangan
+                  SAS Ganjil Kelas 9 · Kurikulum Merdeka · KKM 75 · Anti-Kecurangan
                 </p>
                 <h1 className="font-pixel text-2xl sm:text-3xl lg:text-4xl text-[#ffd84d] drop-shadow-[3px_3px_0px_#000] leading-tight">
-                  Persiapan Ujian SAS MauPintar
+                  Persiapan Ujian SAS Kelas 9 MauPintar
                 </h1>
                 <p className="text-sm sm:text-base text-gray-200 mt-2 max-w-xl font-medium">
                   Tak Perlu Ragu, Prestasi Menunggu! Pelajari materi inti wajib paham lalu taklukkan ujian dengan jujur.
@@ -245,7 +245,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
               type="text"
               value={studentClass}
               onChange={e => setStudentClass(e.target.value)}
-              placeholder="Contoh: 8A / 9B"
+              placeholder="Contoh: 9A / 9B"
               className="mc-input w-full px-4 py-3 text-base font-semibold"
               required
             />

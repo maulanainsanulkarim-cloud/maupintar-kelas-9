@@ -142,7 +142,7 @@ export const MateriView: React.FC<MateriViewProps> = ({
                 style={{ backgroundColor: subject.accentHex }}
               />
               <span className="font-pixel text-xs text-[#255917]">
-                Rangkuman Kurikulum Merdeka · Kemendikbudristek
+                Rangkuman SAS Ganjil Kelas 9 Kurikulum Merdeka · Kemendikbudristek
               </span>
             </div>
             <h1 className="font-pixel text-xl sm:text-2xl text-[#111827]">
