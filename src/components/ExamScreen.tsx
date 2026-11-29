@@ -36,10 +36,16 @@ interface ExamScreenProps {
   onAbortExam: () => void;
 }
 
+import { QuestionTableIllustration } from './QuestionTableIllustration';
+
 function shuffleArray<T>(arr: T[]): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const randomFloat =
+      typeof window !== 'undefined' && window.crypto && window.crypto.getRandomValues
+        ? window.crypto.getRandomValues(new Uint32Array(1))[0] / (0xffffffff + 1)
+        : Math.random();
+    const j = Math.floor(randomFloat * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
@@ -62,6 +68,7 @@ function buildShuffledQuestions(subjectId: SubjectId, mode: ExamMode): ShuffledE
       wasCorrect: k === q.correctAnswer,
       text: q.options[k]
     }));
+    // Thoroughly shuffle options per question so option positions A, B, C, D are randomized per student
     const shuffledEntries = shuffleArray(entries);
 
     const newOptions = {
@@ -78,7 +85,11 @@ function buildShuffledQuestions(subjectId: SubjectId, mode: ExamMode): ShuffledE
       subjectId: q.subjectId,
       orderNumber: idx + 1,
       originalNumber: item.originalNumber,
+      bab: q.bab,
+      topic: q.topic,
+      difficulty: q.difficulty,
       text: q.text,
+      table: q.table,
       options: newOptions,
       correctAnswer: newCorrectAnswer,
       explanation: q.explanation
@@ -356,12 +367,20 @@ export const ExamScreen: React.FC<ExamScreenProps> = ({
         {/* Question Card */}
         <div className="lg:col-span-8 mc-panel p-5 sm:p-7 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#c9c3b4] pb-4">
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="mc-btn-emerald px-3.5 py-1.5 font-pixel text-xs">
                 Soal No. {currentQuestion.orderNumber}
               </span>
               <span className="text-xs text-gray-500 font-mono-num">
                 dari {session.questions.length}
+              </span>
+              {currentQuestion.bab && (
+                <span className="bg-[#f3f4f6] text-[#374151] border border-[#9ca3af] px-2.5 py-1 text-[11px] font-bold">
+                  {currentQuestion.bab}
+                </span>
+              )}
+              <span className="bg-[#dcfce7] text-[#14532d] border border-[#255917] px-2.5 py-1 text-[11px] font-bold">
+                🎲 Opsi A-B-C-D Diacak (Anti-Contekan)
               </span>
             </div>
 
@@ -375,9 +394,12 @@ export const ExamScreen: React.FC<ExamScreenProps> = ({
             </button>
           </div>
 
-          {/* Question Text */}
+          {/* Question Text & Illustrated Table */}
           <div className="text-base sm:text-lg text-[#111827] font-semibold leading-relaxed bg-white border-2 border-[#d5cfc0] p-5">
-            {currentQuestion.text}
+            <p>{currentQuestion.text}</p>
+            {currentQuestion.table && (
+              <QuestionTableIllustration table={currentQuestion.table} />
+            )}
           </div>
 
           {/* Shuffled Options A, B, C, D */}

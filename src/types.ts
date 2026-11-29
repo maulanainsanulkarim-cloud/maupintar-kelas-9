@@ -8,10 +8,20 @@ export type SubjectId =
   | 'pjok'
   | 'prakarya';
 
+export interface QuestionTable {
+  title?: string;
+  headers: string[];
+  rows: (string | number)[][];
+}
+
 export interface Question {
   id: number;
   subjectId: SubjectId;
+  bab?: string; // e.g. 'Bab 1', 'Bab 2', 'Wulangan 1'
+  topic?: string; // e.g. 'Teks Deskripsi', 'Gerbang Logika'
+  difficulty?: 'Mudah' | 'Sedang' | 'HOTS';
   text: string;
+  table?: QuestionTable; // Illustrated visual table
   options: {
     A: string;
     B: string;
@@ -27,7 +37,11 @@ export interface ShuffledExamQuestion {
   subjectId: SubjectId;
   orderNumber: number; // 1..30 or 1..10
   originalNumber: number; // original 1..30 number within subject
+  bab?: string;
+  topic?: string;
+  difficulty?: 'Mudah' | 'Sedang' | 'HOTS';
   text: string;
+  table?: QuestionTable;
   options: {
     A: string;
     B: string;

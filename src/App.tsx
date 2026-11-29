@@ -200,6 +200,11 @@ export default function App() {
 
         {view === 'exam' && (examConfig || resumedSession) && (
           <ExamScreen
+            key={
+              examConfig
+                ? `${examConfig.subjectId}_${examConfig.studentName}_${examConfig.mode}_${Date.now()}`
+                : resumedSession?.sessionId || 'resumed'
+            }
             initialConfig={examConfig || undefined}
             resumedSession={resumedSession}
             onFinishExam={handleFinishExam}

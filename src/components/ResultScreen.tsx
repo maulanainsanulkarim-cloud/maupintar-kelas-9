@@ -10,6 +10,7 @@ import {
   triggerPngDownload
 } from '../utils/resultCardImage';
 import { ACTIVE_SESSION_STORAGE_KEY } from './ExamScreen';
+import { QuestionTableIllustration } from './QuestionTableIllustration';
 import {
   CheckCircle2,
   XCircle,
@@ -575,6 +576,10 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
                 <p className="text-sm font-semibold text-[#111827] leading-relaxed">
                   {question.text}
                 </p>
+
+                {question.table && (
+                  <QuestionTableIllustration table={question.table} />
+                )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <div className="bg-white border border-gray-300 p-2.5">

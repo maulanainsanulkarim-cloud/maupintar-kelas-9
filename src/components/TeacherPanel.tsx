@@ -1,7 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { SubmissionRecord, SubjectId } from '../types';
-import { SUBJECTS } from '../data/questions';
+import { SubmissionRecord, SubjectId, Question } from '../types';
+import { SUBJECTS, ALL_QUESTIONS } from '../data/questions';
 import { soundEngine } from '../utils/sound';
+import { QuestionTableIllustration } from './QuestionTableIllustration';
 import {
   initDriveAuth,
   googleDriveSignIn,
@@ -31,12 +32,46 @@ import {
   FolderOpen,
   ExternalLink,
   LogOut,
-  AlertTriangle
+  AlertTriangle,
+  BookOpenCheck,
+  Sparkles,
+  Check,
+  Table as TableIcon,
+  HelpCircle
 } from 'lucide-react';
 
 interface TeacherPanelProps {
   onClose: () => void;
 }
+
+const CLASS_4_MASTER_PROMPT = `Buatkan web aplikasi simulasi ujian SAS (Sumatif Akhir Semester) untuk Siswa SD Kelas 4 berbasis Kurikulum Merdeka dengan tema visual Minecraft pixel-block yang seru, edukatif, dan ramah anak.
+
+Kriteria dan arsitektur wajib:
+1. Alur Masuk Sederhana:
+   - Sambutan ramah anak "Selamat Datang di MauPintar SD Kelas 4".
+   - Input hanya Nama Siswa (Kelas otomatis "Kelas 4 SD").
+   - Pilihan Mata Pelajaran (misal: IPAS, Bahasa Indonesia, Matematika, Pendidikan Pancasila, Seni Budaya, Bahasa Inggris, PJOK, Agama).
+   - Modal Pakta Kejujuran & Instruksi yang menyenangkan sebelum mulai.
+
+2. Bank Soal & Materi Lengkap:
+   - 30 soal per mapel, terpetakan per bab & tingkat kesulitan (Mudah, Sedang, HOTS).
+   - Opsi pilihan ganda A, B, C, D diacak urutannya per sesi anak (anti-contek).
+   - Dilengkapi tabel visual/ilustrasi untuk soal perbandingan data/tabel.
+   - Materi inti per bab dilengkapi tombol audio pembacaan suara (Text-to-Speech) untuk anak SD.
+
+3. Fitur Anti-Curang Terpadu:
+   - Deteksi keluar tab/aplikasi, keluar fullscreen, split-screen, dan proteksi klik kanan/shortcut copy-paste.
+
+4. Download Gambar Kartu Hasil Otomatis (PNG):
+   - Begitu anak klik Selesai Ujian, kartu hasil (PNG 1200x675) langsung otomatis terunduh berisi: Skor, KKM 75, Status Kesiapan ("Sudah Siap Ujian Besok" / "Ayo Belajar Lagi"), jumlah kecurangan, dan percobaan ke berapa.
+
+5. Sinkronisasi Google Drive 1 Folder:
+   - Data otomatis tersimpan ke 1 Folder Drive yang terbagi per spreadsheet mapel dan diurutkan alfabetis nama anak.
+
+6. Panel Guru:
+   - Dilindungi sandi guru.
+   - Menyediakan Analitik Nilai & Kejujuran Siswa.
+   - Peta Soal & Pembahasan Lengkap (240 soal) dengan filter bab, tingkat kesulitan, tabel ilustrasi, dan akurasi jawaban anak.`;
 
 const APPS_SCRIPT_TEMPLATE = `// Google Apps Script Web App 24 Jam - MauPintar SAS Kelas 9
 // Otomatis membuat 1 Folder di Google Drive -> 8 Spreadsheet per Mapel -> Diurutkan A-Z per Nama Anak!
@@ -273,9 +308,18 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
   const [authError, setAuthError] = useState('');
   const [loadingAuth, setLoadingAuth] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<'analytics' | 'settings'>('analytics');
+  const [activeTab, setActiveTab] = useState<'analytics' | 'questions' | 'settings'>('analytics');
   const [submissions, setSubmissions] = useState<SubmissionRecord[]>([]);
   const [loadingSubs, setLoadingSubs] = useState(false);
+
+  // Question Mapper States (Panel Guru 240 Soal & Pembahasan)
+  const [questionSubject, setQuestionSubject] = useState<SubjectId>('indonesia');
+  const [questionBabFilter, setQuestionBabFilter] = useState<string>('all');
+  const [questionDifficultyFilter, setQuestionDifficultyFilter] = useState<string>('all');
+  const [questionSearchQuery, setQuestionSearchQuery] = useState('');
+  const [selectedQuestionId, setSelectedQuestionId] = useState<number | null>(null);
+  const [showClass4Modal, setShowClass4Modal] = useState(false);
+  const [copiedClass4Prompt, setCopiedClass4Prompt] = useState(false);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -473,6 +517,36 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
       };
     });
   }, [filteredSubmissions]);
+
+  // Question Bank Mappings & Analytics
+  const subjectQuestions = useMemo(
+    () => ALL_QUESTIONS.filter(q => q.subjectId === questionSubject),
+    [questionSubject]
+  );
+
+  const availableBabs = useMemo(() => {
+    return Array.from(new Set(subjectQuestions.map(q => q.bab).filter(Boolean))) as string[];
+  }, [subjectQuestions]);
+
+  const filteredQuestions = useMemo(() => {
+    return subjectQuestions.filter(q => {
+      if (questionBabFilter !== 'all' && q.bab !== questionBabFilter) return false;
+      if (questionDifficultyFilter !== 'all' && q.difficulty !== questionDifficultyFilter) return false;
+      if (questionSearchQuery.trim()) {
+        const query = questionSearchQuery.toLowerCase();
+        const matchText = q.text.toLowerCase().includes(query);
+        const matchExpl = q.explanation.toLowerCase().includes(query);
+        const matchTopic = (q.topic || '').toLowerCase().includes(query);
+        if (!matchText && !matchExpl && !matchTopic) return false;
+      }
+      return true;
+    });
+  }, [subjectQuestions, questionBabFilter, questionDifficultyFilter, questionSearchQuery]);
+
+  const subjectSubmissions = useMemo(
+    () => submissions.filter(s => s.subjectId === questionSubject),
+    [submissions, questionSubject]
+  );
 
   const trendPoints = useMemo(() => {
     return [...filteredSubmissions].reverse().slice(-15);
@@ -873,6 +947,17 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
 
           <button
             type="button"
+            onClick={() => { soundEngine.playClick(); setActiveTab('questions'); }}
+            className={`px-4 py-2 text-xs font-bold flex items-center gap-1.5 ${
+              activeTab === 'questions' ? 'mc-btn-gold' : 'mc-btn-stone'
+            }`}
+          >
+            <BookOpenCheck className="w-4 h-4" />
+            <span>Peta Soal &amp; Pembahasan (240)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => { soundEngine.playClick(); setActiveTab('settings'); }}
             className={`px-4 py-2 text-xs font-bold flex items-center gap-1.5 ${
               activeTab === 'settings' ? 'mc-btn-diamond' : 'mc-btn-stone'
@@ -884,8 +969,18 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
 
           <button
             type="button"
+            onClick={() => { soundEngine.playClick(); setShowClass4Modal(true); }}
+            className="mc-btn-oak px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 text-[#fef08a]"
+            title="Buka Template Perintah AI untuk Membangun Web Kelas 4 SD Serupa"
+          >
+            <Sparkles className="w-4 h-4 text-[#ffd84d]" />
+            <span>Prompt Kelas 4 SD</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => { soundEngine.playClick(); onClose(); }}
-            className="mc-btn-oak px-4 py-2 text-xs font-bold flex items-center gap-1.5"
+            className="mc-btn-stone px-4 py-2 text-xs font-bold flex items-center gap-1.5"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Keluar Panel</span>
@@ -1294,6 +1389,399 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
             )}
           </div>
         </div>
+      ) : activeTab === 'questions' ? (
+        /* Peta Soal & Pembahasan (240 Soal Kelas 9 Kurikulum Merdeka) */
+        <div className="space-y-6">
+          {/* Top Subject Selector Bar */}
+          <div className="mc-panel p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#c9c3b4] pb-2">
+              <div className="flex items-center gap-2">
+                <BookOpenCheck className="w-5 h-5 text-[#255917]" />
+                <h2 className="font-pixel text-sm sm:text-base text-[#111827]">
+                  Peta Bank Soal &amp; Pembahasan Lengkap (240 Soal)
+                </h2>
+              </div>
+              <span className="text-xs text-gray-600 font-semibold">
+                8 Mata Pelajaran × 30 Soal = 240 Soal Terpetakan
+              </span>
+            </div>
+
+            {/* Subject Selector Buttons */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-1">
+              {(Object.keys(SUBJECTS) as SubjectId[]).map(id => {
+                const sub = SUBJECTS[id];
+                const active = id === questionSubject;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playBlockPlace();
+                      setQuestionSubject(id);
+                      setQuestionBabFilter('all');
+                      setQuestionDifficultyFilter('all');
+                      setQuestionSearchQuery('');
+                      setSelectedQuestionId(null);
+                    }}
+                    className={`p-2.5 text-left transition-all border-2 flex flex-col justify-between ${
+                      active
+                        ? 'bg-[#1e293b] text-white border-[#ffd84d] shadow-[0_3px_0_#0f172a]'
+                        : 'bg-white text-gray-800 border-[#94a3b8] hover:bg-[#f1f5f9]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1 mb-1">
+                      <span
+                        className="w-2.5 h-2.5 rounded-none shrink-0"
+                        style={{ backgroundColor: sub.accentHex }}
+                      />
+                      <span className="text-[10px] font-mono-num font-bold opacity-80">
+                        30 Soal
+                      </span>
+                    </div>
+                    <div className="font-pixel text-xs line-clamp-1">
+                      {sub.shortName}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Subject Header & Filter Toolbar */}
+          <div className="mc-panel p-4 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#c9c3b4] pb-3">
+              <div>
+                <h3 className="font-pixel text-base text-[#111827] flex items-center gap-2">
+                  <span
+                    className="w-3.5 h-3.5 inline-block border border-black/30"
+                    style={{ backgroundColor: SUBJECTS[questionSubject].accentHex }}
+                  />
+                  <span>{SUBJECTS[questionSubject].name}</span>
+                  <span className="text-xs font-sans font-bold bg-[#e2e8f0] text-gray-700 px-2 py-0.5 border border-gray-400">
+                    {filteredQuestions.length} Soal Ditampilkan
+                  </span>
+                </h3>
+                <p className="text-xs text-gray-600 mt-1">
+                  {SUBJECTS[questionSubject].description}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span className="bg-[#dcfce7] border border-[#255917] text-[#14532d] px-2.5 py-1 flex items-center gap-1.5">
+                  <TableIcon className="w-3.5 h-3.5" />
+                  <span>3 Soal Ber-Tabel Ilustrasi</span>
+                </span>
+                <span className="bg-[#fef9c3] border border-[#ca8a04] text-[#713f12] px-2.5 py-1 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Opsi A-B-C-D Acak per Siswa</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Filter Bar: Bab, Difficulty, Search */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  Filter Bab / Wulangan / Unit:
+                </label>
+                <select
+                  value={questionBabFilter}
+                  onChange={e => {
+                    soundEngine.playClick();
+                    setQuestionBabFilter(e.target.value);
+                  }}
+                  className="mc-input w-full px-3 py-2 text-xs font-semibold"
+                >
+                  <option value="all">Semua Bab ({subjectQuestions.length} Soal)</option>
+                  {availableBabs.map(b => (
+                    <option key={b} value={b}>
+                      {b}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  Tingkat Kesulitan:
+                </label>
+                <select
+                  value={questionDifficultyFilter}
+                  onChange={e => {
+                    soundEngine.playClick();
+                    setQuestionDifficultyFilter(e.target.value);
+                  }}
+                  className="mc-input w-full px-3 py-2 text-xs font-semibold"
+                >
+                  <option value="all">Semua Tingkat Kesulitan</option>
+                  <option value="Mudah">Mudah (Pemahaman Dasar)</option>
+                  <option value="Sedang">Sedang (Aplikasi Konsep)</option>
+                  <option value="HOTS">HOTS (Analisis Tinggi)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  Cari Soal / Topik / Pembahasan:
+                </label>
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-2.5" />
+                  <input
+                    type="text"
+                    value={questionSearchQuery}
+                    onChange={e => setQuestionSearchQuery(e.target.value)}
+                    placeholder="Ketik kata kunci..."
+                    className="mc-input w-full pl-8 pr-3 py-1.5 text-xs"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Quick 1..30 Number Jump Grid */}
+            <div className="bg-[#f1f5f9] border-2 border-[#cbd5e1] p-3 space-y-2">
+              <div className="flex flex-wrap items-center justify-between text-[11px] text-gray-700 font-bold">
+                <span>Peta Nomor 1 - 30 (Klik nomor untuk lompat langsung ke kartu soal &amp; pembahasan):</span>
+                <div className="flex items-center gap-3 text-[10px]">
+                  <span className="flex items-center gap-1">
+                    <span className="w-2 h-2 bg-[#22c55e] inline-block" /> Mudah
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-2 h-2 bg-[#f59e0b] inline-block" /> Sedang
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-2 h-2 bg-[#ef4444] inline-block" /> HOTS
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <TableIcon className="w-3 h-3 text-[#0284c7]" /> Tabel
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-15 gap-1.5">
+                {subjectQuestions.map((q, idx) => {
+                  const qNum = idx + 1;
+                  const isMatch = filteredQuestions.some(fq => fq.id === q.id);
+                  const isSelected = selectedQuestionId === q.id;
+
+                  // Student accuracy rate for this question
+                  const correctSubs = subjectSubmissions.filter(s => s.correctQuestions?.includes(q.id)).length;
+                  const wrongSubs = subjectSubmissions.filter(s => s.wrongQuestions?.includes(q.id)).length;
+                  const attempts = correctSubs + wrongSubs;
+                  const accuracy = attempts > 0 ? Math.round((correctSubs / attempts) * 100) : null;
+
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => {
+                        soundEngine.playClick();
+                        setSelectedQuestionId(q.id);
+                        const el = document.getElementById(`question-card-${q.id}`);
+                        if (el) {
+                          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                      }}
+                      className={`p-1.5 text-center border transition-all text-xs flex flex-col items-center justify-between min-h-[46px] ${
+                        isSelected
+                          ? 'bg-[#1e293b] text-[#ffd84d] border-[#ffd84d] shadow-[0_2px_0_#0f172a]'
+                          : isMatch
+                          ? 'bg-white hover:bg-[#e2e8f0] text-gray-900 border-gray-400'
+                          : 'bg-gray-100 opacity-40 text-gray-500 border-dashed border-gray-300'
+                      }`}
+                      title={`Soal #${qNum}: ${q.bab || ''} - ${q.difficulty || ''}`}
+                    >
+                      <div className="flex items-center justify-between w-full px-0.5">
+                        <span
+                          className={`w-1.5 h-1.5 ${
+                            q.difficulty === 'HOTS'
+                              ? 'bg-[#ef4444]'
+                              : q.difficulty === 'Sedang'
+                              ? 'bg-[#f59e0b]'
+                              : 'bg-[#22c55e]'
+                          }`}
+                        />
+                        {q.table && <TableIcon className="w-2.5 h-2.5 text-[#0284c7]" />}
+                      </div>
+                      <span className="font-bold font-mono-num">{qNum}</span>
+                      {accuracy !== null ? (
+                        <span
+                          className={`text-[9px] font-mono-num font-bold ${
+                            accuracy >= 75 ? 'text-[#15803d]' : 'text-[#b91c1c]'
+                          }`}
+                        >
+                          {accuracy}%
+                        </span>
+                      ) : (
+                        <span className="text-[9px] text-gray-400 font-mono-num">-</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Question Cards List */}
+          <div className="space-y-5">
+            {filteredQuestions.length === 0 ? (
+              <div className="mc-panel p-8 text-center text-gray-600 space-y-2">
+                <BookOpenCheck className="w-10 h-10 mx-auto text-gray-400" />
+                <p className="font-bold">Tidak ada soal yang cocok dengan filter yang dipilih.</p>
+                <p className="text-xs">Coba ubah filter Bab atau bersihkan kata kunci pencarian.</p>
+              </div>
+            ) : (
+              filteredQuestions.map(q => {
+                const qNum = ((q.id - 1) % 30) + 1;
+                const isSelected = selectedQuestionId === q.id;
+
+                // Accuracy calculation
+                const correctSubs = subjectSubmissions.filter(s => s.correctQuestions?.includes(q.id)).length;
+                const wrongSubs = subjectSubmissions.filter(s => s.wrongQuestions?.includes(q.id)).length;
+                const attempts = correctSubs + wrongSubs;
+                const accuracy = attempts > 0 ? Math.round((correctSubs / attempts) * 100) : null;
+
+                return (
+                  <div
+                    key={q.id}
+                    id={`question-card-${q.id}`}
+                    className={`mc-panel p-5 sm:p-6 space-y-4 transition-all duration-300 ${
+                      isSelected ? 'ring-4 ring-[#ffd84d] border-[#1e293b]' : ''
+                    }`}
+                  >
+                    {/* Question Header */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#c9c3b4] pb-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-pixel text-sm sm:text-base text-[#111827] bg-[#f8fafc] px-3 py-1 border-2 border-gray-400">
+                          Nomor #{qNum}
+                        </span>
+                        <span className="text-xs text-gray-500 font-mono-num font-semibold">
+                          (Bank ID #{q.id})
+                        </span>
+                        {q.bab && (
+                          <span className="text-xs font-bold bg-[#e0e7ff] text-[#3730a3] border border-[#a5b4fc] px-2.5 py-0.5">
+                            {q.bab}
+                          </span>
+                        )}
+                        {q.topic && (
+                          <span className="text-xs text-gray-700 bg-white border border-gray-300 px-2 py-0.5">
+                            {q.topic}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        {q.difficulty && (
+                          <span
+                            className={`text-xs font-bold px-2.5 py-0.5 border ${
+                              q.difficulty === 'HOTS'
+                                ? 'bg-[#fee2e2] text-[#991b1b] border-[#f87171]'
+                                : q.difficulty === 'Sedang'
+                                ? 'bg-[#fef3c7] text-[#92400e] border-[#fcd34d]'
+                                : 'bg-[#dcfce7] text-[#166534] border-[#86efac]'
+                            }`}
+                          >
+                            Tingkat: {q.difficulty}
+                          </span>
+                        )}
+
+                        {q.table && (
+                          <span className="text-xs font-bold bg-[#e0f2fe] text-[#0369a1] border border-[#7dd3fc] px-2.5 py-0.5 flex items-center gap-1">
+                            <TableIcon className="w-3.5 h-3.5" />
+                            <span>Tabel Ilustrasi</span>
+                          </span>
+                        )}
+
+                        {accuracy !== null && (
+                          <span
+                            className={`text-xs font-bold px-2.5 py-0.5 border font-mono-num ${
+                              accuracy >= 75
+                                ? 'bg-[#dcfce7] text-[#166534] border-[#86efac]'
+                                : 'bg-[#fee2e2] text-[#991b1b] border-[#f87171]'
+                            }`}
+                          >
+                            Akurasi Siswa: {accuracy}% ({correctSubs}/{attempts})
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Question Body */}
+                    <div className="text-sm sm:text-base text-gray-900 leading-relaxed font-serif">
+                      {q.text}
+                    </div>
+
+                    {/* Illustrated Table if present */}
+                    {q.table && (
+                      <div className="my-3">
+                        <QuestionTableIllustration table={q.table} />
+                      </div>
+                    )}
+
+                    {/* Options Grid (A, B, C, D) with highlighted correct answer */}
+                    <div className="space-y-2 pt-1">
+                      <div className="text-[11px] font-bold text-gray-600 uppercase tracking-wide">
+                        Pilihan Jawaban (Kunci Jawaban Ditandai Warna Hijau):
+                      </div>
+                      <div className="grid grid-cols-1 gap-2">
+                        {(['A', 'B', 'C', 'D'] as const).map(key => {
+                          const isCorrect = key === q.correctAnswer;
+                          return (
+                            <div
+                              key={key}
+                              className={`p-3 text-xs sm:text-sm flex items-start gap-3 border-2 transition-all ${
+                                isCorrect
+                                  ? 'bg-[#dcfce7] border-[#16a34a] text-[#14532d] shadow-[0_2px_0_#15803d]'
+                                  : 'bg-[#fafafa] border-gray-300 text-gray-700'
+                              }`}
+                            >
+                              <div
+                                className={`w-7 h-7 flex items-center justify-center font-bold text-xs shrink-0 border ${
+                                  isCorrect
+                                    ? 'bg-[#16a34a] text-white border-[#14532d]'
+                                    : 'bg-white text-gray-800 border-gray-400'
+                                }`}
+                              >
+                                {key}
+                              </div>
+                              <div className="flex-1 pt-0.5">
+                                <span className={isCorrect ? 'font-bold' : ''}>
+                                  {q.options[key]}
+                                </span>
+                              </div>
+                              {isCorrect && (
+                                <span className="bg-[#15803d] text-white text-[11px] font-pixel px-2 py-0.5 flex items-center gap-1 shrink-0">
+                                  <Check className="w-3 h-3" />
+                                  <span>KUNCI BENAR</span>
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Explanation Box */}
+                    <div className="bg-[#fefce8] border-2 border-[#ca8a04] p-4 text-xs sm:text-sm text-[#713f12] space-y-2">
+                      <div className="flex items-center gap-2 font-bold font-pixel text-[#854d0e]">
+                        <HelpCircle className="w-4 h-4 text-[#ca8a04]" />
+                        <span>Pembahasan Lengkap &amp; Rasional Kunci Jawaban:</span>
+                      </div>
+                      <p className="leading-relaxed pl-6 text-gray-800">
+                        {q.explanation}
+                      </p>
+                      <div className="text-[11px] text-gray-500 pl-6 pt-1 border-t border-[#fde047] flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-[#ca8a04] shrink-0" />
+                        <span>
+                          Sistem anti-contek MauPintar mengacak urutan opsi A-B-C-D pada layar ujian setiap siswa secara independen menggunakan entropi acak kriptografi.
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </div>
       ) : (
         /* Settings: 1-Folder Google Drive per Mapel & 24/7 Unattended Sync */
         <div className="space-y-6">
@@ -1570,6 +2058,74 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
               >
                 Ya, Buat &amp; Sinkronkan Drive
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Template Perintah AI untuk Membangun Web Kelas 4 SD Serupa */}
+      {showClass4Modal && (
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+          <div className="mc-panel max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start justify-between gap-3 border-b-2 border-[#c9c3b4] pb-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 bg-[#1e293b] border-2 border-[#ffd84d] text-[#ffd84d] flex items-center justify-center shrink-0">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-pixel text-base text-[#111827]">
+                    Perintah AI (Prompt) Pembuatan Web Kelas 4 SD
+                  </h3>
+                  <p className="text-xs text-gray-600">
+                    Instruksi komprehensif untuk membangun aplikasi ujian serupa khusus Kelas 4 SD
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowClass4Modal(false)}
+                className="mc-btn-stone px-2.5 py-1 text-xs font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <p className="text-xs text-gray-700 leading-relaxed">
+              Semua sistem (alur masuk nama anak saja, modal pakta kejujuran, acak opsi A-B-C-D, deteksi kecurangan, auto-download gambar PNG hasil ujian, sinkronisasi Google Drive 1 folder per mapel A-Z, dan panel guru pemetaan soal) telah teruji dan siap diduplikasi untuk Kelas 4 SD menggunakan perintah siap pakai berikut:
+            </p>
+
+            <div className="relative">
+              <pre className="bg-[#1e293b] text-[#f8fafc] p-4 text-xs font-mono whitespace-pre-wrap rounded border-2 border-gray-700 max-h-80 overflow-y-auto leading-relaxed">
+                {CLASS_4_MASTER_PROMPT}
+              </pre>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t-2 border-[#c9c3b4]">
+              <span className="text-xs text-gray-600 font-semibold">
+                {copiedClass4Prompt ? '✓ Perintah berhasil disalin ke clipboard!' : 'Klik tombol di kanan untuk menyalin perintah.'}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playClick();
+                    navigator.clipboard?.writeText(CLASS_4_MASTER_PROMPT);
+                    setCopiedClass4Prompt(true);
+                    setTimeout(() => setCopiedClass4Prompt(false), 3000);
+                  }}
+                  className="mc-btn-emerald px-4 py-2 text-xs font-bold flex items-center gap-1.5"
+                >
+                  <Copy className="w-4 h-4" />
+                  <span>{copiedClass4Prompt ? 'Tersalin!' : 'Salin Perintah'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowClass4Modal(false)}
+                  className="mc-btn-stone px-4 py-2 text-xs font-bold"
+                >
+                  Tutup
+                </button>
+              </div>
             </div>
           </div>
         </div>
