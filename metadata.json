@@ -1,0 +1,6 @@
+{
+  "name": "SAS Pintar - MauPintar Bimbingan Belajar",
+  "description": "Aplikasi Web Persiapan Ujian SAS Kurikulum Merdeka lengkap dengan pengawas kejujuran, materi inti, dan integrasi Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

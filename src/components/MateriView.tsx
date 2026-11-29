@@ -1,0 +1,295 @@
+import React from 'react';
+import { SubjectId } from '../types';
+import { SUBJECTS } from '../data/questions';
+import { soundEngine } from '../utils/sound';
+import {
+  BookOpen,
+  Volume2,
+  ArrowLeft,
+  Play,
+  ExternalLink,
+  Lightbulb,
+  Calculator,
+  CheckCircle2
+} from 'lucide-react';
+
+interface MateriViewProps {
+  subjectId: SubjectId;
+  onSelectSubject: (id: SubjectId) => void;
+  onBackToWelcome: () => void;
+  onGoToExam: () => void;
+}
+
+export const MateriView: React.FC<MateriViewProps> = ({
+  subjectId,
+  onSelectSubject,
+  onBackToWelcome,
+  onGoToExam
+}) => {
+  const subject = SUBJECTS[subjectId];
+  const speechLang: 'id-ID' | 'en-US' = subjectId === 'english' ? 'en-US' : 'id-ID';
+
+  const handleReadSection = (index: number) => {
+    const sec = subject.materiSections[index];
+    if (!sec) return;
+    soundEngine.unlockAudio();
+    soundEngine.playClick();
+
+    const parts = [
+      sec.title,
+      sec.summary,
+      sec.keyPoints.join('. '),
+      sec.formulasOrRules && sec.formulasOrRules.length > 0
+        ? (subjectId === 'english' ? 'Key rules: ' : 'Aturan atau rumus wajib: ') + sec.formulasOrRules.join('. ')
+        : '',
+      sec.thinkingPattern
+        ? (subjectId === 'english' ? 'Thinking pattern: ' : 'Pola berpikir menjawab soal: ') + sec.thinkingPattern
+        : ''
+    ].filter(Boolean);
+
+    soundEngine.speak(parts.join('. '), speechLang, true);
+  };
+
+  const handleReadAllMateri = () => {
+    soundEngine.unlockAudio();
+    soundEngine.playClick();
+    const fullText = subject.materiSections
+      .map(sec => `${sec.title}. ${sec.summary}. ${sec.keyPoints.join('. ')}`)
+      .join('. ');
+    soundEngine.speak(`${subject.materiTitle}. ${fullText}`, speechLang, true);
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+      {/* Top Action Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.stopSpeech();
+            soundEngine.playClick();
+            onBackToWelcome();
+          }}
+          className="mc-btn-stone px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Kembali ke Beranda</span>
+        </button>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={handleReadAllMateri}
+            className="mc-btn-oak px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2"
+          >
+            <Volume2 className="w-4 h-4" />
+            <span>Bacakan Semua Materi</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.stopSpeech();
+              soundEngine.playLevelUp();
+              onGoToExam();
+            }}
+            className="mc-btn-emerald px-5 py-2.5 font-pixel text-xs sm:text-sm flex items-center gap-2"
+          >
+            <Play className="w-4 h-4 fill-current" />
+            <span>Siap Ujian {subject.shortName}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Subject Switcher Tabs */}
+      <div className="mc-panel-dark p-3">
+        <div className="text-[11px] font-pixel text-[#ffd84d] mb-2 px-1">
+          Pilih Mata Pelajaran Materi Inti (8 Mapel):
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+          {(Object.keys(SUBJECTS) as SubjectId[]).map(id => {
+            const item = SUBJECTS[id];
+            const active = id === subjectId;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  soundEngine.stopSpeech();
+                  soundEngine.playBlockPlace();
+                  onSelectSubject(id);
+                }}
+                className={`px-2.5 py-2 text-xs font-bold text-center transition-all ${
+                  active
+                    ? 'mc-btn-emerald'
+                    : 'mc-btn-stone opacity-85 hover:opacity-100'
+                }`}
+              >
+                {item.shortName}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Header Banner */}
+      <div className="mc-panel p-6 sm:p-7">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <span
+                className="inline-block w-4 h-4 border-2 border-black"
+                style={{ backgroundColor: subject.accentHex }}
+              />
+              <span className="font-pixel text-xs text-[#255917]">
+                Rangkuman Kurikulum Merdeka · Kemendikbudristek
+              </span>
+            </div>
+            <h1 className="font-pixel text-xl sm:text-2xl text-[#111827]">
+              {subject.materiTitle}
+            </h1>
+            <p className="text-sm text-gray-700 leading-relaxed max-w-3xl">
+              Pelajari konsep kunci, definisi wajib, kaidah bahasa/rumus, dan pola cara berpikir di bawah ini sebelum mengerjakan soal ujian {subject.name}.
+            </p>
+          </div>
+
+          <a
+            href={subject.textbookReference.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mc-btn-diamond px-4 py-3 text-xs font-bold flex items-center gap-2 shrink-0 self-start"
+          >
+            <BookOpen className="w-4 h-4 shrink-0" />
+            <span>Sumber Buku Resmi</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+          </a>
+        </div>
+        <div className="mt-3 text-xs text-gray-600">
+          Rujukan Utama: <span className="font-semibold text-gray-800">{subject.textbookReference.title}</span>
+        </div>
+      </div>
+
+      {/* Materi Sections */}
+      <div className="space-y-6">
+        {subject.materiSections.map((sec, idx) => (
+          <section key={sec.title} className="mc-panel p-6 sm:p-7 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#c9c3b4] pb-4">
+              <div className="flex items-start gap-3">
+                <span className="mc-btn-emerald px-3 py-1 font-pixel text-xs shrink-0">
+                  Bab {idx + 1}
+                </span>
+                <h2 className="font-pixel text-base sm:text-lg text-[#1f2937] leading-snug">
+                  {sec.title}
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleReadSection(idx)}
+                className="mc-btn-oak px-3.5 py-2 text-xs font-bold flex items-center gap-2 shrink-0 self-start sm:self-auto"
+              >
+                <Volume2 className="w-4 h-4" />
+                <span>Bacakan Materi</span>
+              </button>
+            </div>
+
+            <p className="text-sm sm:text-base text-[#1f2937] font-medium leading-relaxed bg-white/80 border-2 border-[#d5cfc0] p-4">
+              {sec.summary}
+            </p>
+
+            {/* Key Points */}
+            <div className="space-y-2.5">
+              <h3 className="font-pixel text-xs text-[#255917] uppercase tracking-wider">
+                Konsep Kunci & Definisi Wajib
+              </h3>
+              <ul className="space-y-2">
+                {sec.keyPoints.map((pt, i) => (
+                  <li key={i} className="flex items-start gap-2.5 text-sm text-[#111827] leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 text-[#3b8526] shrink-0 mt-1" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Formulas or Rules */}
+            {sec.formulasOrRules && sec.formulasOrRules.length > 0 && (
+              <div className="bg-[#eff6ff] border-3 border-[#1d4ed8] p-4 space-y-2">
+                <div className="flex items-center gap-2 font-pixel text-xs text-[#1e40af]">
+                  <Calculator className="w-4 h-4 shrink-0" />
+                  <span>Rumus, Tajwid, atau Kaidah Wajib Ingat</span>
+                </div>
+                <ul className="space-y-1.5 text-sm text-[#1e3a8a] font-medium">
+                  {sec.formulasOrRules.map((rule, rIdx) => (
+                    <li key={rIdx} className="flex items-start gap-2">
+                      <span className="font-mono-num font-bold">▪</span>
+                      <span>{rule}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Thinking Pattern */}
+            {sec.thinkingPattern && (
+              <div className="bg-[#fffbeb] border-3 border-[#b45309] p-4 flex items-start gap-3">
+                <Lightbulb className="w-5 h-5 text-[#b45309] shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-pixel text-xs text-[#92400e] mb-1">
+                    Pola Cara Berpikir Menjawab Soal
+                  </div>
+                  <p className="text-sm text-[#78350f] font-medium leading-relaxed">
+                    {sec.thinkingPattern}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Verified Source Links */}
+            {sec.sources && sec.sources.length > 0 && (
+              <div className="pt-2 border-t border-[#d5cfc0] flex flex-wrap items-center gap-3 text-xs">
+                <span className="font-bold text-gray-600">Tautan Sumber Terpercaya:</span>
+                {sec.sources.map((src, sIdx) => (
+                  <a
+                    key={sIdx}
+                    href={src.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#0e7490] hover:underline font-semibold"
+                  >
+                    <span>{src.title}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+
+      {/* Bottom CTA */}
+      <div className="mc-panel-oak p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-white">
+        <div>
+          <h3 className="font-pixel text-base text-[#fff8dc]">
+            Sudah Memahami Materi {subject.name}?
+          </h3>
+          <p className="text-xs sm:text-sm text-[#fef3c7] mt-1">
+            Lanjutkan ke halaman ujian untuk menguji pemahamanmu dengan mode Simulasi Penuh atau Latihan Cepat.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.stopSpeech();
+            soundEngine.playLevelUp();
+            onGoToExam();
+          }}
+          className="mc-btn-emerald px-6 py-3 font-pixel text-sm flex items-center gap-2 shrink-0"
+        >
+          <Play className="w-4 h-4 fill-current" />
+          <span>Mulai Ujian Sekarang</span>
+        </button>
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,15 @@
+{
+  "ses_uji_offline_002": {
+    "sessionId": "ses_uji_offline_002",
+    "studentName": "Dimas Prakoso (Uji Coba Guru Off)",
+    "studentClass": "8B",
+    "subjectId": "english",
+    "mode": "quick",
+    "answers": {
+      "31": "A",
+      "32": "B"
+    },
+    "remainingSeconds": 850,
+    "updatedAt": "2026-11-29T02:45:42.474Z"
+  }
+}

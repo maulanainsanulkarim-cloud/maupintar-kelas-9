@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --mc-sky: #78a7ff;
+    --mc-grass: #5d8c37;
+    --mc-grass-dark: #3f6622;
+    --mc-dirt: #866043;
+    --mc-stone: #c6c6c6;
+    --mc-stone-dark: #555555;
+    --mc-parchment: #f5f2e9;
+    --mc-oak: #a47449;
+    --mc-emerald: #2ea043;
+    --mc-redstone: #cf222e;
+    --mc-deepslate: #22252a;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #2b2d31;
+    background-image:
+      linear-gradient(to bottom, rgba(34, 37, 42, 0.92), rgba(26, 29, 34, 0.96)),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 31px,
+        rgba(255, 255, 255, 0.03) 31px,
+        rgba(255, 255, 255, 0.03) 32px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 31px,
+        rgba(255, 255, 255, 0.03) 31px,
+        rgba(255, 255, 255, 0.03) 32px
+      );
+    color: #1f2937;
+    min-height: 100vh;
+  }
+}
+
+.font-pixel {
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+}
+
+.font-pixel-title {
+  font-family: 'Press Start 2P', 'Silkscreen', monospace;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minecraft Grass Strip Divider */
+.mc-grass-strip {
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    #5d8c37 0px,
+    #5d8c37 16px,
+    #4c772b 16px,
+    #4c772b 32px,
+    #689b3f 32px,
+    #689b3f 48px
+  );
+  border-bottom: 4px solid #3d2a1d;
+}
+
+/* Authentic Minecraft GUI Stone Panel (High-readability light stone / parchment) */
+.mc-panel {
+  background-color: #f4f1e8;
+  border: 4px solid #2b2b2b;
+  box-shadow:
+    inset 4px 4px 0px #ffffff,
+    inset -4px -4px 0px #c9c3b4,
+    0 6px 0px #16181c;
+  border-radius: 2px;
+}
+
+/* Minecraft Dark Deepslate Panel */
+.mc-panel-dark {
+  background-color: #25282e;
+  border: 4px solid #121417;
+  box-shadow:
+    inset 3px 3px 0px #3a3f48,
+    inset -3px -3px 0px #17191d,
+    0 6px 0px #0d0e11;
+  border-radius: 2px;
+}
+
+/* Minecraft Oak Plank Card */
+.mc-panel-oak {
+  background-color: #c29364;
+  border: 4px solid #4a2e16;
+  box-shadow:
+    inset 3px 3px 0px #ddb387,
+    inset -3px -3px 0px #8d613a,
+    0 6px 0px #2b1a0c;
+  border-radius: 2px;
+}
+
+/* Tactile Minecraft Buttons */
+.mc-btn-emerald {
+  background-color: #3b8526;
+  color: #ffffff;
+  border: 3px solid #1b3d12;
+  box-shadow:
+    inset 3px 3px 0px #62b849,
+    inset -3px -3px 0px #275e18,
+    0 4px 0px #142c0d;
+  border-radius: 2px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+.mc-btn-emerald:hover:not(:disabled) {
+  background-color: #45992d;
+}
+.mc-btn-emerald:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 3px 3px 0px #275e18,
+    inset -3px -3px 0px #62b849,
+    0 1px 0px #142c0d;
+}
+
+.mc-btn-oak {
+  background-color: #a47449;
+  color: #ffffff;
+  border: 3px solid #4a2e16;
+  box-shadow:
+    inset 3px 3px 0px #c89b6e,
+    inset -3px -3px 0px #734d2d,
+    0 4px 0px #35200e;
+  border-radius: 2px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+.mc-btn-oak:hover:not(:disabled) {
+  background-color: #b48254;
+}
+.mc-btn-oak:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 3px 3px 0px #734d2d,
+    inset -3px -3px 0px #c89b6e,
+    0 1px 0px #35200e;
+}
+
+.mc-btn-redstone {
+  background-color: #c52828;
+  color: #ffffff;
+  border: 3px solid #590d0d;
+  box-shadow:
+    inset 3px 3px 0px #ef5350,
+    inset -3px -3px 0px #8e1717,
+    0 4px 0px #3b0808;
+  border-radius: 2px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+.mc-btn-redstone:hover:not(:disabled) {
+  background-color: #d93030;
+}
+.mc-btn-redstone:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 3px 3px 0px #8e1717,
+    inset -3px -3px 0px #ef5350,
+    0 1px 0px #3b0808;
+}
+
+.mc-btn-stone {
+  background-color: #7d7d7d;
+  color: #ffffff;
+  border: 3px solid #2b2b2b;
+  box-shadow:
+    inset 3px 3px 0px #a8a8a8,
+    inset -3px -3px 0px #525252,
+    0 4px 0px #1c1c1c;
+  border-radius: 2px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+.mc-btn-stone:hover:not(:disabled) {
+  background-color: #8c8c8c;
+}
+.mc-btn-stone:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 3px 3px 0px #525252,
+    inset -3px -3px 0px #a8a8a8,
+    0 1px 0px #1c1c1c;
+}
+
+.mc-btn-diamond {
+  background-color: #0e7490;
+  color: #ffffff;
+  border: 3px solid #083344;
+  box-shadow:
+    inset 3px 3px 0px #22d3ee,
+    inset -3px -3px 0px #0a5266,
+    0 4px 0px #05222d;
+  border-radius: 2px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+.mc-btn-diamond:hover:not(:disabled) {
+  background-color: #0891b2;
+}
+.mc-btn-diamond:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 3px 3px 0px #0a5266,
+    inset -3px -3px 0px #22d3ee,
+    0 1px 0px #05222d;
+}
+
+/* Minecraft Input Field */
+.mc-input {
+  background-color: #ffffff;
+  border: 3px solid #3d3d3d;
+  box-shadow: inset 3px 3px 0px #d4d0c5;
+  color: #111827;
+  border-radius: 2px;
+}
+.mc-input:focus {
+  border-color: #3b8526;
+  outline: none;
+}
+
+/* Exam text non-selectable protection */
+.exam-protected {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}

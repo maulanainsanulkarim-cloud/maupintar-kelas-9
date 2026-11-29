@@ -1,0 +1,102 @@
+[
+  {
+    "sessionId": "session_test_sidoarjo_001",
+    "submittedAt": "2026-11-28T10:30:00.000Z",
+    "studentName": "Rina Amalia Putri (Uji Coba Sistem)",
+    "studentClass": "8A",
+    "subjectId": "indonesia",
+    "subjectName": "Bahasa Indonesia",
+    "mode": "full",
+    "finalScore": 93,
+    "passedKKM": true,
+    "correctCount": 28,
+    "wrongCount": 2,
+    "totalQuestions": 30,
+    "correctQuestions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "wrongQuestions": [
+      29,
+      30
+    ],
+    "cheatingStats": {
+      "tabExitCount": 0,
+      "splitFullscreenCount": 0,
+      "copyShortcutCount": 0,
+      "totalCheating": 0,
+      "honestyStatus": "Jujur Penuh",
+      "details": [
+        "Uji coba sistem otomatis berjalan normal, offline & server tersimpan aman."
+      ]
+    },
+    "googleSheetsSynced": false,
+    "googleSheetsStatus": "Tersimpan di server lokal (siap disinkronkan)"
+  },
+  {
+    "sessionId": "ses_uji_offline_002",
+    "submittedAt": "2026-11-29T02:45:00.000Z",
+    "studentName": "Dimas Prakoso (Uji Coba Guru Off)",
+    "studentClass": "8B",
+    "subjectId": "english",
+    "subjectName": "Bahasa Inggris",
+    "mode": "quick",
+    "finalScore": 90,
+    "passedKKM": true,
+    "correctCount": 9,
+    "wrongCount": 1,
+    "totalQuestions": 10,
+    "correctQuestions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "wrongQuestions": [
+      10
+    ],
+    "cheatingStats": {
+      "tabExitCount": 0,
+      "splitFullscreenCount": 0,
+      "copyShortcutCount": 0,
+      "totalCheating": 0,
+      "honestyStatus": "Jujur Penuh",
+      "details": [
+        "Uji coba guru off berhasil simpan otomatis."
+      ]
+    },
+    "googleSheetsSynced": false,
+    "googleSheetsStatus": "Menunggu sinkronisasi (URL Apps Script belum diatur)"
+  }
+]
