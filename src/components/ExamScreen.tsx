@@ -9,6 +9,12 @@ import {
 } from '../types';
 import { ALL_QUESTIONS, SUBJECTS } from '../data/questions';
 import { soundEngine } from '../utils/sound';
+import {
+  preloadMauPintarLogo,
+  evaluateAndGenerateCardForSession,
+  triggerPngDownload,
+  GeneratedResultCard
+} from '../utils/resultCardImage';
 import { AntiCheatMonitor } from './AntiCheatMonitor';
 import {
   Clock,
@@ -32,7 +38,7 @@ interface ExamScreenProps {
     fullscreen: boolean;
   };
   resumedSession?: StudentSession | null;
-  onFinishExam: (finalSession: StudentSession) => void;
+  onFinishExam: (finalSession: StudentSession, preGeneratedCard?: GeneratedResultCard) => void;
   onAbortExam: () => void;
 }
 
@@ -193,20 +199,21 @@ export const ExamScreen: React.FC<ExamScreenProps> = ({
     }
   }, []);
 
-  // Save immediately when exam session initializes
+  // Save immediately when exam session initializes & preload Mau Pintar stamp logo
   useEffect(() => {
     persistProgress(sessionRef.current, true);
+    void preloadMauPintarLogo();
   }, [persistProgress]);
 
   // Finish handler
-  const finalizeExam = useCallback(() => {
+  const finalizeExam = useCallback((preGeneratedCard?: GeneratedResultCard) => {
     if (finishedRef.current) return;
     finishedRef.current = true;
     soundEngine.stopSpeech();
     if (typeof document !== 'undefined' && document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
     }
-    onFinishExam(sessionRef.current);
+    onFinishExam(sessionRef.current, preGeneratedCard);
   }, [onFinishExam]);
 
   // Countdown timer
@@ -597,7 +604,10 @@ export const ExamScreen: React.FC<ExamScreenProps> = ({
                 onClick={() => {
                   soundEngine.playLevelUp();
                   setShowConfirmModal(false);
-                  finalizeExam();
+                  const card = evaluateAndGenerateCardForSession(sessionRef.current);
+                  const okDownload = triggerPngDownload(card.dataUrl, card.filename);
+                  card.autoDownloaded = okDownload;
+                  finalizeExam(card);
                 }}
                 className="mc-btn-emerald px-5 py-2.5 font-pixel text-xs sm:text-sm"
               >

@@ -6,8 +6,12 @@ import { upsertLocalSubmission } from '../utils/localSubmissions';
 import {
   getOrAssignAttemptNumber,
   computeReadinessInfo,
-  generateResultCardPng,
-  triggerPngDownload
+  generateResultCardImage,
+  triggerPngDownload,
+  preloadMauPintarLogo,
+  canShareImageFiles,
+  shareResultImageMobile,
+  GeneratedResultCard
 } from '../utils/resultCardImage';
 import { ACTIVE_SESSION_STORAGE_KEY } from './ExamScreen';
 import { QuestionTableIllustration } from './QuestionTableIllustration';
@@ -22,6 +26,7 @@ import {
   CloudUpload,
   Download,
   Image as ImageIcon,
+  Share2,
   Volume2,
   ChevronDown,
   ChevronUp
@@ -29,6 +34,7 @@ import {
 
 interface ResultScreenProps {
   session: StudentSession;
+  initialResultCard?: GeneratedResultCard | null;
   onRestartHome: () => void;
   onRetrySubject: (subjectId: SubjectId) => void;
   onOpenMateri: (subjectId: SubjectId) => void;
@@ -36,13 +42,14 @@ interface ResultScreenProps {
 
 export const ResultScreen: React.FC<ResultScreenProps> = ({
   session,
+  initialResultCard,
   onRestartHome,
   onRetrySubject,
   onOpenMateri
 }) => {
   const subject = SUBJECTS[session.subjectId];
   const submittedOnceRef = useRef(false);
-  const downloadedOnceRef = useRef(false);
+  const downloadedOnceRef = useRef(Boolean(initialResultCard));
 
   const [syncState, setSyncState] = useState<{
     loading: boolean;
@@ -56,14 +63,31 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
 
   const [resultImage, setResultImage] = useState<{
     dataUrl: string;
+    jpgDataUrl: string;
     filename: string;
+    jpgFilename: string;
+    sealCode: string;
     autoDownloaded: boolean;
-  }>({
-    dataUrl: '',
-    filename: '',
-    autoDownloaded: false
-  });
-  const [showImagePreview, setShowImagePreview] = useState(false);
+  }>(() =>
+    initialResultCard
+      ? {
+          dataUrl: initialResultCard.dataUrl,
+          jpgDataUrl: initialResultCard.jpgDataUrl,
+          filename: initialResultCard.filename,
+          jpgFilename: initialResultCard.jpgFilename,
+          sealCode: initialResultCard.sealCode,
+          autoDownloaded: Boolean(initialResultCard.autoDownloaded)
+        }
+      : {
+          dataUrl: '',
+          jpgDataUrl: '',
+          filename: '',
+          jpgFilename: '',
+          sealCode: '',
+          autoDownloaded: false
+        }
+  );
+  const [showImagePreview, setShowImagePreview] = useState(true);
   const [showReview, setShowReview] = useState(true);
 
   const evaluation = useMemo(() => {
@@ -170,33 +194,40 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
       soundEngine.speak(msg, 'id-ID', false);
     }
 
-    const submittedAtIso = new Date().toISOString();
+    const submittedAtIso = initialResultCard?.submittedAtIso || new Date().toISOString();
 
     if (!downloadedOnceRef.current) {
       downloadedOnceRef.current = true;
-      const card = generateResultCardPng({
-        sessionId: session.sessionId,
-        studentName: session.studentName,
-        subjectName: subject.name,
-        mode: session.mode,
-        attemptNumber: evaluation.attemptNumber,
-        finalScore: evaluation.finalScore,
-        passedKKM: evaluation.passedKKM,
-        correctCount: evaluation.correctCount,
-        wrongCount: evaluation.wrongCount,
-        totalQuestions: evaluation.totalQuestions,
-        cheatingStats: session.cheatingStats,
-        readinessLabel: evaluation.readiness.shortLabel,
-        readinessDetail: evaluation.readiness.detailText,
-        readinessTone: evaluation.readiness.tone,
-        submittedAtIso
-      });
-      const okDownload = triggerPngDownload(card.dataUrl, card.filename);
-      setResultImage({
-        dataUrl: card.dataUrl,
-        filename: card.filename,
-        autoDownloaded: okDownload
-      });
+      void (async () => {
+        const logoImage = await preloadMauPintarLogo();
+        const card = generateResultCardImage({
+          sessionId: session.sessionId,
+          studentName: session.studentName,
+          subjectName: subject.name,
+          mode: session.mode,
+          attemptNumber: evaluation.attemptNumber,
+          finalScore: evaluation.finalScore,
+          passedKKM: evaluation.passedKKM,
+          correctCount: evaluation.correctCount,
+          wrongCount: evaluation.wrongCount,
+          totalQuestions: evaluation.totalQuestions,
+          cheatingStats: session.cheatingStats,
+          readinessLabel: evaluation.readiness.shortLabel,
+          readinessDetail: evaluation.readiness.detailText,
+          readinessTone: evaluation.readiness.tone,
+          submittedAtIso,
+          logoImage
+        });
+        const okDownload = triggerPngDownload(card.dataUrl, card.filename);
+        setResultImage({
+          dataUrl: card.dataUrl,
+          jpgDataUrl: card.jpgDataUrl,
+          filename: card.filename,
+          jpgFilename: card.jpgFilename,
+          sealCode: card.sealCode,
+          autoDownloaded: okDownload
+        });
+      })();
     }
 
     if (submittedOnceRef.current) return;
@@ -227,7 +258,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
     lastPayloadRef.current = payload;
     upsertLocalSubmission(payload);
     void submitPayloadToServer(payload);
-  }, [evaluation, session, subject.name]);
+  }, [evaluation, initialResultCard, session, subject.name]);
 
   const handleSpeakResult = () => {
     soundEngine.unlockAudio();
@@ -345,47 +376,89 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
 
             {/* Auto-Downloaded Student Photo Backup Card */}
             {resultImage.dataUrl && (
-              <div className="bg-[#f0fdf4] border-2 border-[#255917] p-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="text-xs text-[#14532d] font-medium">
-                  <strong>Backup Foto Nilai (.PNG):</strong>{' '}
-                  {resultImage.autoDownloaded
-                    ? 'Sudah otomatis terunduh ke perangkat kamu! Simpan gambar ini jika diperlukan.'
-                    : 'Klik tombol unduh untuk menyimpan foto kartu nilai.'}
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundEngine.playClick();
-                      setShowImagePreview(prev => !prev);
-                    }}
-                    className="mc-btn-stone px-3 py-1.5 text-xs font-bold flex items-center gap-1.5"
-                  >
-                    <ImageIcon className="w-3.5 h-3.5" />
-                    <span>{showImagePreview ? 'Tutup Foto' : 'Lihat Foto Nilai'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundEngine.playXpOrb();
-                      triggerPngDownload(resultImage.dataUrl, resultImage.filename);
-                    }}
-                    className="mc-btn-emerald px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Unduh Foto (.PNG)</span>
-                  </button>
+              <div className="bg-[#f0fdf4] border-2 border-[#255917] p-3.5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="text-xs text-[#14532d] font-medium space-y-0.5">
+                    <div>
+                      <strong>Backup Kartu Nilai Berstempel MauPintar (.PNG):</strong>{' '}
+                      {resultImage.autoDownloaded
+                        ? 'Otomatis terunduh ke folder Unduhan/Download HP & perangkat kamu!'
+                        : 'Klik tombol unduh di samping untuk menyimpan kartu nilai berstempel.'}
+                    </div>
+                    {resultImage.sealCode && (
+                      <div className="font-mono-num text-[11px] text-[#1e3a8a] font-bold">
+                        Segel Anti-Edit AI: {resultImage.sealCode} · Dilengkapi Logo & Stempel Resmi Mau Pintar
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundEngine.playClick();
+                        setShowImagePreview(prev => !prev);
+                      }}
+                      className="mc-btn-stone px-3 py-1.5 text-xs font-bold flex items-center gap-1.5"
+                    >
+                      <ImageIcon className="w-3.5 h-3.5" />
+                      <span>{showImagePreview ? 'Sembunyikan Kartu' : 'Lihat Kartu'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundEngine.playXpOrb();
+                        triggerPngDownload(resultImage.dataUrl, resultImage.filename);
+                      }}
+                      className="mc-btn-emerald px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Unduh PNG</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundEngine.playXpOrb();
+                        triggerPngDownload(resultImage.jpgDataUrl, resultImage.jpgFilename);
+                      }}
+                      className="mc-btn-oak px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Unduh JPG</span>
+                    </button>
+                    {canShareImageFiles() && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          soundEngine.playXpOrb();
+                          void shareResultImageMobile(
+                            resultImage.jpgDataUrl || resultImage.dataUrl,
+                            resultImage.jpgFilename || resultImage.filename,
+                            session.studentName,
+                            subject.name,
+                            evaluation.finalScore
+                          );
+                        }}
+                        className="mc-btn-diamond px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5"
+                      >
+                        <Share2 className="w-3.5 h-3.5" />
+                        <span>Simpan ke Galeri HP</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
 
             {showImagePreview && resultImage.dataUrl && (
-              <div className="bg-white border-2 border-[#2b2b2b] p-3 text-center">
+              <div className="bg-white border-2 border-[#2b2b2b] p-3 text-center space-y-2">
                 <img
                   src={resultImage.dataUrl}
-                  alt="Kartu Hasil Ujian Mau Pintar"
+                  alt="Kartu Hasil Ujian Mau Pintar Berstempel Resmi"
                   className="max-w-sm w-full mx-auto border-2 border-gray-400"
                 />
+                <p className="text-[11px] text-gray-500 font-medium">
+                  Jika unduhan otomatis belum muncul di Galeri iPhone/HP tertentu, tekan tahan gambar di atas lalu pilih Simpan Gambar atau klik &quot;Simpan ke Galeri HP&quot;.
+                </p>
               </div>
             )}
           </div>

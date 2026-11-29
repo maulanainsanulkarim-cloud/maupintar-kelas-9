@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { SubjectId, ExamMode, StudentSession } from './types';
 import { SUBJECTS } from './data/questions';
 import { soundEngine } from './utils/sound';
+import { GeneratedResultCard, preloadMauPintarLogo } from './utils/resultCardImage';
 import { Navbar } from './components/Navbar';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { MateriView } from './components/MateriView';
@@ -23,6 +24,7 @@ export default function App() {
   } | null>(null);
   const [resumedSession, setResumedSession] = useState<StudentSession | null>(null);
   const [finishedSession, setFinishedSession] = useState<StudentSession | null>(null);
+  const [finishedCard, setFinishedCard] = useState<GeneratedResultCard | null>(null);
   const [savedSession, setSavedSession] = useState<StudentSession | null>(null);
 
   const loadSavedSession = useCallback(() => {
@@ -43,6 +45,7 @@ export default function App() {
 
   useEffect(() => {
     loadSavedSession();
+    void preloadMauPintarLogo();
   }, [loadSavedSession]);
 
   // Welcome Voice Guide on initial load + fallback activation on first user gesture
@@ -105,8 +108,9 @@ export default function App() {
     setSavedSession(null);
   };
 
-  const handleFinishExam = (finalSession: StudentSession) => {
+  const handleFinishExam = (finalSession: StudentSession, preGeneratedCard?: GeneratedResultCard) => {
     setFinishedSession(finalSession);
+    setFinishedCard(preGeneratedCard || null);
     setSavedSession(null);
     setView('result');
   };
@@ -218,6 +222,7 @@ export default function App() {
         {view === 'result' && finishedSession && (
           <ResultScreen
             session={finishedSession}
+            initialResultCard={finishedCard}
             onRestartHome={() => {
               loadSavedSession();
               setView('welcome');

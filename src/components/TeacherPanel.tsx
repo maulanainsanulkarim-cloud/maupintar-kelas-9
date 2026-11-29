@@ -15,6 +15,7 @@ import {
   extractDriveFolderId
 } from '../utils/driveSync';
 import { getLocalSubmissions, markLocalSubmissionsSynced } from '../utils/localSubmissions';
+import { computeResultSealCode } from '../utils/resultCardImage';
 import {
   Lock,
   ArrowLeft,
@@ -1280,6 +1281,19 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                             ? 'Sudah Siap Ujian Besok'
                             : 'Nilai Cukup, Jaga Kejujuran Besok'
                           : 'Harus Belajar Lagi');
+                      const resolvedSubjectName =
+                        sub.subjectName || SUBJECTS[sub.subjectId]?.name || sub.subjectId;
+                      const sealCode = computeResultSealCode({
+                        sessionId: sub.sessionId,
+                        studentName: sub.studentName,
+                        subjectName: resolvedSubjectName,
+                        finalScore: Number(sub.finalScore || 0),
+                        correctCount: Number(sub.correctCount ?? 0),
+                        totalQuestions: Number(sub.totalQuestions ?? 30),
+                        totalCheating: Number(cheat.totalCheating || 0),
+                        attemptNumber: Number(sub.attemptNumber || 1),
+                        submittedAtIso: sub.submittedAt
+                      });
                       return (
                         <React.Fragment key={sub.sessionId}>
                           <tr
@@ -1371,6 +1385,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                                   <span>Salin/Pintasan: <strong>{cheat.copyShortcutCount}</strong></span>
                                   <span>Status Drive: <strong>{sub.googleSheetsStatus || '-'}</strong></span>
                                   <span>ID Sesi: <strong>{sub.sessionId}</strong></span>
+                                  <span className="text-[#1e3a8a]">Segel Anti-Edit Foto: <strong>{sealCode}</strong></span>
                                 </div>
                                 {cheat.details && cheat.details.length > 0 && (
                                   <div className="bg-white border border-gray-300 p-2 font-mono-num text-[#991b1b]">
