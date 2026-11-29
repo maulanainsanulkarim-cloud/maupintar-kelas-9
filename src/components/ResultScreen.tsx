@@ -104,6 +104,15 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
     if (submittedOnceRef.current) return;
     submittedOnceRef.current = true;
 
+    const answerNotes = evaluation.items
+      .map(
+        it =>
+          `No.${it.question.orderNumber}:${it.userChoice || '-'}(${
+            it.isCorrect ? 'Benar' : `Salah->${it.question.correctAnswer}`
+          })`
+      )
+      .join(' | ');
+
     const payload: SubmissionRecord = {
       sessionId: session.sessionId,
       submittedAt: new Date().toISOString(),
@@ -119,6 +128,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
       totalQuestions: evaluation.totalQuestions,
       correctQuestions: evaluation.correctQuestions,
       wrongQuestions: evaluation.wrongQuestions,
+      answerNotes,
       cheatingStats: session.cheatingStats
     };
 
@@ -337,10 +347,10 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
             soundEngine.playClick();
             onRestartHome();
           }}
-          className="mc-btn-stone px-5 py-3 font-pixel text-xs sm:text-sm flex items-center gap-2"
+          className="mc-btn-emerald px-6 py-3 font-pixel text-xs sm:text-sm flex items-center gap-2"
         >
           <Home className="w-4 h-4" />
-          <span>Beranda Ujian</span>
+          <span>Selesai / Ganti Mapel</span>
         </button>
 
         <button
@@ -363,7 +373,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
             soundEngine.playLevelUp();
             onRetrySubject(session.subjectId);
           }}
-          className="mc-btn-emerald px-5 py-3 font-pixel text-xs sm:text-sm flex items-center gap-2"
+          className="mc-btn-stone px-5 py-3 font-pixel text-xs sm:text-sm flex items-center gap-2"
         >
           <RotateCcw className="w-4 h-4" />
           <span>Kerjakan Lagi Mapel Ini</span>

@@ -3,6 +3,17 @@ import { SubmissionRecord, SubjectId } from '../types';
 import { SUBJECTS } from '../data/questions';
 import { soundEngine } from '../utils/sound';
 import {
+  initDriveAuth,
+  googleDriveSignIn,
+  googleDriveSignOut,
+  getDriveAccessToken
+} from '../utils/googleDriveAuth';
+import {
+  syncSubmissionsToDriveFolder,
+  readSubmissionsFromDriveFolder,
+  extractDriveFolderId
+} from '../utils/driveSync';
+import {
   Lock,
   ArrowLeft,
   BarChart3,
@@ -15,18 +26,101 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
-  CloudUpload
+  CloudUpload,
+  FolderOpen,
+  ExternalLink,
+  LogOut,
+  AlertTriangle
 } from 'lucide-react';
 
 interface TeacherPanelProps {
   onClose: () => void;
 }
 
-const APPS_SCRIPT_TEMPLATE = `// Kode Google Apps Script Web App (doPost) - MauPintar SAS
-// 1. Buka Google Spreadsheet Anda -> Ekstensi -> Apps Script
-// 2. Tempel kode ini, lalu Deploy -> New deployment -> Web app
-// 3. Execute as: Me | Who has access: Anyone
-// 4. Salin Web App URL dan simpan di Panel Guru MauPintar
+const APPS_SCRIPT_TEMPLATE = `// Google Apps Script Web App 24 Jam - MauPintar SAS Kelas 9
+// Otomatis membuat 1 Folder di Google Drive -> 8 Spreadsheet per Mapel -> Diurutkan A-Z per Nama Anak!
+// Cara pasang:
+// 1. Buka https://script.google.com -> New project -> Tempel kode ini
+// 2. (Opsional) Isi FOLDER_ID_DEFAULT jika ingin memakai folder Drive yang sudah Anda buat
+// 3. Klik Deploy -> New deployment -> Web app
+// 4. Execute as: Me | Who has access: Anyone -> Deploy -> Salin URL (/exec)
+// 5. Simpan URL di Environment Variables (APPS_SCRIPT_URL) agar otomatis aktif di semua HP 24 jam!
+
+var DEFAULT_FOLDER_NAME = 'MauPintar SAS Kelas 9 - Hasil Siswa';
+var FOLDER_ID_DEFAULT = '';
+
+var MAPEL_FILES = {
+  indonesia: '01 - Bahasa Indonesia',
+  english: '02 - Bahasa Inggris',
+  jawa: '03 - Bahasa Jawa',
+  informatics: '04 - Informatika',
+  ips: '05 - IPS',
+  pai: '06 - PAI',
+  pjok: '07 - PJOK',
+  prakarya: '08 - Prakarya'
+};
+
+var HEADERS = [
+  'Nama Siswa',
+  'Kelas',
+  'Nilai Akhir',
+  'Status KKM 75',
+  'Mode',
+  'Waktu Kirim',
+  'Benar / Total',
+  'Daftar Nomor Soal Benar',
+  'Daftar Nomor Soal Salah',
+  'Catatan Jawaban Lengkap',
+  'Total Jumlah Kecurangan',
+  'Keluar Tab/Aplikasi',
+  'Split-Screen/Keluar Fullscreen',
+  'Salin/Tempel/Pintasan',
+  'Status Kejujuran',
+  'Log Detail Kecurangan',
+  'ID Sesi'
+];
+
+function getOrCreateTargetFolder(explicitId) {
+  var fid = (explicitId || FOLDER_ID_DEFAULT || '').trim();
+  if (fid) {
+    try { return DriveApp.getFolderById(fid); } catch (e) {}
+  }
+  var it = DriveApp.getFoldersByName(DEFAULT_FOLDER_NAME);
+  if (it.hasNext()) return it.next();
+  return DriveApp.createFolder(DEFAULT_FOLDER_NAME);
+}
+
+function getOrCreateSubjectSpreadsheet(folder, subjectId, subjectName) {
+  var title = MAPEL_FILES[subjectId] || subjectName || subjectId || '01 - Bahasa Indonesia';
+  var files = folder.getFilesByName(title);
+  var ss;
+  if (files.hasNext()) {
+    ss = SpreadsheetApp.open(files.next());
+  } else {
+    ss = SpreadsheetApp.create(title);
+    var file = DriveApp.getFileById(ss.getId());
+    file.moveTo(folder);
+  }
+  var sheet = ss.getSheets()[0];
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function inferSubjectIdFromFileName(name) {
+  var lower = String(name || '').toLowerCase();
+  if (lower.indexOf('inggris') >= 0) return 'english';
+  if (lower.indexOf('jawa') >= 0) return 'jawa';
+  if (lower.indexOf('informatika') >= 0) return 'informatics';
+  if (lower.indexOf('ips') >= 0) return 'ips';
+  if (lower.indexOf('pai') >= 0 || lower.indexOf('agama') >= 0) return 'pai';
+  if (lower.indexOf('pjok') >= 0 || lower.indexOf('jasmani') >= 0) return 'pjok';
+  if (lower.indexOf('prakarya') >= 0) return 'prakarya';
+  return 'indonesia';
+}
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -35,124 +129,112 @@ function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
 
-    // Endpoint Uji Koneksi dari Panel Guru
     if (data.action === 'ping') {
       return ContentService
-        .createTextOutput(JSON.stringify({ success: true, ping: 'ok', app: 'MauPintar SAS' }))
+        .createTextOutput(JSON.stringify({ success: true, ping: 'ok', app: 'MauPintar SAS Kelas 9' }))
         .setMimeType(ContentService.MimeType.JSON);
     }
 
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss.getSheetByName('Rekap Nilai SAS') || ss.getSheets()[0];
+    var folder = getOrCreateTargetFolder(data.driveFolderId);
 
-    // Endpoint Ambil Riwayat untuk Analitik Panel Guru (agar sinkron di Vercel)
+    // Ambil seluruh data dari semua spreadsheet per mapel di folder Drive
     if (data.action === 'list') {
-      var last = sheet.getLastRow();
       var items = [];
-      if (last > 1) {
-        var rows = sheet.getRange(2, 1, last - 1, 15).getValues();
-        for (var r = 0; r < rows.length; r++) {
-          var row = rows[r];
-          if (!row[1] && !row[14]) continue;
-          var scoreVal = Number(row[5] || 0);
-          var cList = String(row[7] || '').split(',').map(function(s) { return Number(s.trim()); }).filter(function(n) { return !isNaN(n) && n > 0; });
-          var wList = String(row[8] || '').split(',').map(function(s) { return Number(s.trim()); }).filter(function(n) { return !isNaN(n) && n > 0; });
-          items.push({
-            sessionId: String(row[14] || ('sheet_' + r)),
-            submittedAt: row[0] instanceof Date ? row[0].toISOString() : String(row[0] || new Date().toISOString()),
-            studentName: String(row[1] || ''),
-            studentClass: String(row[2] || ''),
-            subjectId: String(row[3] || '').toLowerCase().indexOf('inggris') >= 0 ? 'english' :
-              String(row[3] || '').toLowerCase().indexOf('jawa') >= 0 ? 'jawa' :
-              String(row[3] || '').toLowerCase().indexOf('informatika') >= 0 ? 'informatics' :
-              String(row[3] || '').toLowerCase().indexOf('ips') >= 0 ? 'ips' :
-              String(row[3] || '').toLowerCase().indexOf('pai') >= 0 || String(row[3] || '').toLowerCase().indexOf('agama') >= 0 ? 'pai' :
-              String(row[3] || '').toLowerCase().indexOf('pjok') >= 0 || String(row[3] || '').toLowerCase().indexOf('jasmani') >= 0 ? 'pjok' :
-              String(row[3] || '').toLowerCase().indexOf('prakarya') >= 0 ? 'prakarya' : 'indonesia',
-            subjectName: String(row[3] || ''),
-            mode: String(row[4] || '').indexOf('10') >= 0 ? 'quick' : 'full',
-            finalScore: scoreVal,
-            passedKKM: scoreVal >= 75,
-            correctCount: cList.length,
-            wrongCount: wList.length,
-            totalQuestions: cList.length + wList.length || 30,
-            correctQuestions: cList,
-            wrongQuestions: wList,
-            cheatingStats: {
-              totalCheating: Number(row[9] || 0),
-              tabExitCount: Number(row[10] || 0),
-              splitFullscreenCount: Number(row[11] || 0),
-              copyShortcutCount: Number(row[12] || 0),
-              honestyStatus: String(row[13] || 'Jujur Penuh'),
-              details: []
-            },
-            googleSheetsSynced: true,
-            googleSheetsStatus: 'Tersinkron ke Google Spreadsheet'
-          });
+      var files = folder.getFilesByType(MimeType.GOOGLE_SHEETS);
+      while (files.hasNext()) {
+        var f = files.next();
+        var subId = inferSubjectIdFromFileName(f.getName());
+        var sheet = SpreadsheetApp.open(f).getSheets()[0];
+        var last = sheet.getLastRow();
+        if (last > 1) {
+          var rows = sheet.getRange(2, 1, last - 1, HEADERS.length).getValues();
+          for (var r = 0; r < rows.length; r++) {
+            var row = rows[r];
+            if (!row[0] && !row[16]) continue;
+            var scoreVal = Number(row[2] || 0);
+            var cList = String(row[7] || '').split(',').map(function(s) { return Number(s.trim()); }).filter(function(n) { return !isNaN(n) && n > 0; });
+            var wList = String(row[8] || '').split(',').map(function(s) { return Number(s.trim()); }).filter(function(n) { return !isNaN(n) && n > 0; });
+            items.push({
+              sessionId: String(row[16] || ('drive_' + f.getId() + '_' + r)),
+              studentName: String(row[0] || ''),
+              studentClass: String(row[1] || 'Kelas 9'),
+              subjectId: subId,
+              subjectName: f.getName(),
+              mode: String(row[4] || '').indexOf('10') >= 0 ? 'quick' : 'full',
+              finalScore: scoreVal,
+              passedKKM: scoreVal >= 75,
+              submittedAt: row[5] instanceof Date ? row[5].toISOString() : String(row[5] || new Date().toISOString()),
+              correctCount: cList.length,
+              wrongCount: wList.length,
+              totalQuestions: cList.length + wList.length || 30,
+              correctQuestions: cList,
+              wrongQuestions: wList,
+              answerNotes: String(row[9] || ''),
+              cheatingStats: {
+                totalCheating: Number(row[10] || 0),
+                tabExitCount: Number(row[11] || 0),
+                splitFullscreenCount: Number(row[12] || 0),
+                copyShortcutCount: Number(row[13] || 0),
+                honestyStatus: String(row[14] || 'Jujur Penuh'),
+                details: String(row[15] || '') !== '-' ? String(row[15] || '').split(' | ') : []
+              },
+              googleSheetsSynced: true,
+              googleSheetsStatus: 'Tersinkron ke Folder Drive (' + folder.getName() + ')'
+            });
+          }
         }
       }
       return ContentService
-        .createTextOutput(JSON.stringify({ success: true, submissions: items }))
+        .createTextOutput(JSON.stringify({ success: true, folderId: folder.getId(), submissions: items }))
         .setMimeType(ContentService.MimeType.JSON);
     }
 
-    var headers = [
-      'Waktu Kirim',
-      'Nama Siswa',
-      'Kelas',
-      'Mata Pelajaran',
-      'Mode',
-      'Nilai Akhir',
-      'Status KKM 75',
-      'Daftar Nomor Soal Benar',
-      'Daftar Nomor Soal Salah',
-      'Total Jumlah Kecurangan',
-      'Keluar Tab/Aplikasi',
-      'Split-Screen/Keluar Fullscreen',
-      'Salin/Tempel/Pintasan',
-      'Status Kejujuran',
-      'ID Sesi'
-    ];
+    var sheet = getOrCreateSubjectSpreadsheet(folder, data.subjectId, data.subjectName);
 
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow(headers);
-      sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
-    }
-
-    // Lock anti-duplikat berdasarkan kolom terakhir (ID Sesi)
+    // Anti-duplikat berdasarkan ID Sesi (kolom 17)
     var lastRow = sheet.getLastRow();
     if (lastRow > 1 && data.sessionId) {
-      var existingIds = sheet.getRange(2, headers.length, lastRow - 1, 1).getValues();
+      var existingIds = sheet.getRange(2, HEADERS.length, lastRow - 1, 1).getValues();
       for (var i = 0; i < existingIds.length; i++) {
         if (String(existingIds[i][0]) === String(data.sessionId)) {
           return ContentService
-            .createTextOutput(JSON.stringify({ success: true, duplicate: true }))
+            .createTextOutput(JSON.stringify({ success: true, duplicate: true, folderId: folder.getId() }))
             .setMimeType(ContentService.MimeType.JSON);
         }
       }
     }
 
     var cheat = data.cheatingStats || {};
+    var totalQ = Number(data.totalQuestions || 30);
+    var correctCount = Number(data.correctCount || (data.correctQuestions || []).length);
     sheet.appendRow([
-      data.waktuKirim || new Date().toLocaleString('id-ID'),
       data.studentName || '',
-      data.studentClass || '',
-      data.subjectName || data.subjectId || '',
-      data.mode || '',
+      data.studentClass || 'Kelas 9',
       Number(data.finalScore || 0),
       data.kkmStatus || (Number(data.finalScore || 0) >= 75 ? 'Lulus KKM 75' : 'Belum KKM (<75)'),
+      data.mode || '',
+      data.waktuKirim || new Date().toLocaleString('id-ID'),
+      correctCount + '/' + totalQ,
       data.correctListText || (data.correctQuestions || []).join(', '),
       data.wrongListText || (data.wrongQuestions || []).join(', '),
+      data.answerNotes || '-',
       Number(cheat.totalCheating || 0),
       Number(cheat.tabExitCount || 0),
       Number(cheat.splitFullscreenCount || 0),
       Number(cheat.copyShortcutCount || 0),
       cheat.honestyStatus || 'Jujur Penuh',
+      (cheat.details && cheat.details.length > 0) ? cheat.details.join(' | ') : '-',
       data.sessionId || ''
     ]);
 
+    // Urutkan otomatis A-Z berdasarkan Kolom 1 (Nama Siswa)
+    var newLastRow = sheet.getLastRow();
+    if (newLastRow > 2) {
+      sheet.getRange(2, 1, newLastRow - 1, HEADERS.length).sort({ column: 1, ascending: true });
+    }
+
     return ContentService
-      .createTextOutput(JSON.stringify({ success: true, duplicate: false }))
+      .createTextOutput(JSON.stringify({ success: true, duplicate: false, folderId: folder.getId() }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -181,10 +263,32 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
 
   // Settings & Sync
   const [appsScriptUrl, setAppsScriptUrl] = useState('');
+  const [driveFolderInput, setDriveFolderInput] = useState('');
+  const [serviceAccountEmail, setServiceAccountEmail] = useState('');
+  const [serviceAccountConfigured, setServiceAccountConfigured] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [testingConn, setTestingConn] = useState(false);
   const [syncingPending, setSyncingPending] = useState(false);
   const [copiedScript, setCopiedScript] = useState(false);
+
+  // Google Workspace OAuth Drive Connection (in-memory token only)
+  const [driveUserEmail, setDriveUserEmail] = useState<string | null>(null);
+  const [driveTokenReady, setDriveTokenReady] = useState(false);
+  const [driveBusy, setDriveBusy] = useState(false);
+  const [activeFolderUrl, setActiveFolderUrl] = useState('');
+  const [showDriveConfirmModal, setShowDriveConfirmModal] = useState(false);
+
+  useEffect(() => {
+    return initDriveAuth(
+      user => {
+        setDriveUserEmail(user.email || user.displayName || 'Akun Google Terhubung');
+        setDriveTokenReady(Boolean(getDriveAccessToken()));
+      },
+      () => {
+        setDriveTokenReady(Boolean(getDriveAccessToken()));
+      }
+    );
+  }, []);
 
   const fetchTeacherData = async (code: string) => {
     setLoadingSubs(true);
@@ -200,6 +304,12 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
       }
       if (settingsJson.success) {
         setAppsScriptUrl(settingsJson.appsScriptUrl || '');
+        setDriveFolderInput(settingsJson.driveFolderId || '');
+        if (settingsJson.driveFolderId) {
+          setActiveFolderUrl(`https://drive.google.com/drive/folders/${settingsJson.driveFolderId}`);
+        }
+        setServiceAccountConfigured(Boolean(settingsJson.serviceAccountConfigured));
+        setServiceAccountEmail(settingsJson.serviceAccountEmail || '');
       }
     } catch {
       setStatusMessage({ ok: false, text: 'Gagal memuat data guru dari server.' });
@@ -338,21 +448,124 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
     e.preventDefault();
     soundEngine.playClick();
     try {
+      const cleanFolderId = extractDriveFolderId(driveFolderInput);
       const res = await fetch('/api/teacher/settings', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'x-teacher-passcode': authenticatedPasscode
         },
-        body: JSON.stringify({ appsScriptUrl })
+        body: JSON.stringify({ appsScriptUrl, driveFolderId: cleanFolderId })
       });
       const json = await res.json();
+      if (json.success && json.driveFolderId) {
+        setDriveFolderInput(json.driveFolderId);
+        setActiveFolderUrl(`https://drive.google.com/drive/folders/${json.driveFolderId}`);
+      }
       setStatusMessage({
         ok: Boolean(json.success),
         text: json.message || 'Pengaturan disimpan'
       });
     } catch {
       setStatusMessage({ ok: false, text: 'Gagal menyimpan pengaturan.' });
+    }
+  };
+
+  const handleGoogleDriveSignIn = async () => {
+    soundEngine.playClick();
+    setDriveBusy(true);
+    try {
+      const { user } = await googleDriveSignIn();
+      setDriveUserEmail(user.email || user.displayName || 'Akun Google');
+      setDriveTokenReady(true);
+      soundEngine.playLevelUp();
+      setStatusMessage({
+        ok: true,
+        text: `Terhubung ke Google Drive (${user.email || 'Akun Google'}). Anda dapat langsung membuat/menyinkronkan Folder 8 Mapel.`
+      });
+    } catch (err: any) {
+      soundEngine.playWarningBeep();
+      setStatusMessage({
+        ok: false,
+        text: err?.message || 'Gagal masuk ke akun Google Drive.'
+      });
+    } finally {
+      setDriveBusy(false);
+    }
+  };
+
+  const handleGoogleDriveSignOut = async () => {
+    soundEngine.playClick();
+    await googleDriveSignOut();
+    setDriveUserEmail(null);
+    setDriveTokenReady(false);
+    setStatusMessage({ ok: true, text: 'Sesi Google Drive ditutup.' });
+  };
+
+  const executeConfirmedDriveSync = async () => {
+    setShowDriveConfirmModal(false);
+    const token = getDriveAccessToken();
+    if (!token) {
+      setStatusMessage({ ok: false, text: 'Silakan klik Sign in with Google terlebih dahulu.' });
+      return;
+    }
+    setDriveBusy(true);
+    try {
+      const res = await syncSubmissionsToDriveFolder(token, submissions, driveFolderInput);
+      setDriveFolderInput(res.folderId);
+      setActiveFolderUrl(res.folderUrl);
+
+      await fetch('/api/teacher/settings', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-teacher-passcode': authenticatedPasscode
+        },
+        body: JSON.stringify({ driveFolderId: res.folderId })
+      });
+
+      soundEngine.playLevelUp();
+      setStatusMessage({
+        ok: true,
+        text: `Berhasil menyiapkan folder "${res.folderName}" (${res.subjectFilesCreated} file mapel) dan menulis ${res.writtenCount} data baru (urut A-Z per nama siswa)!`
+      });
+    } catch (err: any) {
+      soundEngine.playWarningBeep();
+      setStatusMessage({ ok: false, text: `Gagal menyinkronkan ke Google Drive: ${err.message}` });
+    } finally {
+      setDriveBusy(false);
+    }
+  };
+
+  const handleLoadFromDriveFolder = async () => {
+    soundEngine.playClick();
+    const token = getDriveAccessToken();
+    if (!token) {
+      setStatusMessage({ ok: false, text: 'Silakan klik Sign in with Google terlebih dahulu.' });
+      return;
+    }
+    setDriveBusy(true);
+    try {
+      const result = await readSubmissionsFromDriveFolder(token, driveFolderInput);
+      setDriveFolderInput(result.folderId);
+      setActiveFolderUrl(result.folderUrl);
+
+      const merged = new Map<string, SubmissionRecord>();
+      for (const r of result.submissions) merged.set(r.sessionId, r);
+      for (const l of submissions) {
+        if (!merged.has(l.sessionId)) merged.set(l.sessionId, l);
+      }
+      setSubmissions(Array.from(merged.values()));
+      soundEngine.playXpOrb();
+      setStatusMessage({
+        ok: true,
+        text: `Berhasil mengambil ${result.submissions.length} data siswa dari folder "${result.folderName}".`
+      });
+    } catch (err: any) {
+      soundEngine.playWarningBeep();
+      setStatusMessage({ ok: false, text: `Gagal membaca folder Drive: ${err.message}` });
+    } finally {
+      setDriveBusy(false);
     }
   };
 
@@ -411,51 +624,58 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
     const esc = (v: string | number | boolean) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 
     const headers = [
-      'Waktu Kirim',
       'Nama Siswa',
       'Kelas',
       'Mata Pelajaran',
       'Mode',
+      'Waktu Kirim',
       'Nilai Akhir',
       'Status KKM 75',
       'Daftar Nomor Soal Benar',
       'Daftar Nomor Soal Salah',
+      'Catatan Jawaban Lengkap',
       'Total Jumlah Kecurangan',
       'Keluar Tab/Aplikasi',
       'Split-Screen/Keluar Fullscreen',
       'Salin/Tempel/Pintasan',
       'Status Kejujuran',
-      'Status Google Sheets',
+      'Log Detail Kecurangan',
+      'Status Google Drive/Sheets',
       'ID Sesi'
     ];
 
-    const rows = filteredSubmissions.map(s => {
-      const c = s.cheatingStats || {
-        totalCheating: 0,
-        tabExitCount: 0,
-        splitFullscreenCount: 0,
-        copyShortcutCount: 0,
-        honestyStatus: 'Jujur Penuh'
-      };
-      return [
-        esc(parseSubmissionDate(s.submittedAt).toLocaleString('id-ID')),
-        esc(s.studentName),
-        esc(s.studentClass),
-        esc(s.subjectName || SUBJECTS[s.subjectId]?.name || s.subjectId),
-        esc(s.mode === 'full' ? 'Simulasi Penuh (30)' : 'Latihan Cepat (10)'),
-        esc(s.finalScore),
-        esc(s.passedKKM ? 'Lulus KKM 75' : 'Belum KKM (<75)'),
-        esc((s.correctQuestions || []).join(', ')),
-        esc((s.wrongQuestions || []).join(', ')),
-        esc(c.totalCheating),
-        esc(c.tabExitCount),
-        esc(c.splitFullscreenCount),
-        esc(c.copyShortcutCount),
-        esc(c.honestyStatus),
-        esc(s.googleSheetsSynced ? 'Tersinkron' : 'Belum'),
-        esc(s.sessionId)
-      ].join(',');
-    });
+    const rows = [...filteredSubmissions]
+      .sort((a, b) => (a.studentName || '').localeCompare(b.studentName || '', 'id'))
+      .map(s => {
+        const c = s.cheatingStats || {
+          totalCheating: 0,
+          tabExitCount: 0,
+          splitFullscreenCount: 0,
+          copyShortcutCount: 0,
+          honestyStatus: 'Jujur Penuh',
+          details: []
+        };
+        return [
+          esc(s.studentName),
+          esc(s.studentClass || 'Kelas 9'),
+          esc(s.subjectName || SUBJECTS[s.subjectId]?.name || s.subjectId),
+          esc(s.mode === 'full' ? 'Simulasi Penuh (30)' : 'Latihan Cepat (10)'),
+          esc(parseSubmissionDate(s.submittedAt).toLocaleString('id-ID')),
+          esc(s.finalScore),
+          esc(s.passedKKM ? 'Lulus KKM 75' : 'Belum KKM (<75)'),
+          esc((s.correctQuestions || []).join(', ')),
+          esc((s.wrongQuestions || []).join(', ')),
+          esc(s.answerNotes || '-'),
+          esc(c.totalCheating),
+          esc(c.tabExitCount),
+          esc(c.splitFullscreenCount),
+          esc(c.copyShortcutCount),
+          esc(c.honestyStatus),
+          esc((c.details || []).join(' | ') || '-'),
+          esc(s.googleSheetsSynced ? 'Tersinkron' : 'Belum'),
+          esc(s.sessionId)
+        ].join(',');
+      });
 
     const csv = [headers.map(esc).join(','), ...rows].join('\n');
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
@@ -945,11 +1165,17 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                                     </span>
                                   </div>
                                 </div>
+                                {sub.answerNotes && (
+                                  <div className="bg-white border border-gray-300 p-2 font-mono-num text-gray-800">
+                                    <span className="font-bold">Catatan Jawaban: </span>
+                                    {sub.answerNotes}
+                                  </div>
+                                )}
                                 <div className="flex flex-wrap gap-4 font-mono-num text-gray-700 pt-1">
                                   <span>Keluar Tab/App: <strong>{cheat.tabExitCount}</strong></span>
                                   <span>Split/Fullscreen: <strong>{cheat.splitFullscreenCount}</strong></span>
                                   <span>Salin/Pintasan: <strong>{cheat.copyShortcutCount}</strong></span>
-                                  <span>Status Sheets: <strong>{sub.googleSheetsStatus || '-'}</strong></span>
+                                  <span>Status Drive: <strong>{sub.googleSheetsStatus || '-'}</strong></span>
                                   <span>ID Sesi: <strong>{sub.sessionId}</strong></span>
                                 </div>
                                 {cheat.details && cheat.details.length > 0 && (
@@ -970,17 +1196,135 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
           </div>
         </div>
       ) : (
-        /* Settings & Google Sheets Auto-Sync Tab */
+        /* Settings: 1-Folder Google Drive per Mapel & 24/7 Unattended Sync */
         <div className="space-y-6">
+          {/* Card 1: Direct Google Drive 1-Folder Manager (OAuth) */}
+          <div className="mc-panel p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#c9c3b4] pb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-[#0e7490] border-2 border-[#083344] text-white flex items-center justify-center shrink-0">
+                  <FolderOpen className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="font-pixel text-base sm:text-lg text-[#111827]">
+                    1 Folder Google Drive (Per Mapel &amp; Urut Nama Anak)
+                  </h2>
+                  <p className="text-xs text-gray-600">
+                    Otomatis membuat 1 folder berisi 8 file spreadsheet mapel yang terurut alfabet berdasarkan Nama Siswa.
+                  </p>
+                </div>
+              </div>
+
+              {driveTokenReady ? (
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-bold text-[#255917] bg-[#dcfce7] border border-[#255917] px-3 py-1.5">
+                    Terhubung: {driveUserEmail}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleGoogleDriveSignOut}
+                    className="mc-btn-stone px-3 py-1.5 text-xs font-bold flex items-center gap-1"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Keluar</span>
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled={driveBusy}
+                  onClick={handleGoogleDriveSignIn}
+                  className="gsi-material-button"
+                >
+                  <div className="gsi-material-button-state"></div>
+                  <div className="gsi-material-button-content-wrapper">
+                    <div className="gsi-material-button-icon">
+                      <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style={{ display: 'block' }}>
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+                        <path fill="none" d="M0 0h48v48H0z" />
+                      </svg>
+                    </div>
+                    <span className="gsi-material-button-contents">Sign in with Google</span>
+                  </div>
+                </button>
+              )}
+            </div>
+
+            <div className="space-y-3">
+              <div>
+                <label htmlFor="driveFolderInput" className="block font-pixel text-xs text-gray-700 mb-1.5">
+                  Link atau ID Folder Google Drive (Opsional)
+                </label>
+                <input
+                  id="driveFolderInput"
+                  type="text"
+                  value={driveFolderInput}
+                  onChange={e => setDriveFolderInput(e.target.value)}
+                  placeholder="Kosongkan untuk otomatis buat folder 'MauPintar SAS Kelas 9 - Hasil Siswa' atau tempel link folder Drive..."
+                  className="mc-input w-full px-4 py-3 text-sm font-mono-num"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  disabled={!driveTokenReady || driveBusy}
+                  onClick={() => {
+                    soundEngine.playClick();
+                    setShowDriveConfirmModal(true);
+                  }}
+                  className="mc-btn-emerald px-5 py-2.5 text-xs sm:text-sm font-bold disabled:opacity-50"
+                >
+                  {driveBusy ? 'Memproses Drive...' : 'Siapkan Folder 8 Mapel & Sinkronkan'}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={!driveTokenReady || driveBusy}
+                  onClick={handleLoadFromDriveFolder}
+                  className="mc-btn-diamond px-5 py-2.5 text-xs sm:text-sm font-bold disabled:opacity-50"
+                >
+                  Ambil Data dari Folder Drive
+                </button>
+
+                {activeFolderUrl && (
+                  <a
+                    href={activeFolderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mc-btn-oak px-4 py-2.5 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
+                  >
+                    <span>Buka Folder Drive</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2: 24-Hour Unattended Sync Across All Phones */}
           <div className="mc-panel p-6 space-y-5">
             <h2 className="font-pixel text-base sm:text-lg text-[#111827]">
-              Integrasi Google Spreadsheet 24 Jam (Apps Script Web App)
+              Mode Otomatis 24 Jam Tanpa Login (Semua HP Siswa &amp; Guru)
             </h2>
             <p className="text-sm text-gray-700 leading-relaxed">
-              Setiap siswa menekan <strong>Kumpulkan</strong>, server MauPintar akan meneruskan hasil nilai beserta rincian kejujuran otomatis ke Google Spreadsheet Anda (24 jam tanpa guru harus online).
+              Agar siswa di HP mana pun dapat langsung menulis hasil ujian ke <strong>1 Folder Google Drive</strong> Anda selama 24 jam tanpa Anda harus login terus-menerus, gunakan <strong>Apps Script Web App</strong> di bawah ini (atau Service Account pada folder yang Anda bagikan).
             </p>
-            <div className="bg-[#eff6ff] border-2 border-[#1d4ed8] p-3 text-xs text-[#1e3a8a] leading-relaxed">
-              <strong>Penting untuk Publish ke Vercel / Netlify:</strong> Karena filesystem serverless bersifat sementara, wajib tambahkan variabel <code>APPS_SCRIPT_URL</code> dan <code>TEACHER_PASSCODE</code> pada menu <em>Project Settings &rarr; Environment Variables</em> di Vercel atau Netlify agar pengaturan tetap permanen saat server tidur/restart.
+            <div className="bg-[#fffbeb] border-2 border-[#b45309] p-3.5 text-xs text-[#78350f] leading-relaxed space-y-1">
+              <div>
+                <strong>Agar tidak perlu memasukkan ulang URL saat buka di HP lain:</strong>
+              </div>
+              <div>
+                Tambahkan <code>APPS_SCRIPT_URL</code> dan <code>GOOGLE_DRIVE_FOLDER_ID</code> (serta <code>TEACHER_PASSCODE</code>) pada menu <em>Environment Variables</em> di Vercel / Netlify / AI Studio Secrets. Setelah tersimpan di Environment Variables, setiap HP yang membuka web akan langsung tersinkron otomatis tanpa perlu setting ulang.
+              </div>
+              {serviceAccountConfigured && (
+                <div className="text-[#14532d] font-bold pt-1">
+                  Service Account aktif ({serviceAccountEmail}) — bagikan 1 Folder Drive Anda sebagai Editor ke email tersebut.
+                </div>
+              )}
             </div>
 
             <form onSubmit={handleSaveSettings} className="space-y-4">
@@ -1003,7 +1347,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                   type="submit"
                   className="mc-btn-emerald px-5 py-2.5 text-xs sm:text-sm font-bold"
                 >
-                  Simpan URL
+                  Simpan Pengaturan Drive &amp; URL
                 </button>
 
                 <button
@@ -1036,7 +1380,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
           <div className="mc-panel p-6 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-pixel text-sm text-[#111827]">
-                Template Google Apps Script (doPost + LockService Anti-Duplikat)
+                Template Google Apps Script (1 Folder &rarr; 8 Mapel &rarr; Urut Nama Siswa)
               </h3>
               <button
                 type="button"
@@ -1055,6 +1399,44 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
             <pre className="bg-[#181a1f] text-[#d1fae5] p-4 border-3 border-[#121417] text-xs font-mono-num overflow-x-auto max-h-96 leading-relaxed">
               {APPS_SCRIPT_TEMPLATE}
             </pre>
+          </div>
+        </div>
+      )}
+
+      {/* Explicit Confirmation Modal before modifying/creating files in user's Google Drive */}
+      {showDriveConfirmModal && (
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+          <div className="mc-panel max-w-md w-full p-6 space-y-4">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="w-6 h-6 text-[#b45309] shrink-0 mt-0.5" />
+              <div>
+                <h3 className="font-pixel text-base text-[#111827]">
+                  Konfirmasi Pembuatan &amp; Penulisan Folder Drive
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-700 mt-1.5 leading-relaxed">
+                  Aplikasi akan membuat atau memperbarui <strong>1 folder</strong> di Google Drive Anda (<code>{driveFolderInput.trim() || 'MauPintar SAS Kelas 9 - Hasil Siswa'}</code>), membuat <strong>8 spreadsheet per mata pelajaran</strong>, menulis <strong>{submissions.length} data siswa</strong> tanpa duplikat, dan mengurutkan baris A&ndash;Z berdasarkan nama siswa.
+                </p>
+              </div>
+            </div>
+            <div className="flex justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playClick();
+                  setShowDriveConfirmModal(false);
+                }}
+                className="mc-btn-stone px-4 py-2 text-xs font-bold"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={executeConfirmedDriveSync}
+                className="mc-btn-emerald px-5 py-2 text-xs font-bold"
+              >
+                Ya, Buat &amp; Sinkronkan Drive
+              </button>
+            </div>
           </div>
         </div>
       )}

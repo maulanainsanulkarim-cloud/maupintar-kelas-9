@@ -106,6 +106,7 @@ export interface SubmissionRecord {
   totalQuestions: number;
   correctQuestions: number[];
   wrongQuestions: number[];
+  answerNotes?: string;
   cheatingStats: CheatingStats;
   googleSheetsSynced?: boolean;
   googleSheetsStatus?: string;

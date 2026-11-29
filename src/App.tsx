@@ -48,7 +48,7 @@ export default function App() {
   // Welcome Voice Guide on initial load + fallback activation on first user gesture
   useEffect(() => {
     const welcomeText =
-      'Selamat datang di platform persiapan ujian S A S MauPintar Bimbingan Belajar. Silakan isi nama lengkap dan kelas, pilih mata pelajaran, pelajari Materi Inti Wajib Paham, lalu centang tiga ikrar kejujuran sebelum memulai ujian.';
+      'Selamat datang di platform persiapan ujian S A S Kelas 9 MauPintar Bimbingan Belajar. Silakan isi nama lengkap kamu, lalu klik mata pelajaran yang ingin dikerjakan.';
 
     if (!soundEngine.hasWelcomed()) {
       soundEngine.speak(welcomeText, 'id-ID', false);
@@ -114,7 +114,7 @@ export default function App() {
   const handlePlayCurrentGuide = () => {
     if (view === 'welcome') {
       soundEngine.speak(
-        'Ini adalah halaman beranda ujian MauPintar. Masukkan nama dan kelas, pilih salah satu dari delapan mata pelajaran, pelajari Materi Inti, lalu centang tiga ikrar kejujuran untuk memulai ujian.',
+        'Ini adalah halaman beranda ujian MauPintar Kelas 9. Isi nama lengkap kamu, lalu klik salah satu dari delapan mata pelajaran untuk membaca aturan kejujuran dan menekan tombol Siap Mulai Ujian.',
         'id-ID',
         true
       );

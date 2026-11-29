@@ -5,6 +5,12 @@ import crypto from 'crypto';
 import net from 'net';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
+import {
+  isServiceAccountConfigured,
+  getServiceAccountEmail,
+  postSubmissionToSharedDriveFolder,
+  fetchSubmissionsFromSharedDriveFolder
+} from './googleDriveServiceAccount.ts';
 
 dotenv.config();
 
@@ -194,25 +200,39 @@ const settingsFilePath = path.resolve(writableDir, 'settings.json');
 let memorySubmissions: any[] | null = null;
 let memoryProgress: Record<string, any> = Object.create(null);
 let memoryAppsScriptUrl: string = process.env.APPS_SCRIPT_URL || '';
+let memoryDriveFolderId: string = process.env.GOOGLE_DRIVE_FOLDER_ID || '';
 
-function loadSettings(): { appsScriptUrl: string } {
+function loadSettings(): { appsScriptUrl: string; driveFolderId: string } {
   try {
     if (fs.existsSync(settingsFilePath)) {
       const parsed = JSON.parse(fs.readFileSync(settingsFilePath, 'utf8'));
       if (typeof parsed.appsScriptUrl === 'string' && parsed.appsScriptUrl.trim()) {
         memoryAppsScriptUrl = parsed.appsScriptUrl.trim();
       }
+      if (typeof parsed.driveFolderId === 'string' && parsed.driveFolderId.trim()) {
+        memoryDriveFolderId = parsed.driveFolderId.trim();
+      }
     }
   } catch {
     // fallback to env / memory
   }
-  return { appsScriptUrl: (memoryAppsScriptUrl || process.env.APPS_SCRIPT_URL || '').trim() };
+  return {
+    appsScriptUrl: (memoryAppsScriptUrl || process.env.APPS_SCRIPT_URL || '').trim(),
+    driveFolderId: (memoryDriveFolderId || process.env.GOOGLE_DRIVE_FOLDER_ID || '').trim()
+  };
 }
 
-function saveSettings(appsScriptUrl: string) {
+function saveSettings(appsScriptUrl: string, driveFolderId?: string) {
   memoryAppsScriptUrl = appsScriptUrl;
+  if (typeof driveFolderId === 'string') {
+    memoryDriveFolderId = driveFolderId;
+  }
   try {
-    fs.writeFileSync(settingsFilePath, JSON.stringify({ appsScriptUrl }, null, 2), 'utf8');
+    fs.writeFileSync(
+      settingsFilePath,
+      JSON.stringify({ appsScriptUrl: memoryAppsScriptUrl, driveFolderId: memoryDriveFolderId }, null, 2),
+      'utf8'
+    );
   } catch {
     // keep in-memory fallback
   }
@@ -278,7 +298,11 @@ function saveProgressStore(store: Record<string, any>) {
 }
 
 // Helper to push a single submission to Google Apps Script
-async function postToAppsScript(targetUrl: string, submission: any): Promise<{ ok: boolean; status: string }> {
+async function postToAppsScript(
+  targetUrl: string,
+  submission: any,
+  driveFolderId?: string
+): Promise<{ ok: boolean; status: string }> {
   const checked = validateSafeAppsScriptUrl(targetUrl);
   if (!checked.ok) {
     return { ok: false, status: checked.reason };
@@ -289,6 +313,7 @@ async function postToAppsScript(targetUrl: string, submission: any): Promise<{ o
   try {
     const payload = {
       action: 'submit',
+      driveFolderId: (driveFolderId || loadSettings().driveFolderId || '').trim(),
       sessionId: submission.sessionId,
       submittedAt: submission.submittedAt,
       waktuKirim: new Date(submission.submittedAt || Date.now()).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
@@ -300,10 +325,13 @@ async function postToAppsScript(targetUrl: string, submission: any): Promise<{ o
       finalScore: submission.finalScore,
       passedKKM: submission.passedKKM,
       kkmStatus: submission.passedKKM ? 'Lulus KKM 75' : 'Belum KKM (<75)',
+      totalQuestions: submission.totalQuestions || (submission.mode === 'full' ? 30 : 10),
+      correctCount: submission.correctCount ?? (submission.correctQuestions || []).length,
       correctQuestions: submission.correctQuestions || [],
       wrongQuestions: submission.wrongQuestions || [],
       correctListText: (submission.correctQuestions || []).join(', '),
       wrongListText: (submission.wrongQuestions || []).join(', '),
+      answerNotes: submission.answerNotes || '-',
       cheatingStats: submission.cheatingStats || {
         tabExitCount: 0,
         splitFullscreenCount: 0,
@@ -337,7 +365,7 @@ async function postToAppsScript(targetUrl: string, submission: any): Promise<{ o
       }
       return {
         ok: true,
-        status: json.duplicate ? 'Tersinkron (anti-duplikat aktif)' : 'Tersinkron ke Google Spreadsheet'
+        status: json.duplicate ? 'Tersinkron (anti-duplikat aktif)' : 'Tersinkron ke Folder Drive / Spreadsheet'
       };
     } catch {
       if (text.toLowerCase().includes('accounts.google.com') || text.toLowerCase().includes('servicelogin')) {
@@ -351,7 +379,7 @@ async function postToAppsScript(targetUrl: string, submission: any): Promise<{ o
 }
 
 // Fetch existing rows from Google Apps Script (used on Vercel / Netlify stateless restarts to recover history)
-async function fetchSubmissionsFromAppsScript(targetUrl: string): Promise<any[] | null> {
+async function fetchSubmissionsFromAppsScript(targetUrl: string, driveFolderId?: string): Promise<any[] | null> {
   const checked = validateSafeAppsScriptUrl(targetUrl);
   if (!checked.ok || !checked.url) return null;
   try {
@@ -362,7 +390,7 @@ async function fetchSubmissionsFromAppsScript(targetUrl: string): Promise<any[] 
       headers: { 'Content-Type': 'application/json' },
       redirect: 'follow',
       signal: controller.signal,
-      body: JSON.stringify({ action: 'list' })
+      body: JSON.stringify({ action: 'list', driveFolderId: (driveFolderId || '').trim() })
     });
     clearTimeout(timer);
 
@@ -380,11 +408,14 @@ async function fetchSubmissionsFromAppsScript(targetUrl: string): Promise<any[] 
 
 // Health check
 app.get('/api/health', (_req: Request, res: Response) => {
+  const settings = loadSettings();
   res.json({
     status: 'ok',
     runtime: isVercelRuntime ? 'vercel' : isNetlifyRuntime ? 'netlify' : 'node',
     isServerless: isServerlessRuntime,
-    appsScriptConfigured: Boolean(loadSettings().appsScriptUrl),
+    appsScriptConfigured: Boolean(settings.appsScriptUrl),
+    driveFolderConfigured: Boolean(settings.driveFolderId),
+    serviceAccountConfigured: isServiceAccountConfigured(),
     time: new Date().toISOString()
   });
 });
@@ -441,8 +472,8 @@ app.post('/api/submit-exam', async (req: Request, res: Response) => {
     const subs = getSubmissions();
     const existingIndex = subs.findIndex(s => s.sessionId === submission.sessionId);
 
-    const { appsScriptUrl } = loadSettings();
-    let syncResult = { ok: false, status: 'Menunggu sinkronisasi (URL Apps Script belum diatur)' };
+    const { appsScriptUrl, driveFolderId } = loadSettings();
+    let syncResult = { ok: false, status: 'Menunggu sinkronisasi (Drive 24 Jam / Apps Script belum diatur)' };
 
     // Prevent double-sending to Google Sheets if already synced
     if (existingIndex >= 0 && subs[existingIndex].googleSheetsSynced) {
@@ -454,8 +485,10 @@ app.post('/api/submit-exam', async (req: Request, res: Response) => {
       });
     }
 
-    if (appsScriptUrl) {
-      syncResult = await postToAppsScript(appsScriptUrl, submission);
+    if (isServiceAccountConfigured() && (driveFolderId || process.env.GOOGLE_DRIVE_FOLDER_ID)) {
+      syncResult = await postSubmissionToSharedDriveFolder(driveFolderId, submission);
+    } else if (appsScriptUrl) {
+      syncResult = await postToAppsScript(appsScriptUrl, submission, driveFolderId);
     }
 
     const finalRecord = {
@@ -497,7 +530,7 @@ app.post('/api/teacher/login', (req: Request, res: Response) => {
   }
 });
 
-// Get all submissions for teacher analytics (merges local + Google Sheets remote rows if configured)
+// Get all submissions for teacher analytics (merges local + Google Drive / Apps Script remote rows)
 app.get('/api/submissions', async (req: Request, res: Response) => {
   const passcode = req.headers['x-teacher-passcode'];
   if (!verifyTeacherPasscode(passcode)) {
@@ -505,18 +538,16 @@ app.get('/api/submissions', async (req: Request, res: Response) => {
   }
 
   const localSubs = getSubmissions();
-  const { appsScriptUrl } = loadSettings();
+  const { appsScriptUrl, driveFolderId } = loadSettings();
 
-  if (!appsScriptUrl) {
-    return res.json({
-      success: true,
-      submissions: localSubs,
-      isVercel: isVercelRuntime,
-      isServerless: isServerlessRuntime
-    });
+  let remoteSubs: any[] | null = null;
+  if (isServiceAccountConfigured() && (driveFolderId || process.env.GOOGLE_DRIVE_FOLDER_ID)) {
+    remoteSubs = await fetchSubmissionsFromSharedDriveFolder(driveFolderId);
+  }
+  if (!remoteSubs && appsScriptUrl) {
+    remoteSubs = await fetchSubmissionsFromAppsScript(appsScriptUrl, driveFolderId);
   }
 
-  const remoteSubs = await fetchSubmissionsFromAppsScript(appsScriptUrl);
   if (!remoteSubs) {
     return res.json({
       success: true,
@@ -540,7 +571,7 @@ app.get('/api/submissions', async (req: Request, res: Response) => {
         mergedMap.set(l.sessionId, {
           ...l,
           googleSheetsSynced: true,
-          googleSheetsStatus: 'Tersinkron ke Google Spreadsheet'
+          googleSheetsStatus: existing.googleSheetsStatus || 'Tersinkron ke Google Drive'
         });
       } else {
         mergedMap.set(l.sessionId, l);
@@ -567,7 +598,10 @@ app.get('/api/teacher/settings', (req: Request, res: Response) => {
     ...loadSettings(),
     isVercel: isVercelRuntime,
     isServerless: isServerlessRuntime,
-    hasEnvAppsScriptUrl: Boolean(process.env.APPS_SCRIPT_URL)
+    hasEnvAppsScriptUrl: Boolean(process.env.APPS_SCRIPT_URL),
+    hasEnvDriveFolderId: Boolean(process.env.GOOGLE_DRIVE_FOLDER_ID),
+    serviceAccountConfigured: isServiceAccountConfigured(),
+    serviceAccountEmail: getServiceAccountEmail()
   });
 });
 
@@ -577,21 +611,33 @@ app.post('/api/teacher/settings', (req: Request, res: Response) => {
   if (!verifyTeacherPasscode(passcode)) {
     return res.status(401).json({ success: false, message: 'Unauthorized' });
   }
-  const { appsScriptUrl } = req.body || {};
-  if (typeof appsScriptUrl !== 'string') {
-    return res.status(400).json({ success: false, message: 'Format URL tidak valid' });
+  const { appsScriptUrl, driveFolderId } = req.body || {};
+  const current = loadSettings();
+
+  let nextUrl = current.appsScriptUrl;
+  if (typeof appsScriptUrl === 'string') {
+    const checked = validateSafeAppsScriptUrl(appsScriptUrl);
+    if (!checked.ok) {
+      return res.status(400).json({ success: false, message: checked.reason });
+    }
+    nextUrl = checked.url;
   }
-  const checked = validateSafeAppsScriptUrl(appsScriptUrl);
-  if (!checked.ok) {
-    return res.status(400).json({ success: false, message: checked.reason });
+
+  let nextFolderId = current.driveFolderId;
+  if (typeof driveFolderId === 'string') {
+    const trimmed = driveFolderId.trim();
+    const match = trimmed.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+    nextFolderId = (match ? match[1] : trimmed).replace(/[^a-zA-Z0-9_-]/g, '');
   }
-  saveSettings(checked.url);
+
+  saveSettings(nextUrl, nextFolderId);
   res.json({
     success: true,
     message: isServerlessRuntime
-      ? 'URL disimpan sementara di sesi serverless. Untuk permanen di Vercel / Netlify, tambahkan juga APPS_SCRIPT_URL di Environment Variables dashboard.'
-      : 'URL Apps Script berhasil disimpan',
-    appsScriptUrl: checked.url
+      ? 'Pengaturan disimpan sementara di sesi serverless. Untuk permanen di semua HP, tambahkan APPS_SCRIPT_URL dan GOOGLE_DRIVE_FOLDER_ID di Environment Variables Vercel / Netlify.'
+      : 'Pengaturan Google Drive & Apps Script berhasil disimpan',
+    appsScriptUrl: nextUrl,
+    driveFolderId: nextFolderId
   });
 });
 
@@ -645,18 +691,20 @@ app.post('/api/teacher/test-connection', async (req: Request, res: Response) => 
   }
 });
 
-// Sync pending submissions to Google Sheets
+// Sync pending submissions to Google Drive / Sheets
 app.post('/api/teacher/sync-pending', async (req: Request, res: Response) => {
   const passcode = req.headers['x-teacher-passcode'];
   if (!verifyTeacherPasscode(passcode)) {
     return res.status(401).json({ success: false, message: 'Unauthorized' });
   }
 
-  const { appsScriptUrl } = loadSettings();
-  if (!appsScriptUrl) {
+  const { appsScriptUrl, driveFolderId } = loadSettings();
+  const useSa = isServiceAccountConfigured() && Boolean(driveFolderId || process.env.GOOGLE_DRIVE_FOLDER_ID);
+
+  if (!useSa && !appsScriptUrl) {
     return res
       .status(400)
-      .json({ success: false, message: 'Simpan APPS_SCRIPT_URL terlebih dahulu sebelum sinkronisasi.' });
+      .json({ success: false, message: 'Hubungkan Folder Drive atau simpan APPS_SCRIPT_URL terlebih dahulu.' });
   }
 
   const subs = getSubmissions();
@@ -665,7 +713,9 @@ app.post('/api/teacher/sync-pending', async (req: Request, res: Response) => {
 
   for (let i = 0; i < subs.length; i++) {
     if (!subs[i].googleSheetsSynced) {
-      const result = await postToAppsScript(appsScriptUrl, subs[i]);
+      const result = useSa
+        ? await postSubmissionToSharedDriveFolder(driveFolderId, subs[i])
+        : await postToAppsScript(appsScriptUrl, subs[i], driveFolderId);
       subs[i].googleSheetsSynced = result.ok;
       subs[i].googleSheetsStatus = result.status;
       if (result.ok) syncedCount += 1;
@@ -680,10 +730,10 @@ app.post('/api/teacher/sync-pending', async (req: Request, res: Response) => {
     failedCount,
     message:
       syncedCount > 0
-        ? `Berhasil menyinkronkan ${syncedCount} data tertunda ke Google Spreadsheet (tanpa menghapus data lama).`
+        ? `Berhasil menyinkronkan ${syncedCount} data tertunda ke Google Drive (per mapel & urut nama siswa).`
         : failedCount > 0
-        ? `Gagal menyinkronkan ${failedCount} data. Periksa URL Apps Script.`
-        : 'Semua data sudah tersinkron dengan Google Spreadsheet.'
+        ? `Gagal menyinkronkan ${failedCount} data. Periksa pengaturan Drive / Apps Script.`
+        : 'Semua data sudah tersinkron dengan Google Drive.'
   });
 });
 
