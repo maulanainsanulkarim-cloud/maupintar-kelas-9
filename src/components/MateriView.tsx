@@ -176,7 +176,7 @@ export const MateriView: React.FC<MateriViewProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#c9c3b4] pb-4">
               <div className="flex items-start gap-3">
                 <span className="mc-btn-emerald px-3 py-1 font-pixel text-xs shrink-0">
-                  Bab {idx + 1}
+                  Bagian {idx + 1}
                 </span>
                 <h2 className="font-pixel text-base sm:text-lg text-[#1f2937] leading-snug">
                   {sec.title}
