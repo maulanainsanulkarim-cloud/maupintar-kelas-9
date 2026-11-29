@@ -17,14 +17,13 @@ export const SUBJECT_SPREADSHEET_TITLES: Record<SubjectId, string> = {
 export const SHEET_HEADERS = [
   'Nama Siswa',
   'Kelas',
+  'Percobaan Ke',
   'Nilai Akhir',
   'Status KKM 75',
+  'Keterangan Kesiapan',
   'Mode',
   'Waktu Kirim',
   'Benar / Total',
-  'Daftar Nomor Soal Benar',
-  'Daftar Nomor Soal Salah',
-  'Catatan Jawaban Lengkap',
   'Total Jumlah Kecurangan',
   'Keluar Tab/Aplikasi',
   'Split-Screen/Keluar Fullscreen',
@@ -165,7 +164,7 @@ async function ensureSubjectSpreadsheet(
     sheetId = meta?.sheets?.[0]?.properties?.sheetId ?? 0;
 
     await driveJsonFetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/A1:Q1?valueInputOption=USER_ENTERED`,
+      `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/A1:P1?valueInputOption=USER_ENTERED`,
       accessToken,
       {
         method: 'PUT',
@@ -189,21 +188,28 @@ function buildSheetRow(sub: SubmissionRecord): Array<string | number> {
   const totalQ = sub.totalQuestions || (sub.mode === 'full' ? 30 : 10);
   const correctCount = sub.correctCount ?? (sub.correctQuestions || []).length;
   const score = Number(sub.finalScore || 0);
+  const attempt = Number(sub.attemptNumber || 1);
+  const readiness =
+    sub.readinessStatus ||
+    (score >= 75
+      ? Number(cheat.totalCheating || 0) === 0
+        ? 'Sudah Siap Ujian Besok'
+        : 'Nilai Cukup, Jaga Kejujuran Besok'
+      : 'Harus Belajar Lagi');
   const formattedTime = new Date(sub.submittedAt || Date.now()).toLocaleString('id-ID', {
     timeZone: 'Asia/Jakarta'
   });
 
   return [
     sub.studentName || '',
-    sub.studentClass || '',
+    sub.studentClass || 'Kelas 9',
+    attempt,
     score,
     score >= 75 ? 'Lulus KKM 75' : 'Belum KKM (<75)',
+    readiness,
     sub.mode === 'full' ? 'Simulasi Penuh (30 Soal)' : 'Latihan Cepat (10 Soal)',
     formattedTime,
     `${correctCount}/${totalQ}`,
-    (sub.correctQuestions || []).join(', '),
-    (sub.wrongQuestions || []).join(', '),
-    sub.answerNotes || '-',
     Number(cheat.totalCheating || 0),
     Number(cheat.tabExitCount || 0),
     Number(cheat.splitFullscreenCount || 0),
@@ -252,7 +258,7 @@ export async function syncSubmissionsToDriveFolder(
 
     if (existingRows.length === 0) {
       await driveJsonFetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetInfo.spreadsheetId)}/values/A1:Q1?valueInputOption=USER_ENTERED`,
+        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetInfo.spreadsheetId)}/values/A1:P1?valueInputOption=USER_ENTERED`,
         accessToken,
         {
           method: 'PUT',
@@ -263,7 +269,8 @@ export async function syncSubmissionsToDriveFolder(
 
     const existingIds = new Set<string>();
     for (let i = 1; i < existingRows.length; i++) {
-      const idVal = String(existingRows[i]?.[16] || '').trim();
+      const row = existingRows[i] || [];
+      const idVal = String(row[15] || row[16] || '').trim();
       if (idVal) existingIds.add(idVal);
     }
 
@@ -273,7 +280,7 @@ export async function syncSubmissionsToDriveFolder(
 
     if (newRows.length > 0) {
       await driveJsonFetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetInfo.spreadsheetId)}/values/A:Q:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
+        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(sheetInfo.spreadsheetId)}/values/A:P:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
         accessToken,
         {
           method: 'POST',
@@ -357,46 +364,97 @@ export async function readSubmissionsFromDriveFolder(
 
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
-      if (!row[0] && !row[16]) continue;
-      const score = Number(row[2] || 0);
-      const cList = String(row[7] || '')
-        .split(',')
-        .map(s => Number(s.trim()))
-        .filter(n => !Number.isNaN(n) && n > 0);
-      const wList = String(row[8] || '')
-        .split(',')
-        .map(s => Number(s.trim()))
-        .filter(n => !Number.isNaN(n) && n > 0);
-      const modeStr = String(row[4] || '');
-      const detailsStr = String(row[15] || '');
+      if (!row[0] && !row[15] && !row[16]) continue;
 
-      all.push({
-        sessionId: String(row[16] || `drive_${file.id}_${i}`),
-        studentName: String(row[0] || ''),
-        studentClass: String(row[1] || ''),
-        subjectId: subId,
-        subjectName: SUBJECTS[subId]?.name || file.name,
-        mode: modeStr.includes('10') ? 'quick' : 'full',
-        finalScore: score,
-        passedKKM: score >= 75,
-        submittedAt: String(row[5] || new Date().toISOString()),
-        correctCount: cList.length,
-        wrongCount: wList.length,
-        totalQuestions: cList.length + wList.length || (modeStr.includes('10') ? 10 : 30),
-        correctQuestions: cList,
-        wrongQuestions: wList,
-        answerNotes: String(row[9] || ''),
-        cheatingStats: {
-          totalCheating: Number(row[10] || 0),
-          tabExitCount: Number(row[11] || 0),
-          splitFullscreenCount: Number(row[12] || 0),
-          copyShortcutCount: Number(row[13] || 0),
-          honestyStatus: (String(row[14] || 'Jujur Penuh') as any),
-          details: detailsStr && detailsStr !== '-' ? detailsStr.split(' | ') : []
-        },
-        googleSheetsSynced: true,
-        googleSheetsStatus: `Tersinkron di folder ${folder.folderName}`
-      });
+      const isLegacy17 = Boolean(row[16]);
+      if (isLegacy17) {
+        const score = Number(row[2] || 0);
+        const totalCheating = Number(row[10] || 0);
+        const modeStr = String(row[4] || '');
+        const detailsStr = String(row[15] || '');
+        const ratioParts = String(row[6] || '').split('/');
+        const correctCount = Number(ratioParts[0] || 0);
+        const totalQ = Number(ratioParts[1] || (modeStr.includes('10') ? 10 : 30));
+
+        all.push({
+          sessionId: String(row[16] || `drive_${file.id}_${i}`),
+          studentName: String(row[0] || ''),
+          studentClass: String(row[1] || 'Kelas 9'),
+          subjectId: subId,
+          subjectName: SUBJECTS[subId]?.name || file.name,
+          mode: modeStr.includes('10') ? 'quick' : 'full',
+          attemptNumber: 1,
+          readinessStatus:
+            score >= 75
+              ? totalCheating === 0
+                ? 'Sudah Siap Ujian Besok'
+                : 'Nilai Cukup, Jaga Kejujuran Besok'
+              : 'Harus Belajar Lagi',
+          finalScore: score,
+          passedKKM: score >= 75,
+          submittedAt: String(row[5] || new Date().toISOString()),
+          correctCount,
+          wrongCount: Math.max(0, totalQ - correctCount),
+          totalQuestions: totalQ,
+          correctQuestions: [],
+          wrongQuestions: [],
+          cheatingStats: {
+            totalCheating,
+            tabExitCount: Number(row[11] || 0),
+            splitFullscreenCount: Number(row[12] || 0),
+            copyShortcutCount: Number(row[13] || 0),
+            honestyStatus: (String(row[14] || 'Jujur Penuh') as any),
+            details: detailsStr && detailsStr !== '-' ? detailsStr.split(' | ') : []
+          },
+          googleSheetsSynced: true,
+          googleSheetsStatus: `Tersinkron di folder ${folder.folderName}`
+        });
+      } else {
+        const attempt = Number(row[2] || 1);
+        const score = Number(row[3] || 0);
+        const totalCheating = Number(row[9] || 0);
+        const modeStr = String(row[6] || '');
+        const detailsStr = String(row[14] || '');
+        const ratioParts = String(row[8] || '').split('/');
+        const correctCount = Number(ratioParts[0] || 0);
+        const totalQ = Number(ratioParts[1] || (modeStr.includes('10') ? 10 : 30));
+
+        all.push({
+          sessionId: String(row[15] || `drive_${file.id}_${i}`),
+          studentName: String(row[0] || ''),
+          studentClass: String(row[1] || 'Kelas 9'),
+          subjectId: subId,
+          subjectName: SUBJECTS[subId]?.name || file.name,
+          mode: modeStr.includes('10') ? 'quick' : 'full',
+          attemptNumber: attempt,
+          readinessStatus: String(
+            row[5] ||
+              (score >= 75
+                ? totalCheating === 0
+                  ? 'Sudah Siap Ujian Besok'
+                  : 'Nilai Cukup, Jaga Kejujuran Besok'
+                : 'Harus Belajar Lagi')
+          ),
+          finalScore: score,
+          passedKKM: score >= 75,
+          submittedAt: String(row[7] || new Date().toISOString()),
+          correctCount,
+          wrongCount: Math.max(0, totalQ - correctCount),
+          totalQuestions: totalQ,
+          correctQuestions: [],
+          wrongQuestions: [],
+          cheatingStats: {
+            totalCheating,
+            tabExitCount: Number(row[10] || 0),
+            splitFullscreenCount: Number(row[11] || 0),
+            copyShortcutCount: Number(row[12] || 0),
+            honestyStatus: (String(row[13] || 'Jujur Penuh') as any),
+            details: detailsStr && detailsStr !== '-' ? detailsStr.split(' | ') : []
+          },
+          googleSheetsSynced: true,
+          googleSheetsStatus: `Tersinkron di folder ${folder.folderName}`
+        });
+      }
     }
   }
 

@@ -20,14 +20,13 @@ const SUBJECT_SPREADSHEET_TITLES: Record<string, string> = {
 const SHEET_HEADERS = [
   'Nama Siswa',
   'Kelas',
+  'Percobaan Ke',
   'Nilai Akhir',
   'Status KKM 75',
+  'Keterangan Kesiapan',
   'Mode',
   'Waktu Kirim',
   'Benar / Total',
-  'Daftar Nomor Soal Benar',
-  'Daftar Nomor Soal Salah',
-  'Catatan Jawaban Lengkap',
   'Total Jumlah Kecurangan',
   'Keluar Tab/Aplikasi',
   'Split-Screen/Keluar Fullscreen',
@@ -39,8 +38,16 @@ const SHEET_HEADERS = [
 
 let cachedSaToken: { token: string; expiresAt: number } | null = null;
 
+function stripWrappingQuotes(val: string): string {
+  const t = val.trim();
+  if ((t.startsWith('"') && t.endsWith('"')) || (t.startsWith("'") && t.endsWith("'"))) {
+    return t.slice(1, -1).trim();
+  }
+  return t;
+}
+
 function parseServiceAccountCreds(): ServiceAccountCreds | null {
-  const raw = (process.env.GOOGLE_SERVICE_ACCOUNT_JSON || '').trim();
+  const raw = stripWrappingQuotes(process.env.GOOGLE_SERVICE_ACCOUNT_JSON || '');
   if (!raw) return null;
   try {
     const parsed = JSON.parse(raw);
@@ -58,7 +65,7 @@ function parseServiceAccountCreds(): ServiceAccountCreds | null {
 }
 
 export function isServiceAccountConfigured(): boolean {
-  return Boolean(parseServiceAccountCreds() && (process.env.GOOGLE_DRIVE_FOLDER_ID || '').trim());
+  return Boolean(parseServiceAccountCreds() && stripWrappingQuotes(process.env.GOOGLE_DRIVE_FOLDER_ID || ''));
 }
 
 export function getServiceAccountEmail(): string {
@@ -125,7 +132,7 @@ async function getServiceAccountAccessToken(): Promise<string> {
 
 async function saFetch(url: string, token: string, init?: RequestInit): Promise<any> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 7500);
+  const timer = setTimeout(() => controller.abort(), 12000);
   const res = await fetch(url, {
     ...init,
     signal: controller.signal,
@@ -197,7 +204,7 @@ export async function postSubmissionToSharedDriveFolder(
       sheetId = meta?.sheets?.[0]?.properties?.sheetId ?? 0;
 
       await saFetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/A1:Q1?valueInputOption=USER_ENTERED`,
+        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/A1:P1?valueInputOption=USER_ENTERED`,
         token,
         { method: 'PUT', body: JSON.stringify({ values: [SHEET_HEADERS] }) }
       );
@@ -210,14 +217,15 @@ export async function postSubmissionToSharedDriveFolder(
     const rows: any[][] = existing.values || [];
     if (rows.length === 0) {
       await saFetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/A1:Q1?valueInputOption=USER_ENTERED`,
+        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/A1:P1?valueInputOption=USER_ENTERED`,
         token,
         { method: 'PUT', body: JSON.stringify({ values: [SHEET_HEADERS] }) }
       );
     }
 
     for (let i = 1; i < rows.length; i++) {
-      if (String(rows[i]?.[16] || '').trim() === String(submission.sessionId || '').trim()) {
+      const existingId = String(rows[i]?.[15] || rows[i]?.[16] || '').trim();
+      if (existingId && existingId === String(submission.sessionId || '').trim()) {
         return { ok: true, status: 'Tersinkron ke Folder Drive (anti-duplikat)' };
       }
     }
@@ -226,21 +234,28 @@ export async function postSubmissionToSharedDriveFolder(
     const totalQ = submission.totalQuestions || (submission.mode === 'full' ? 30 : 10);
     const correctCount = submission.correctCount ?? (submission.correctQuestions || []).length;
     const score = Number(submission.finalScore || 0);
+    const attempt = Number(submission.attemptNumber || 1);
+    const readiness =
+      submission.readinessStatus ||
+      (score >= 75
+        ? Number(cheat.totalCheating || 0) === 0
+          ? 'Sudah Siap Ujian Besok'
+          : 'Nilai Cukup, Jaga Kejujuran Besok'
+        : 'Harus Belajar Lagi');
     const waktu = new Date(submission.submittedAt || Date.now()).toLocaleString('id-ID', {
       timeZone: 'Asia/Jakarta'
     });
 
     const newRow = [
       submission.studentName || '',
-      submission.studentClass || '',
+      submission.studentClass || 'Kelas 9',
+      attempt,
       score,
       score >= 75 ? 'Lulus KKM 75' : 'Belum KKM (<75)',
+      readiness,
       submission.mode === 'full' ? 'Simulasi Penuh (30 Soal)' : 'Latihan Cepat (10 Soal)',
       waktu,
       `${correctCount}/${totalQ}`,
-      (submission.correctQuestions || []).join(', '),
-      (submission.wrongQuestions || []).join(', '),
-      submission.answerNotes || '-',
       Number(cheat.totalCheating || 0),
       Number(cheat.tabExitCount || 0),
       Number(cheat.splitFullscreenCount || 0),
@@ -251,7 +266,7 @@ export async function postSubmissionToSharedDriveFolder(
     ];
 
     await saFetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/A:Q:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
+      `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/A:P:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
       token,
       { method: 'POST', body: JSON.stringify({ values: [newRow] }) }
     );
@@ -328,46 +343,97 @@ export async function fetchSubmissionsFromSharedDriveFolder(folderId: string): P
 
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
-        if (!row[0] && !row[16]) continue;
-        const score = Number(row[2] || 0);
-        const cList = String(row[7] || '')
-          .split(',')
-          .map(s => Number(s.trim()))
-          .filter(n => !Number.isNaN(n) && n > 0);
-        const wList = String(row[8] || '')
-          .split(',')
-          .map(s => Number(s.trim()))
-          .filter(n => !Number.isNaN(n) && n > 0);
-        const modeStr = String(row[4] || '');
-        const detailsStr = String(row[15] || '');
+        if (!row[0] && !row[15] && !row[16]) continue;
 
-        results.push({
-          sessionId: String(row[16] || `sa_${file.id}_${i}`),
-          studentName: String(row[0] || ''),
-          studentClass: String(row[1] || ''),
-          subjectId,
-          subjectName: file.name,
-          mode: modeStr.includes('10') ? 'quick' : 'full',
-          finalScore: score,
-          passedKKM: score >= 75,
-          submittedAt: String(row[5] || new Date().toISOString()),
-          correctCount: cList.length,
-          wrongCount: wList.length,
-          totalQuestions: cList.length + wList.length || (modeStr.includes('10') ? 10 : 30),
-          correctQuestions: cList,
-          wrongQuestions: wList,
-          answerNotes: String(row[9] || ''),
-          cheatingStats: {
-            totalCheating: Number(row[10] || 0),
-            tabExitCount: Number(row[11] || 0),
-            splitFullscreenCount: Number(row[12] || 0),
-            copyShortcutCount: Number(row[13] || 0),
-            honestyStatus: String(row[14] || 'Jujur Penuh'),
-            details: detailsStr && detailsStr !== '-' ? detailsStr.split(' | ') : []
-          },
-          googleSheetsSynced: true,
-          googleSheetsStatus: 'Tersinkron ke Folder Drive'
-        });
+        const isLegacy17 = Boolean(row[16]);
+        if (isLegacy17) {
+          const score = Number(row[2] || 0);
+          const totalCheating = Number(row[10] || 0);
+          const modeStr = String(row[4] || '');
+          const detailsStr = String(row[15] || '');
+          const ratioParts = String(row[6] || '').split('/');
+          const correctCount = Number(ratioParts[0] || 0);
+          const totalQ = Number(ratioParts[1] || (modeStr.includes('10') ? 10 : 30));
+
+          results.push({
+            sessionId: String(row[16] || `sa_${file.id}_${i}`),
+            studentName: String(row[0] || ''),
+            studentClass: String(row[1] || 'Kelas 9'),
+            subjectId,
+            subjectName: file.name,
+            mode: modeStr.includes('10') ? 'quick' : 'full',
+            attemptNumber: 1,
+            readinessStatus:
+              score >= 75
+                ? totalCheating === 0
+                  ? 'Sudah Siap Ujian Besok'
+                  : 'Nilai Cukup, Jaga Kejujuran Besok'
+                : 'Harus Belajar Lagi',
+            finalScore: score,
+            passedKKM: score >= 75,
+            submittedAt: String(row[5] || new Date().toISOString()),
+            correctCount,
+            wrongCount: Math.max(0, totalQ - correctCount),
+            totalQuestions: totalQ,
+            correctQuestions: [],
+            wrongQuestions: [],
+            cheatingStats: {
+              totalCheating,
+              tabExitCount: Number(row[11] || 0),
+              splitFullscreenCount: Number(row[12] || 0),
+              copyShortcutCount: Number(row[13] || 0),
+              honestyStatus: String(row[14] || 'Jujur Penuh'),
+              details: detailsStr && detailsStr !== '-' ? detailsStr.split(' | ') : []
+            },
+            googleSheetsSynced: true,
+            googleSheetsStatus: 'Tersinkron ke Folder Drive'
+          });
+        } else {
+          const attempt = Number(row[2] || 1);
+          const score = Number(row[3] || 0);
+          const totalCheating = Number(row[9] || 0);
+          const modeStr = String(row[6] || '');
+          const detailsStr = String(row[14] || '');
+          const ratioParts = String(row[8] || '').split('/');
+          const correctCount = Number(ratioParts[0] || 0);
+          const totalQ = Number(ratioParts[1] || (modeStr.includes('10') ? 10 : 30));
+
+          results.push({
+            sessionId: String(row[15] || `sa_${file.id}_${i}`),
+            studentName: String(row[0] || ''),
+            studentClass: String(row[1] || 'Kelas 9'),
+            subjectId,
+            subjectName: file.name,
+            mode: modeStr.includes('10') ? 'quick' : 'full',
+            attemptNumber: attempt,
+            readinessStatus: String(
+              row[5] ||
+                (score >= 75
+                  ? totalCheating === 0
+                    ? 'Sudah Siap Ujian Besok'
+                    : 'Nilai Cukup, Jaga Kejujuran Besok'
+                  : 'Harus Belajar Lagi')
+            ),
+            finalScore: score,
+            passedKKM: score >= 75,
+            submittedAt: String(row[7] || new Date().toISOString()),
+            correctCount,
+            wrongCount: Math.max(0, totalQ - correctCount),
+            totalQuestions: totalQ,
+            correctQuestions: [],
+            wrongQuestions: [],
+            cheatingStats: {
+              totalCheating,
+              tabExitCount: Number(row[10] || 0),
+              splitFullscreenCount: Number(row[11] || 0),
+              copyShortcutCount: Number(row[12] || 0),
+              honestyStatus: String(row[13] || 'Jujur Penuh'),
+              details: detailsStr && detailsStr !== '-' ? detailsStr.split(' | ') : []
+            },
+            googleSheetsSynced: true,
+            googleSheetsStatus: 'Tersinkron ke Folder Drive'
+          });
+        }
       }
     }
 

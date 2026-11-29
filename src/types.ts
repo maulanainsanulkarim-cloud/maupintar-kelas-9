@@ -99,6 +99,8 @@ export interface SubmissionRecord {
   subjectId: SubjectId;
   subjectName?: string;
   mode: ExamMode;
+  attemptNumber?: number;
+  readinessStatus?: string;
   finalScore: number;
   passedKKM: boolean; // KKM = 75
   correctCount: number;

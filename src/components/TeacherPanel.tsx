@@ -13,6 +13,7 @@ import {
   readSubmissionsFromDriveFolder,
   extractDriveFolderId
 } from '../utils/driveSync';
+import { getLocalSubmissions, markLocalSubmissionsSynced } from '../utils/localSubmissions';
 import {
   Lock,
   ArrowLeft,
@@ -63,14 +64,13 @@ var MAPEL_FILES = {
 var HEADERS = [
   'Nama Siswa',
   'Kelas',
+  'Percobaan Ke',
   'Nilai Akhir',
   'Status KKM 75',
+  'Keterangan Kesiapan',
   'Mode',
   'Waktu Kirim',
   'Benar / Total',
-  'Daftar Nomor Soal Benar',
-  'Daftar Nomor Soal Salah',
-  'Catatan Jawaban Lengkap',
   'Total Jumlah Kecurangan',
   'Keluar Tab/Aplikasi',
   'Split-Screen/Keluar Fullscreen',
@@ -122,11 +122,22 @@ function inferSubjectIdFromFileName(name) {
   return 'indonesia';
 }
 
+function doGet() {
+  return ContentService
+    .createTextOutput(JSON.stringify({ success: true, status: 'MauPintar SAS Kelas 9 Web App Aktif (Gunakan POST dari server)' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
 
   try {
+    if (!e || !e.postData || !e.postData.contents) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ success: false, error: 'Payload kosong' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
     var data = JSON.parse(e.postData.contents);
 
     if (data.action === 'ping') {
@@ -147,36 +158,45 @@ function doPost(e) {
         var sheet = SpreadsheetApp.open(f).getSheets()[0];
         var last = sheet.getLastRow();
         if (last > 1) {
-          var rows = sheet.getRange(2, 1, last - 1, HEADERS.length).getValues();
+          var colsCount = Math.max(sheet.getLastColumn(), HEADERS.length);
+          var rows = sheet.getRange(2, 1, last - 1, colsCount).getValues();
           for (var r = 0; r < rows.length; r++) {
             var row = rows[r];
-            if (!row[0] && !row[16]) continue;
-            var scoreVal = Number(row[2] || 0);
-            var cList = String(row[7] || '').split(',').map(function(s) { return Number(s.trim()); }).filter(function(n) { return !isNaN(n) && n > 0; });
-            var wList = String(row[8] || '').split(',').map(function(s) { return Number(s.trim()); }).filter(function(n) { return !isNaN(n) && n > 0; });
+            if (!row[0] && !row[15] && !row[16]) continue;
+            var isLegacy17 = Boolean(row[16]);
+            var scoreVal = Number((isLegacy17 ? row[2] : row[3]) || 0);
+            var totalCheatVal = Number((isLegacy17 ? row[10] : row[9]) || 0);
+            var ratioParts = String((isLegacy17 ? row[6] : row[8]) || '').split('/');
+            var cCount = Number(ratioParts[0] || 0);
+            var tCount = Number(ratioParts[1] || 30);
+            var detailsCell = String((isLegacy17 ? row[15] : row[14]) || '');
+            var timeCell = isLegacy17 ? row[5] : row[7];
             items.push({
-              sessionId: String(row[16] || ('drive_' + f.getId() + '_' + r)),
+              sessionId: String((isLegacy17 ? row[16] : row[15]) || ('drive_' + f.getId() + '_' + r)),
               studentName: String(row[0] || ''),
               studentClass: String(row[1] || 'Kelas 9'),
               subjectId: subId,
               subjectName: f.getName(),
-              mode: String(row[4] || '').indexOf('10') >= 0 ? 'quick' : 'full',
+              mode: String((isLegacy17 ? row[4] : row[6]) || '').indexOf('10') >= 0 ? 'quick' : 'full',
+              attemptNumber: isLegacy17 ? 1 : Number(row[2] || 1),
+              readinessStatus: isLegacy17
+                ? (scoreVal >= 75 ? (totalCheatVal === 0 ? 'Sudah Siap Ujian Besok' : 'Nilai Cukup, Jaga Kejujuran Besok') : 'Harus Belajar Lagi')
+                : String(row[5] || 'Harus Belajar Lagi'),
               finalScore: scoreVal,
               passedKKM: scoreVal >= 75,
-              submittedAt: row[5] instanceof Date ? row[5].toISOString() : String(row[5] || new Date().toISOString()),
-              correctCount: cList.length,
-              wrongCount: wList.length,
-              totalQuestions: cList.length + wList.length || 30,
-              correctQuestions: cList,
-              wrongQuestions: wList,
-              answerNotes: String(row[9] || ''),
+              submittedAt: timeCell instanceof Date ? timeCell.toISOString() : String(timeCell || new Date().toISOString()),
+              correctCount: cCount,
+              wrongCount: Math.max(0, tCount - cCount),
+              totalQuestions: tCount,
+              correctQuestions: [],
+              wrongQuestions: [],
               cheatingStats: {
-                totalCheating: Number(row[10] || 0),
-                tabExitCount: Number(row[11] || 0),
-                splitFullscreenCount: Number(row[12] || 0),
-                copyShortcutCount: Number(row[13] || 0),
-                honestyStatus: String(row[14] || 'Jujur Penuh'),
-                details: String(row[15] || '') !== '-' ? String(row[15] || '').split(' | ') : []
+                totalCheating: totalCheatVal,
+                tabExitCount: Number((isLegacy17 ? row[11] : row[10]) || 0),
+                splitFullscreenCount: Number((isLegacy17 ? row[12] : row[11]) || 0),
+                copyShortcutCount: Number((isLegacy17 ? row[13] : row[12]) || 0),
+                honestyStatus: String((isLegacy17 ? row[14] : row[13]) || 'Jujur Penuh'),
+                details: detailsCell !== '-' && detailsCell !== '' ? detailsCell.split(' | ') : []
               },
               googleSheetsSynced: true,
               googleSheetsStatus: 'Tersinkron ke Folder Drive (' + folder.getName() + ')'
@@ -191,10 +211,11 @@ function doPost(e) {
 
     var sheet = getOrCreateSubjectSpreadsheet(folder, data.subjectId, data.subjectName);
 
-    // Anti-duplikat berdasarkan ID Sesi (kolom 17)
+    // Anti-duplikat berdasarkan ID Sesi (kolom terakhir)
     var lastRow = sheet.getLastRow();
+    var idCol = Math.max(sheet.getLastColumn(), HEADERS.length);
     if (lastRow > 1 && data.sessionId) {
-      var existingIds = sheet.getRange(2, HEADERS.length, lastRow - 1, 1).getValues();
+      var existingIds = sheet.getRange(2, idCol, lastRow - 1, 1).getValues();
       for (var i = 0; i < existingIds.length; i++) {
         if (String(existingIds[i][0]) === String(data.sessionId)) {
           return ContentService
@@ -207,17 +228,18 @@ function doPost(e) {
     var cheat = data.cheatingStats || {};
     var totalQ = Number(data.totalQuestions || 30);
     var correctCount = Number(data.correctCount || (data.correctQuestions || []).length);
+    var scoreNum = Number(data.finalScore || 0);
+    var readinessTxt = data.readinessStatus || (scoreNum >= 75 ? (Number(cheat.totalCheating || 0) === 0 ? 'Sudah Siap Ujian Besok' : 'Nilai Cukup, Jaga Kejujuran Besok') : 'Harus Belajar Lagi');
     sheet.appendRow([
       data.studentName || '',
       data.studentClass || 'Kelas 9',
-      Number(data.finalScore || 0),
-      data.kkmStatus || (Number(data.finalScore || 0) >= 75 ? 'Lulus KKM 75' : 'Belum KKM (<75)'),
+      Number(data.attemptNumber || 1),
+      scoreNum,
+      data.kkmStatus || (scoreNum >= 75 ? 'Lulus KKM 75' : 'Belum KKM (<75)'),
+      readinessTxt,
       data.mode || '',
       data.waktuKirim || new Date().toLocaleString('id-ID'),
       correctCount + '/' + totalQ,
-      data.correctListText || (data.correctQuestions || []).join(', '),
-      data.wrongListText || (data.wrongQuestions || []).join(', '),
-      data.answerNotes || '-',
       Number(cheat.totalCheating || 0),
       Number(cheat.tabExitCount || 0),
       Number(cheat.splitFullscreenCount || 0),
@@ -266,8 +288,12 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
   const [driveFolderInput, setDriveFolderInput] = useState('');
   const [serviceAccountEmail, setServiceAccountEmail] = useState('');
   const [serviceAccountConfigured, setServiceAccountConfigured] = useState(false);
+  const [hasEnvAppsScriptUrl, setHasEnvAppsScriptUrl] = useState(false);
+  const [hasEnvDriveFolderId, setHasEnvDriveFolderId] = useState(false);
+  const [isServerlessRuntime, setIsServerlessRuntime] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [testingConn, setTestingConn] = useState(false);
+  const [testingDriveWrite, setTestingDriveWrite] = useState(false);
   const [syncingPending, setSyncingPending] = useState(false);
   const [copiedScript, setCopiedScript] = useState(false);
 
@@ -299,8 +325,18 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
       ]);
       const subsJson = await subsRes.json();
       const settingsJson = await settingsRes.json();
+      const localList = getLocalSubmissions();
       if (subsJson.success) {
-        setSubmissions(subsJson.submissions || []);
+        const merged = new Map<string, SubmissionRecord>();
+        for (const item of subsJson.submissions || []) {
+          if (item && item.sessionId) merged.set(item.sessionId, item);
+        }
+        for (const localItem of localList) {
+          if (localItem && localItem.sessionId && !merged.has(localItem.sessionId)) {
+            merged.set(localItem.sessionId, localItem);
+          }
+        }
+        setSubmissions(Array.from(merged.values()));
       }
       if (settingsJson.success) {
         setAppsScriptUrl(settingsJson.appsScriptUrl || '');
@@ -310,6 +346,9 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
         }
         setServiceAccountConfigured(Boolean(settingsJson.serviceAccountConfigured));
         setServiceAccountEmail(settingsJson.serviceAccountEmail || '');
+        setHasEnvAppsScriptUrl(Boolean(settingsJson.hasEnvAppsScriptUrl));
+        setHasEnvDriveFolderId(Boolean(settingsJson.hasEnvDriveFolderId));
+        setIsServerlessRuntime(Boolean(settingsJson.isServerless));
       }
     } catch {
       setStatusMessage({ ok: false, text: 'Gagal memuat data guru dari server.' });
@@ -524,6 +563,16 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
         body: JSON.stringify({ driveFolderId: res.folderId })
       });
 
+      const syncedIds = submissions.map(s => s.sessionId);
+      markLocalSubmissionsSynced(syncedIds, `Tersinkron ke folder ${res.folderName}`);
+      setSubmissions(prev =>
+        prev.map(s => ({
+          ...s,
+          googleSheetsSynced: true,
+          googleSheetsStatus: `Tersinkron ke folder ${res.folderName}`
+        }))
+      );
+
       soundEngine.playLevelUp();
       setStatusMessage({
         ok: true,
@@ -595,10 +644,49 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
     }
   };
 
+  const handleTestDriveWrite = async () => {
+    soundEngine.playClick();
+    setTestingDriveWrite(true);
+    try {
+      const res = await fetch('/api/teacher/test-drive-write', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-teacher-passcode': authenticatedPasscode
+        }
+      });
+      const json = await res.json();
+      if (json.success) soundEngine.playLevelUp();
+      else soundEngine.playWarningBeep();
+      setStatusMessage({
+        ok: Boolean(json.success),
+        text: json.message || 'Selesai uji tulis Drive'
+      });
+    } catch {
+      setStatusMessage({ ok: false, text: 'Error jaringan saat menguji tulis ke Google Drive.' });
+    } finally {
+      setTestingDriveWrite(false);
+    }
+  };
+
   const handleSyncPending = async () => {
     soundEngine.playClick();
     setSyncingPending(true);
     try {
+      // Also push any local device-only pending submissions to server
+      const localPending = getLocalSubmissions().filter(s => !s.googleSheetsSynced);
+      for (const item of localPending) {
+        const subRes = await fetch('/api/submit-exam', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(item)
+        });
+        const subJson = await subRes.json().catch(() => ({}));
+        if (subJson.googleSheetsSynced) {
+          markLocalSubmissionsSynced([item.sessionId], subJson.googleSheetsStatus || 'Tersinkron ke Drive');
+        }
+      }
+
       const res = await fetch('/api/teacher/sync-pending', {
         method: 'POST',
         headers: {
@@ -627,13 +715,12 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
       'Nama Siswa',
       'Kelas',
       'Mata Pelajaran',
+      'Percobaan Ke',
       'Mode',
       'Waktu Kirim',
       'Nilai Akhir',
       'Status KKM 75',
-      'Daftar Nomor Soal Benar',
-      'Daftar Nomor Soal Salah',
-      'Catatan Jawaban Lengkap',
+      'Keterangan Kesiapan',
       'Total Jumlah Kecurangan',
       'Keluar Tab/Aplikasi',
       'Split-Screen/Keluar Fullscreen',
@@ -655,17 +742,23 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
           honestyStatus: 'Jujur Penuh',
           details: []
         };
+        const readiness =
+          s.readinessStatus ||
+          (s.finalScore >= 75
+            ? c.totalCheating === 0
+              ? 'Sudah Siap Ujian Besok'
+              : 'Nilai Cukup, Jaga Kejujuran Besok'
+            : 'Harus Belajar Lagi');
         return [
           esc(s.studentName),
           esc(s.studentClass || 'Kelas 9'),
           esc(s.subjectName || SUBJECTS[s.subjectId]?.name || s.subjectId),
+          esc(`Ke-${s.attemptNumber || 1}`),
           esc(s.mode === 'full' ? 'Simulasi Penuh (30)' : 'Latihan Cepat (10)'),
           esc(parseSubmissionDate(s.submittedAt).toLocaleString('id-ID')),
           esc(s.finalScore),
           esc(s.passedKKM ? 'Lulus KKM 75' : 'Belum KKM (<75)'),
-          esc((s.correctQuestions || []).join(', ')),
-          esc((s.wrongQuestions || []).join(', ')),
-          esc(s.answerNotes || '-'),
+          esc(readiness),
           esc(c.totalCheating),
           esc(c.tabExitCount),
           esc(c.splitFullscreenCount),
@@ -1066,10 +1159,11 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                     <tr className="bg-[#22252a] text-[#ffd84d] font-pixel text-[11px]">
                       <th className="p-3 border border-[#121417]">Waktu</th>
                       <th className="p-3 border border-[#121417]">Siswa</th>
-                      <th className="p-3 border border-[#121417]">Mapel & Mode</th>
+                      <th className="p-3 border border-[#121417]">Mapel &amp; Percobaan</th>
                       <th className="p-3 border border-[#121417]">Nilai</th>
-                      <th className="p-3 border border-[#121417]">Kejujuran</th>
-                      <th className="p-3 border border-[#121417]">Sheets</th>
+                      <th className="p-3 border border-[#121417]">Keterangan Kesiapan</th>
+                      <th className="p-3 border border-[#121417]">Kecurangan</th>
+                      <th className="p-3 border border-[#121417]">Drive</th>
                       <th className="p-3 border border-[#121417]">Detail</th>
                     </tr>
                   </thead>
@@ -1084,6 +1178,13 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                         honestyStatus: 'Jujur Penuh',
                         details: []
                       };
+                      const readinessLabel =
+                        sub.readinessStatus ||
+                        (sub.finalScore >= 75
+                          ? cheat.totalCheating === 0
+                            ? 'Sudah Siap Ujian Besok'
+                            : 'Nilai Cukup, Jaga Kejujuran Besok'
+                          : 'Harus Belajar Lagi');
                       return (
                         <React.Fragment key={sub.sessionId}>
                           <tr
@@ -1109,7 +1210,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                                 {sub.subjectName || SUBJECTS[sub.subjectId]?.name || sub.subjectId}
                               </div>
                               <div className="text-[11px] text-gray-500">
-                                {sub.mode === 'full' ? 'Simulasi 30' : 'Cepat 10'}
+                                Percobaan ke-{sub.attemptNumber || 1} · {sub.mode === 'full' ? '30 Soal' : '10 Soal'}
                               </div>
                             </td>
                             <td className="p-3 font-mono-num">
@@ -1121,6 +1222,19 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                                 }`}
                               >
                                 {sub.finalScore}
+                              </span>
+                            </td>
+                            <td className="p-3 text-xs font-bold">
+                              <span
+                                className={
+                                  sub.finalScore >= 75 && cheat.totalCheating === 0
+                                    ? 'text-[#255917]'
+                                    : sub.finalScore >= 75
+                                    ? 'text-[#b45309]'
+                                    : 'text-[#b91c1c]'
+                                }
+                              >
+                                {readinessLabel}
                               </span>
                             </td>
                             <td className="p-3 text-xs font-bold">
@@ -1150,27 +1264,12 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
 
                           {isExpanded && (
                             <tr className="bg-[#f8f6ef] border-b-2 border-gray-400">
-                              <td colSpan={7} className="p-4 text-xs space-y-2">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                  <div>
-                                    <span className="font-bold text-[#255917]">Nomor Benar ({(sub.correctQuestions || []).length}): </span>
-                                    <span className="font-mono-num">
-                                      {(sub.correctQuestions || []).join(', ') || '-'}
-                                    </span>
-                                  </div>
-                                  <div>
-                                    <span className="font-bold text-[#b91c1c]">Nomor Salah ({(sub.wrongQuestions || []).length}): </span>
-                                    <span className="font-mono-num">
-                                      {(sub.wrongQuestions || []).join(', ') || '-'}
-                                    </span>
-                                  </div>
+                              <td colSpan={8} className="p-4 text-xs space-y-2">
+                                <div className="flex flex-wrap gap-4 font-mono-num text-gray-800">
+                                  <span>Benar/Total: <strong>{sub.correctCount ?? 0}/{sub.totalQuestions ?? 30}</strong></span>
+                                  <span>Percobaan Ke: <strong>{sub.attemptNumber || 1}</strong></span>
+                                  <span>Keterangan: <strong>{readinessLabel}</strong></span>
                                 </div>
-                                {sub.answerNotes && (
-                                  <div className="bg-white border border-gray-300 p-2 font-mono-num text-gray-800">
-                                    <span className="font-bold">Catatan Jawaban: </span>
-                                    {sub.answerNotes}
-                                  </div>
-                                )}
                                 <div className="flex flex-wrap gap-4 font-mono-num text-gray-700 pt-1">
                                   <span>Keluar Tab/App: <strong>{cheat.tabExitCount}</strong></span>
                                   <span>Split/Fullscreen: <strong>{cheat.splitFullscreenCount}</strong></span>
@@ -1310,19 +1409,45 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
             <h2 className="font-pixel text-base sm:text-lg text-[#111827]">
               Mode Otomatis 24 Jam Tanpa Login (Semua HP Siswa &amp; Guru)
             </h2>
-            <p className="text-sm text-gray-700 leading-relaxed">
-              Agar siswa di HP mana pun dapat langsung menulis hasil ujian ke <strong>1 Folder Google Drive</strong> Anda selama 24 jam tanpa Anda harus login terus-menerus, gunakan <strong>Apps Script Web App</strong> di bawah ini (atau Service Account pada folder yang Anda bagikan).
-            </p>
-            <div className="bg-[#fffbeb] border-2 border-[#b45309] p-3.5 text-xs text-[#78350f] leading-relaxed space-y-1">
-              <div>
-                <strong>Agar tidak perlu memasukkan ulang URL saat buka di HP lain:</strong>
+
+            {/* Live Server Diagnostic Status */}
+            <div
+              className={`border-2 p-4 text-xs leading-relaxed space-y-1.5 ${
+                hasEnvAppsScriptUrl || serviceAccountConfigured
+                  ? 'bg-[#dcfce7] border-[#255917] text-[#14532d]'
+                  : appsScriptUrl
+                  ? 'bg-[#fef3c7] border-[#b45309] text-[#78350f]'
+                  : 'bg-[#fee2e2] border-[#b91c1c] text-[#7f1d1d]'
+              }`}
+            >
+              <div className="font-pixel text-xs">
+                {hasEnvAppsScriptUrl || serviceAccountConfigured
+                  ? 'STATUS: AKTIF PERMANEN 24 JAM (Environment Variables Terpasang)'
+                  : appsScriptUrl
+                  ? 'STATUS: TERSIMPAN SEMENTARA (Belum Permanen di Vercel/Netlify)'
+                  : 'STATUS: BELUM TERHUBUNG KE DRIVE 24 JAM'}
               </div>
-              <div>
-                Tambahkan <code>APPS_SCRIPT_URL</code> dan <code>GOOGLE_DRIVE_FOLDER_ID</code> (serta <code>TEACHER_PASSCODE</code>) pada menu <em>Environment Variables</em> di Vercel / Netlify / AI Studio Secrets. Setelah tersimpan di Environment Variables, setiap HP yang membuka web akan langsung tersinkron otomatis tanpa perlu setting ulang.
-              </div>
+              {!hasEnvAppsScriptUrl && !serviceAccountConfigured && (
+                <div>
+                  {isServerlessRuntime ? (
+                    <>
+                      Di server Vercel/Netlify, pengaturan yang diketik di kotak form hanya bertahan sementara di container aktif dan <strong>akan hilang saat HP lain mengakses / server sleep</strong>. Agar jawaban siswa dari web Vercel otomatis masuk ke Drive Anda 24 jam, pasang <code>APPS_SCRIPT_URL</code> (dan opsional <code>GOOGLE_DRIVE_FOLDER_ID</code>) di <strong>Vercel Project &rarr; Settings &rarr; Environment Variables</strong> lalu klik <strong>Redeploy</strong>.
+                    </>
+                  ) : (
+                    <>
+                      Belum ada <code>APPS_SCRIPT_URL</code> atau Service Account yang aktif. Tempel URL Web App Apps Script (<code>/exec</code>) di bawah lalu simpan, dan untuk publish Vercel pasang variabel yang sama di <strong>Environment Variables</strong>.
+                    </>
+                  )}
+                </div>
+              )}
+              {(hasEnvAppsScriptUrl || serviceAccountConfigured) && (
+                <div>
+                  Server sudah membaca konfigurasi permanen dari Environment Variables ({hasEnvDriveFolderId ? 'Folder ID permanen aktif' : 'Folder default aktif'}). Semua HP siswa akan langsung menulis ke Google Drive 24 jam penuh.
+                </div>
+              )}
               {serviceAccountConfigured && (
-                <div className="text-[#14532d] font-bold pt-1">
-                  Service Account aktif ({serviceAccountEmail}) — bagikan 1 Folder Drive Anda sebagai Editor ke email tersebut.
+                <div className="font-bold pt-1">
+                  Service Account aktif ({serviceAccountEmail}) — pastikan 1 Folder Drive Anda sudah di-Share (Editor) ke email tersebut.
                 </div>
               )}
             </div>
@@ -1357,6 +1482,15 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                   className="mc-btn-diamond px-5 py-2.5 text-xs sm:text-sm font-bold"
                 >
                   {testingConn ? 'Menguji Koneksi...' : 'Uji Koneksi (Cek JSON)'}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={testingDriveWrite}
+                  onClick={handleTestDriveWrite}
+                  className="mc-btn-stone px-5 py-2.5 text-xs sm:text-sm font-bold"
+                >
+                  {testingDriveWrite ? 'Mengirim Uji Coba...' : 'Kirim Tes Tulis ke Drive'}
                 </button>
 
                 <button

@@ -44,6 +44,21 @@ export const googleDriveSignIn = async (): Promise<{ user: User; accessToken: st
     }
     cachedAccessToken = credential.accessToken;
     return { user: result.user, accessToken: cachedAccessToken };
+  } catch (err: any) {
+    const code = err?.code || '';
+    if (code === 'auth/unauthorized-domain') {
+      const host = typeof window !== 'undefined' ? window.location.hostname : 'domain ini';
+      throw new Error(
+        `Domain "${host}" belum didaftarkan di Firebase Authentication > Authorized domains. Untuk Vercel 24 jam tanpa login popup, gunakan URL Google Apps Script (APPS_SCRIPT_URL) di tab Pengaturan.`
+      );
+    }
+    if (code === 'auth/popup-blocked') {
+      throw new Error('Popup login Google diblokir oleh browser. Izinkan pop-up untuk situs ini lalu coba lagi.');
+    }
+    if (code === 'auth/popup-closed-by-user') {
+      throw new Error('Jendela login Google ditutup sebelum selesai.');
+    }
+    throw err;
   } finally {
     isSigningIn = false;
   }

@@ -2,6 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { StudentSession, SubmissionRecord, SubjectId } from '../types';
 import { SUBJECTS } from '../data/questions';
 import { soundEngine } from '../utils/sound';
+import { upsertLocalSubmission } from '../utils/localSubmissions';
+import {
+  getOrAssignAttemptNumber,
+  computeReadinessInfo,
+  generateResultCardPng,
+  triggerPngDownload
+} from '../utils/resultCardImage';
 import { ACTIVE_SESSION_STORAGE_KEY } from './ExamScreen';
 import {
   CheckCircle2,
@@ -12,6 +19,8 @@ import {
   RotateCcw,
   BookOpen,
   CloudUpload,
+  Download,
+  Image as ImageIcon,
   Volume2,
   ChevronDown,
   ChevronUp
@@ -32,6 +41,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
 }) => {
   const subject = SUBJECTS[session.subjectId];
   const submittedOnceRef = useRef(false);
+  const downloadedOnceRef = useRef(false);
 
   const [syncState, setSyncState] = useState<{
     loading: boolean;
@@ -40,9 +50,19 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
   }>({
     loading: true,
     synced: false,
-    status: 'Menyimpan hasil ujian ke server dan Google Spreadsheet...'
+    status: 'Menyimpan hasil ujian ke akun guru...'
   });
 
+  const [resultImage, setResultImage] = useState<{
+    dataUrl: string;
+    filename: string;
+    autoDownloaded: boolean;
+  }>({
+    dataUrl: '',
+    filename: '',
+    autoDownloaded: false
+  });
+  const [showImagePreview, setShowImagePreview] = useState(false);
   const [showReview, setShowReview] = useState(true);
 
   const evaluation = useMemo(() => {
@@ -69,6 +89,12 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
     const wrongCount = wrongQuestions.length;
     const finalScore = Math.round((correctCount / totalQuestions) * 100);
     const passedKKM = finalScore >= 75;
+    const attemptNumber = getOrAssignAttemptNumber(
+      session.sessionId,
+      session.studentName,
+      session.subjectId
+    );
+    const readiness = computeReadinessInfo(finalScore, session.cheatingStats.totalCheating);
 
     return {
       items,
@@ -78,9 +104,51 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
       wrongCount,
       totalQuestions,
       finalScore,
-      passedKKM
+      passedKKM,
+      attemptNumber,
+      readiness
     };
   }, [session]);
+
+  const lastPayloadRef = useRef<SubmissionRecord | null>(null);
+
+  const submitPayloadToServer = async (payload: SubmissionRecord) => {
+    setSyncState({
+      loading: true,
+      synced: false,
+      status: 'Mengirim hasil ujian ke server dan Google Drive...'
+    });
+    try {
+      const res = await fetch('/api/submit-exam', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      const synced = Boolean(data.googleSheetsSynced);
+      const status =
+        data.googleSheetsStatus ||
+        (data.success ? 'Tersimpan aman di server MauPintar' : 'Gagal menyimpan ke server');
+
+      upsertLocalSubmission({
+        ...payload,
+        googleSheetsSynced: synced,
+        googleSheetsStatus: status
+      });
+
+      setSyncState({
+        loading: false,
+        synced,
+        status
+      });
+    } catch {
+      setSyncState({
+        loading: false,
+        synced: false,
+        status: 'Gagal menghubungi server saat mengirim nilai (tersimpan sementara di perangkat ini).'
+      });
+    }
+  };
 
   useEffect(() => {
     // Clear active saved exam once completed
@@ -96,31 +164,53 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
 
     if (soundEngine.isAutoDubbing()) {
       const msg = evaluation.passedKKM
-        ? `Selamat ${session.studentName}! Nilai ujian ${subject.name} kamu ${evaluation.finalScore}, dinyatakan Lulus KKM 75 dengan status kejujuran ${session.cheatingStats.honestyStatus}.`
-        : `Ujian ${subject.name} selesai, ${session.studentName}. Nilai kamu ${evaluation.finalScore}. Ayo pelajari kembali Materi Inti dan ulangi ujian agar mencapai KKM 75.`;
+        ? `Selamat ${session.studentName}! Percobaan ke ${evaluation.attemptNumber}, nilai ujian ${subject.name} kamu ${evaluation.finalScore}. ${evaluation.readiness.shortLabel}.`
+        : `Ujian ${subject.name} selesai, ${session.studentName}. Percobaan ke ${evaluation.attemptNumber}, nilai kamu ${evaluation.finalScore}. ${evaluation.readiness.shortLabel}.`;
       soundEngine.speak(msg, 'id-ID', false);
+    }
+
+    const submittedAtIso = new Date().toISOString();
+
+    if (!downloadedOnceRef.current) {
+      downloadedOnceRef.current = true;
+      const card = generateResultCardPng({
+        sessionId: session.sessionId,
+        studentName: session.studentName,
+        subjectName: subject.name,
+        mode: session.mode,
+        attemptNumber: evaluation.attemptNumber,
+        finalScore: evaluation.finalScore,
+        passedKKM: evaluation.passedKKM,
+        correctCount: evaluation.correctCount,
+        wrongCount: evaluation.wrongCount,
+        totalQuestions: evaluation.totalQuestions,
+        cheatingStats: session.cheatingStats,
+        readinessLabel: evaluation.readiness.shortLabel,
+        readinessDetail: evaluation.readiness.detailText,
+        readinessTone: evaluation.readiness.tone,
+        submittedAtIso
+      });
+      const okDownload = triggerPngDownload(card.dataUrl, card.filename);
+      setResultImage({
+        dataUrl: card.dataUrl,
+        filename: card.filename,
+        autoDownloaded: okDownload
+      });
     }
 
     if (submittedOnceRef.current) return;
     submittedOnceRef.current = true;
 
-    const answerNotes = evaluation.items
-      .map(
-        it =>
-          `No.${it.question.orderNumber}:${it.userChoice || '-'}(${
-            it.isCorrect ? 'Benar' : `Salah->${it.question.correctAnswer}`
-          })`
-      )
-      .join(' | ');
-
     const payload: SubmissionRecord = {
       sessionId: session.sessionId,
-      submittedAt: new Date().toISOString(),
+      submittedAt: submittedAtIso,
       studentName: session.studentName,
       studentClass: session.studentClass,
       subjectId: session.subjectId,
       subjectName: subject.name,
       mode: session.mode,
+      attemptNumber: evaluation.attemptNumber,
+      readinessStatus: evaluation.readiness.shortLabel,
       finalScore: evaluation.finalScore,
       passedKKM: evaluation.passedKKM,
       correctCount: evaluation.correctCount,
@@ -128,42 +218,20 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
       totalQuestions: evaluation.totalQuestions,
       correctQuestions: evaluation.correctQuestions,
       wrongQuestions: evaluation.wrongQuestions,
-      answerNotes,
-      cheatingStats: session.cheatingStats
+      cheatingStats: session.cheatingStats,
+      googleSheetsSynced: false,
+      googleSheetsStatus: 'Menunggu pengiriman ke akun guru'
     };
 
-    fetch('/api/submit-exam', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    })
-      .then(res => res.json())
-      .then(data => {
-        setSyncState({
-          loading: false,
-          synced: Boolean(data.googleSheetsSynced),
-          status:
-            data.googleSheetsStatus ||
-            (data.success
-              ? 'Tersimpan aman di server MauPintar'
-              : 'Gagal menyimpan ke server')
-        });
-      })
-      .catch(() => {
-        setSyncState({
-          loading: false,
-          synced: false,
-          status: 'Gagal menghubungi server saat mengirim nilai.'
-        });
-      });
+    lastPayloadRef.current = payload;
+    upsertLocalSubmission(payload);
+    void submitPayloadToServer(payload);
   }, [evaluation, session, subject.name]);
 
   const handleSpeakResult = () => {
     soundEngine.unlockAudio();
     soundEngine.playClick();
-    const summary = `Hasil ujian ${subject.name} untuk ${session.studentName}, kelas ${session.studentClass}. Nilai akhir ${evaluation.finalScore}. ${
-      evaluation.passedKKM ? 'Lulus KKM 75.' : 'Belum mencapai KKM 75.'
-    } Benar ${evaluation.correctCount} dari ${evaluation.totalQuestions} soal. Status kejujuran: ${session.cheatingStats.honestyStatus}.`;
+    const summary = `Ujian Mau Pintar ${subject.name} untuk ${session.studentName}, percobaan ke ${evaluation.attemptNumber}. Nilai akhir ${evaluation.finalScore}. Status kejujuran: ${session.cheatingStats.honestyStatus}, total kecurangan ${session.cheatingStats.totalCheating}. Keterangan: ${evaluation.readiness.detailText}`;
     soundEngine.speak(summary, 'id-ID', true);
   };
 
@@ -195,6 +263,9 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
               >
                 {evaluation.passedKKM ? 'LULUS KKM 75' : 'BELUM KKM 75'}
               </span>
+              <span className="px-3 py-1 bg-[#fef3c7] border-2 border-[#b45309] font-pixel text-xs text-[#92400e]">
+                PERCOBAAN KE-{evaluation.attemptNumber}
+              </span>
               <span className="px-3 py-1 bg-[#f3f4f6] border-2 border-[#6b7280] font-bold text-xs text-gray-800">
                 {subject.name} · {session.mode === 'full' ? 'Simulasi Penuh' : 'Latihan Cepat'}
               </span>
@@ -203,6 +274,19 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
             <h1 className="font-pixel text-2xl sm:text-3xl text-[#111827]">
               {session.studentName} ({session.studentClass})
             </h1>
+
+            {/* Readiness Banner */}
+            <div
+              className={`border-2 px-4 py-2.5 text-xs sm:text-sm font-bold ${
+                evaluation.readiness.tone === 'ready'
+                  ? 'bg-[#dcfce7] border-[#255917] text-[#14532d]'
+                  : evaluation.readiness.tone === 'caution'
+                  ? 'bg-[#fef3c7] border-[#b45309] text-[#78350f]'
+                  : 'bg-[#fee2e2] border-[#b91c1c] text-[#7f1d1d]'
+              }`}
+            >
+              Keterangan: {evaluation.readiness.detailText}
+            </div>
 
             <div className="flex flex-wrap items-baseline justify-center md:justify-start gap-4">
               <div>
@@ -229,18 +313,80 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
             </div>
 
             {/* Auto-Save / Google Sheets Sync Indicator */}
-            <div
-              className={`inline-flex items-center gap-2 px-3 py-1.5 border-2 text-xs font-bold ${
-                syncState.loading
-                  ? 'bg-[#fef3c7] border-[#d97706] text-[#92400e]'
-                  : syncState.synced
-                  ? 'bg-[#dcfce7] border-[#255917] text-[#14532d]'
-                  : 'bg-[#e0f2fe] border-[#0369a1] text-[#0c4a6e]'
-              }`}
-            >
-              <CloudUpload className="w-4 h-4 shrink-0" />
-              <span>{syncState.status}</span>
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+              <div
+                className={`inline-flex items-center gap-2 px-3 py-1.5 border-2 text-xs font-bold ${
+                  syncState.loading
+                    ? 'bg-[#fef3c7] border-[#d97706] text-[#92400e]'
+                    : syncState.synced
+                    ? 'bg-[#dcfce7] border-[#255917] text-[#14532d]'
+                    : 'bg-[#fef3c7] border-[#b45309] text-[#78350f]'
+                }`}
+              >
+                <CloudUpload className="w-4 h-4 shrink-0" />
+                <span>{syncState.status}</span>
+              </div>
+              {!syncState.loading && !syncState.synced && lastPayloadRef.current && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playClick();
+                    if (lastPayloadRef.current) {
+                      void submitPayloadToServer(lastPayloadRef.current);
+                    }
+                  }}
+                  className="mc-btn-stone px-3 py-1.5 text-xs font-bold"
+                >
+                  Coba Kirim Ulang
+                </button>
+              )}
             </div>
+
+            {/* Auto-Downloaded Student Photo Backup Card */}
+            {resultImage.dataUrl && (
+              <div className="bg-[#f0fdf4] border-2 border-[#255917] p-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs text-[#14532d] font-medium">
+                  <strong>Backup Foto Nilai (.PNG):</strong>{' '}
+                  {resultImage.autoDownloaded
+                    ? 'Sudah otomatis terunduh ke perangkat kamu! Simpan gambar ini jika diperlukan.'
+                    : 'Klik tombol unduh untuk menyimpan foto kartu nilai.'}
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playClick();
+                      setShowImagePreview(prev => !prev);
+                    }}
+                    className="mc-btn-stone px-3 py-1.5 text-xs font-bold flex items-center gap-1.5"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5" />
+                    <span>{showImagePreview ? 'Tutup Foto' : 'Lihat Foto Nilai'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playXpOrb();
+                      triggerPngDownload(resultImage.dataUrl, resultImage.filename);
+                    }}
+                    className="mc-btn-emerald px-3.5 py-1.5 text-xs font-bold flex items-center gap-1.5"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Unduh Foto (.PNG)</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {showImagePreview && resultImage.dataUrl && (
+              <div className="bg-white border-2 border-[#2b2b2b] p-3 text-center">
+                <img
+                  src={resultImage.dataUrl}
+                  alt="Kartu Hasil Ujian Mau Pintar"
+                  className="max-w-sm w-full mx-auto border-2 border-gray-400"
+                />
+              </div>
+            )}
           </div>
 
           <button

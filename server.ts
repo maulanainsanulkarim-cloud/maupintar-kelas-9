@@ -1,13 +1,9 @@
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import app from './server/app.ts';
 
-const currentDir =
-  typeof import.meta !== 'undefined' && typeof import.meta.url === 'string' && import.meta.url.length > 0
-    ? path.dirname(fileURLToPath(import.meta.url))
-    : process.cwd();
+const currentDir = process.cwd();
 const PORT = process.env.PORT || 3000;
 
 if (!process.env.VERCEL && !process.env.NETLIFY && !process.env.AWS_LAMBDA_FUNCTION_NAME) {

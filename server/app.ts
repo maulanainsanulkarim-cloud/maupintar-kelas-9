@@ -4,7 +4,6 @@ import path from 'path';
 import crypto from 'crypto';
 import net from 'net';
 import dotenv from 'dotenv';
-import { fileURLToPath } from 'url';
 import {
   isServiceAccountConfigured,
   getServiceAccountEmail,
@@ -14,12 +13,8 @@ import {
 
 dotenv.config();
 
-const currentDir =
-  typeof import.meta !== 'undefined' && typeof import.meta.url === 'string' && import.meta.url.length > 0
-    ? path.dirname(fileURLToPath(import.meta.url))
-    : process.cwd();
-const PROJECT_ROOT =
-  path.basename(currentDir) === 'server' ? path.resolve(currentDir, '..') : process.cwd();
+const currentDir = process.cwd();
+const PROJECT_ROOT = currentDir;
 
 const isVercelRuntime = Boolean(process.env.VERCEL);
 const isNetlifyRuntime = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
@@ -87,8 +82,16 @@ function isPrivateOrBlockedHostname(hostname: string): boolean {
   return false;
 }
 
+function stripWrappingQuotes(val: string): string {
+  const t = (val || '').trim();
+  if ((t.startsWith('"') && t.endsWith('"')) || (t.startsWith("'") && t.endsWith("'"))) {
+    return t.slice(1, -1).trim();
+  }
+  return t;
+}
+
 function validateSafeAppsScriptUrl(rawUrl: string): { ok: true; url: string } | { ok: false; reason: string } {
-  const trimmed = rawUrl.trim();
+  const trimmed = stripWrappingQuotes(rawUrl);
   if (!trimmed) {
     return { ok: true, url: '' };
   }
@@ -199,26 +202,26 @@ const settingsFilePath = path.resolve(writableDir, 'settings.json');
 // In-memory cache fallback if filesystem is completely locked or ephemeral
 let memorySubmissions: any[] | null = null;
 let memoryProgress: Record<string, any> = Object.create(null);
-let memoryAppsScriptUrl: string = process.env.APPS_SCRIPT_URL || '';
-let memoryDriveFolderId: string = process.env.GOOGLE_DRIVE_FOLDER_ID || '';
+let memoryAppsScriptUrl: string = stripWrappingQuotes(process.env.APPS_SCRIPT_URL || '');
+let memoryDriveFolderId: string = stripWrappingQuotes(process.env.GOOGLE_DRIVE_FOLDER_ID || '');
 
 function loadSettings(): { appsScriptUrl: string; driveFolderId: string } {
   try {
     if (fs.existsSync(settingsFilePath)) {
       const parsed = JSON.parse(fs.readFileSync(settingsFilePath, 'utf8'));
-      if (typeof parsed.appsScriptUrl === 'string' && parsed.appsScriptUrl.trim()) {
-        memoryAppsScriptUrl = parsed.appsScriptUrl.trim();
+      if (typeof parsed.appsScriptUrl === 'string' && stripWrappingQuotes(parsed.appsScriptUrl)) {
+        memoryAppsScriptUrl = stripWrappingQuotes(parsed.appsScriptUrl);
       }
-      if (typeof parsed.driveFolderId === 'string' && parsed.driveFolderId.trim()) {
-        memoryDriveFolderId = parsed.driveFolderId.trim();
+      if (typeof parsed.driveFolderId === 'string' && stripWrappingQuotes(parsed.driveFolderId)) {
+        memoryDriveFolderId = stripWrappingQuotes(parsed.driveFolderId);
       }
     }
   } catch {
     // fallback to env / memory
   }
   return {
-    appsScriptUrl: (memoryAppsScriptUrl || process.env.APPS_SCRIPT_URL || '').trim(),
-    driveFolderId: (memoryDriveFolderId || process.env.GOOGLE_DRIVE_FOLDER_ID || '').trim()
+    appsScriptUrl: stripWrappingQuotes(memoryAppsScriptUrl || process.env.APPS_SCRIPT_URL || ''),
+    driveFolderId: stripWrappingQuotes(memoryDriveFolderId || process.env.GOOGLE_DRIVE_FOLDER_ID || '')
   };
 }
 
@@ -311,6 +314,24 @@ async function postToAppsScript(
     return { ok: false, status: 'URL Apps Script belum dikonfigurasi' };
   }
   try {
+    const cheat = submission.cheatingStats || {
+      tabExitCount: 0,
+      splitFullscreenCount: 0,
+      copyShortcutCount: 0,
+      totalCheating: 0,
+      honestyStatus: 'Jujur Penuh',
+      details: []
+    };
+    const score = Number(submission.finalScore || 0);
+    const attemptNumber = Number(submission.attemptNumber || 1);
+    const readinessStatus =
+      submission.readinessStatus ||
+      (score >= 75
+        ? Number(cheat.totalCheating || 0) === 0
+          ? 'Sudah Siap Ujian Besok'
+          : 'Nilai Cukup, Jaga Kejujuran Besok'
+        : 'Harus Belajar Lagi');
+
     const payload = {
       action: 'submit',
       driveFolderId: (driveFolderId || loadSettings().driveFolderId || '').trim(),
@@ -318,32 +339,22 @@ async function postToAppsScript(
       submittedAt: submission.submittedAt,
       waktuKirim: new Date(submission.submittedAt || Date.now()).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
       studentName: submission.studentName,
-      studentClass: submission.studentClass,
+      studentClass: submission.studentClass || 'Kelas 9',
       subjectId: submission.subjectId,
       subjectName: submission.subjectName || submission.subjectId,
       mode: submission.mode === 'full' ? 'Simulasi Penuh (30 Soal)' : 'Latihan Cepat (10 Soal)',
-      finalScore: submission.finalScore,
+      attemptNumber,
+      readinessStatus,
+      finalScore: score,
       passedKKM: submission.passedKKM,
-      kkmStatus: submission.passedKKM ? 'Lulus KKM 75' : 'Belum KKM (<75)',
+      kkmStatus: score >= 75 ? 'Lulus KKM 75' : 'Belum KKM (<75)',
       totalQuestions: submission.totalQuestions || (submission.mode === 'full' ? 30 : 10),
       correctCount: submission.correctCount ?? (submission.correctQuestions || []).length,
-      correctQuestions: submission.correctQuestions || [],
-      wrongQuestions: submission.wrongQuestions || [],
-      correctListText: (submission.correctQuestions || []).join(', '),
-      wrongListText: (submission.wrongQuestions || []).join(', '),
-      answerNotes: submission.answerNotes || '-',
-      cheatingStats: submission.cheatingStats || {
-        tabExitCount: 0,
-        splitFullscreenCount: 0,
-        copyShortcutCount: 0,
-        totalCheating: 0,
-        honestyStatus: 'Jujur Penuh',
-        details: []
-      }
+      cheatingStats: cheat
     };
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 7500);
+    const timer = setTimeout(() => controller.abort(), 18000);
     const response = await fetch(checked.url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -369,7 +380,7 @@ async function postToAppsScript(
       };
     } catch {
       if (text.toLowerCase().includes('accounts.google.com') || text.toLowerCase().includes('servicelogin')) {
-        return { ok: false, status: 'Gagal: URL mengarah ke halaman login Google' };
+        return { ok: false, status: 'Gagal: URL mengarah ke halaman login Google (cek Who has access: Anyone)' };
       }
       return { ok: true, status: 'Tersinkron ke Google Spreadsheet' };
     }
@@ -384,7 +395,7 @@ async function fetchSubmissionsFromAppsScript(targetUrl: string, driveFolderId?:
   if (!checked.ok || !checked.url) return null;
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
+    const timer = setTimeout(() => controller.abort(), 10000);
     const response = await fetch(checked.url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -473,7 +484,12 @@ app.post('/api/submit-exam', async (req: Request, res: Response) => {
     const existingIndex = subs.findIndex(s => s.sessionId === submission.sessionId);
 
     const { appsScriptUrl, driveFolderId } = loadSettings();
-    let syncResult = { ok: false, status: 'Menunggu sinkronisasi (Drive 24 Jam / Apps Script belum diatur)' };
+    let syncResult = {
+      ok: false,
+      status: isServerlessRuntime
+        ? 'Belum tersinkron ke Google Drive (APPS_SCRIPT_URL belum dipasang di Environment Variables Vercel/Netlify)'
+        : 'Menunggu sinkronisasi (Drive 24 Jam / Apps Script belum diatur)'
+    };
 
     // Prevent double-sending to Google Sheets if already synced
     if (existingIndex >= 0 && subs[existingIndex].googleSheetsSynced) {
@@ -659,7 +675,7 @@ app.post('/api/teacher/test-connection', async (req: Request, res: Response) => 
 
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), 12000);
     const response = await fetch(checked.url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -677,7 +693,7 @@ app.post('/api/teacher/test-connection', async (req: Request, res: Response) => 
       return res.status(400).json({
         success: false,
         message:
-          'Koneksi ditolak: Respons bukan JSON (kemungkinan halaman login Google). Pastikan deployment Web App diset "Who has access: Anyone".'
+          'Koneksi ditolak: Respons bukan JSON (kemungkinan halaman login Google atau bukan URL /exec). Pastikan deployment Web App diset "Who has access: Anyone".'
       });
     }
 
@@ -689,6 +705,62 @@ app.post('/api/teacher/test-connection', async (req: Request, res: Response) => 
   } catch (err: any) {
     res.status(500).json({ success: false, message: `Gagal menghubungi URL: ${err.message}` });
   }
+});
+
+// Send a live test write directly to the configured 24-hour Drive folder pipeline
+app.post('/api/teacher/test-drive-write', async (req: Request, res: Response) => {
+  const passcode = req.headers['x-teacher-passcode'];
+  if (!verifyTeacherPasscode(passcode)) {
+    return res.status(401).json({ success: false, message: 'Unauthorized' });
+  }
+
+  const { appsScriptUrl, driveFolderId } = loadSettings();
+  const useSa = isServiceAccountConfigured() && Boolean(driveFolderId || process.env.GOOGLE_DRIVE_FOLDER_ID);
+  if (!useSa && !appsScriptUrl) {
+    return res.status(400).json({
+      success: false,
+      message:
+        'Belum ada metode 24 jam yang aktif di server! Isi APPS_SCRIPT_URL (atau Service Account + GOOGLE_DRIVE_FOLDER_ID) terlebih dahulu.'
+    });
+  }
+
+  const testSubmission = {
+    sessionId: `test_drive_${Date.now()}`,
+    submittedAt: new Date().toISOString(),
+    studentName: 'Uji Koneksi Sistem (Guru)',
+    studentClass: 'Kelas 9',
+    subjectId: 'indonesia',
+    subjectName: 'Bahasa Indonesia',
+    mode: 'quick',
+    attemptNumber: 1,
+    readinessStatus: 'Sudah Siap Ujian Besok',
+    finalScore: 100,
+    passedKKM: true,
+    correctCount: 10,
+    wrongCount: 0,
+    totalQuestions: 10,
+    correctQuestions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    wrongQuestions: [],
+    cheatingStats: {
+      tabExitCount: 0,
+      splitFullscreenCount: 0,
+      copyShortcutCount: 0,
+      totalCheating: 0,
+      honestyStatus: 'Jujur Penuh',
+      details: []
+    }
+  };
+
+  const result = useSa
+    ? await postSubmissionToSharedDriveFolder(driveFolderId, testSubmission)
+    : await postToAppsScript(appsScriptUrl, testSubmission, driveFolderId);
+
+  return res.status(result.ok ? 200 : 400).json({
+    success: result.ok,
+    message: result.ok
+      ? `Berhasil menulis uji coba ke Google Drive! (${result.status})`
+      : `Gagal menulis ke Google Drive: ${result.status}`
+  });
 });
 
 // Sync pending submissions to Google Drive / Sheets
