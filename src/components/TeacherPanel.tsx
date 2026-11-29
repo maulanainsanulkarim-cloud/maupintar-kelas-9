@@ -980,7 +980,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
               Setiap siswa menekan <strong>Kumpulkan</strong>, server MauPintar akan meneruskan hasil nilai beserta rincian kejujuran otomatis ke Google Spreadsheet Anda (24 jam tanpa guru harus online).
             </p>
             <div className="bg-[#eff6ff] border-2 border-[#1d4ed8] p-3 text-xs text-[#1e3a8a] leading-relaxed">
-              <strong>Penting untuk Publish ke Vercel:</strong> Karena filesystem serverless Vercel bersifat sementara, wajib tambahkan variabel <code>APPS_SCRIPT_URL</code> dan <code>TEACHER_PASSCODE</code> pada menu <em>Vercel Project Settings &rarr; Environment Variables</em> agar pengaturan tetap permanen saat server tidur/restart.
+              <strong>Penting untuk Publish ke Vercel / Netlify:</strong> Karena filesystem serverless bersifat sementara, wajib tambahkan variabel <code>APPS_SCRIPT_URL</code> dan <code>TEACHER_PASSCODE</code> pada menu <em>Project Settings &rarr; Environment Variables</em> di Vercel atau Netlify agar pengaturan tetap permanen saat server tidur/restart.
             </div>
 
             <form onSubmit={handleSaveSettings} className="space-y-4">

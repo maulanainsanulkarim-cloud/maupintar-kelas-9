@@ -2,17 +2,32 @@ import express, { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import net from 'net';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const PROJECT_ROOT = path.resolve(__dirname, '..');
+const currentDir =
+  typeof import.meta !== 'undefined' && typeof import.meta.url === 'string' && import.meta.url.length > 0
+    ? path.dirname(fileURLToPath(import.meta.url))
+    : process.cwd();
+const PROJECT_ROOT =
+  path.basename(currentDir) === 'server' ? path.resolve(currentDir, '..') : process.cwd();
+
+const isVercelRuntime = Boolean(process.env.VERCEL);
+const isNetlifyRuntime = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const isServerlessRuntime = isVercelRuntime || isNetlifyRuntime;
 
 const DEFAULT_PASSCODE_SHA256 =
   'b824f2318dda04d18fccb6bd96764bbb962f851bc92e06bbfa4cc199098cbead';
+
+const VALID_SESSION_ID = /^[a-zA-Z0-9_-]{4,80}$/;
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+function isValidSessionId(val: unknown): val is string {
+  return typeof val === 'string' && VALID_SESSION_ID.test(val) && !FORBIDDEN_KEYS.has(val);
+}
 
 function verifyTeacherPasscode(input: unknown): boolean {
   if (typeof input !== 'string' || !input) return false;
@@ -29,24 +44,115 @@ function verifyTeacherPasscode(input: unknown): boolean {
   );
 }
 
+function isPrivateOrBlockedHostname(hostname: string): boolean {
+  const lower = hostname.toLowerCase().replace(/^\[|\]$/g, '');
+  if (
+    !lower ||
+    lower === 'localhost' ||
+    lower === '0.0.0.0' ||
+    lower === '::' ||
+    lower === '::1' ||
+    lower.endsWith('.localhost') ||
+    lower.endsWith('.local') ||
+    lower.endsWith('.internal')
+  ) {
+    return true;
+  }
+
+  const ipType = net.isIP(lower);
+  if (ipType === 4) {
+    const parts = lower.split('.').map(Number);
+    const [a, b] = parts;
+    if (a === 10 || a === 127 || a === 0) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    return false;
+  }
+  if (ipType === 6) {
+    if (lower === '::1' || lower.startsWith('fc') || lower.startsWith('fd') || lower.startsWith('fe80')) {
+      return true;
+    }
+    if (lower.startsWith('::ffff:')) {
+      return isPrivateOrBlockedHostname(lower.slice(7));
+    }
+  }
+  return false;
+}
+
+function validateSafeAppsScriptUrl(rawUrl: string): { ok: true; url: string } | { ok: false; reason: string } {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) {
+    return { ok: true, url: '' };
+  }
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return { ok: false, reason: 'Format URL Apps Script tidak valid.' };
+  }
+  if (parsed.protocol !== 'https:') {
+    return { ok: false, reason: 'URL Apps Script harus menggunakan protokol HTTPS.' };
+  }
+  if (isPrivateOrBlockedHostname(parsed.hostname)) {
+    return { ok: false, reason: 'Host URL tidak diizinkan untuk keamanan server.' };
+  }
+  return { ok: true, url: parsed.toString() };
+}
+
+function isAllowedOrigin(origin: string | undefined, req: Request): boolean {
+  if (!origin) return false;
+  try {
+    const parsedOrigin = new URL(origin);
+    const forwardedHost = (req.headers['x-forwarded-host'] as string | undefined)?.split(',')[0]?.trim();
+    const requestHost = forwardedHost || req.headers.host;
+    if (requestHost && parsedOrigin.host === requestHost) {
+      return true;
+    }
+    const configuredUrls = [
+      process.env.APP_URL,
+      process.env.URL,
+      process.env.DEPLOY_URL,
+      process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : ''
+    ].filter(Boolean) as string[];
+    for (const candidate of configuredUrls) {
+      try {
+        if (new URL(candidate).origin === parsedOrigin.origin) return true;
+      } catch {
+        // ignore invalid env url
+      }
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 const app = express();
+app.set('trust proxy', 1);
 app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', '*');
-  res.header('Access-Control-Allow-Headers', 'Content-Type, x-teacher-passcode');
-  res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  const origin = req.headers.origin;
+  if (origin && isAllowedOrigin(origin, req)) {
+    res.header('Access-Control-Allow-Origin', origin);
+    res.header('Vary', 'Origin');
+    res.header('Access-Control-Allow-Headers', 'Content-Type, x-teacher-passcode');
+    res.header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  }
   if (req.method === 'OPTIONS') {
-    return res.sendStatus(200);
+    return res.sendStatus(204);
   }
   next();
 });
 app.use(express.json({ limit: '2mb' }));
 
-// Resolve bundled data/submissions.json across dev, Node prod, and Vercel (/var/task)
+// Resolve bundled data/submissions.json across dev, Node prod, Vercel (/var/task), and Netlify Functions
 function resolveBundledDataPath(filename: string): string {
   const candidates = [
     path.resolve(process.cwd(), 'data', filename),
     path.resolve(PROJECT_ROOT, 'data', filename),
-    path.resolve(__dirname, 'data', filename)
+    path.resolve(currentDir, 'data', filename),
+    path.resolve('/var/task/data', filename)
   ];
   for (const candidate of candidates) {
     if (fs.existsSync(candidate)) return candidate;
@@ -54,7 +160,7 @@ function resolveBundledDataPath(filename: string): string {
   return candidates[0];
 }
 
-// Determine writable data directory with safe fallback for read-only serverless filesystems (Vercel)
+// Determine writable data directory with safe fallback for read-only serverless filesystems (Vercel & Netlify)
 function resolveWritableDataDir(): string {
   const localDir = path.resolve(PROJECT_ROOT, 'data');
   try {
@@ -86,7 +192,7 @@ const settingsFilePath = path.resolve(writableDir, 'settings.json');
 
 // In-memory cache fallback if filesystem is completely locked or ephemeral
 let memorySubmissions: any[] | null = null;
-let memoryProgress: Record<string, any> = {};
+let memoryProgress: Record<string, any> = Object.create(null);
 let memoryAppsScriptUrl: string = process.env.APPS_SCRIPT_URL || '';
 
 function loadSettings(): { appsScriptUrl: string } {
@@ -145,7 +251,16 @@ function getProgressStore(): Record<string, any> {
   try {
     if (fs.existsSync(progressFilePath)) {
       const data = JSON.parse(fs.readFileSync(progressFilePath, 'utf8'));
-      memoryProgress = { ...data, ...memoryProgress };
+      if (data && typeof data === 'object' && !Array.isArray(data)) {
+        const clean = Object.create(null) as Record<string, any>;
+        for (const [k, v] of Object.entries(data)) {
+          if (isValidSessionId(k)) clean[k] = v;
+        }
+        for (const [k, v] of Object.entries(memoryProgress)) {
+          if (isValidSessionId(k)) clean[k] = v;
+        }
+        memoryProgress = clean;
+      }
     }
   } catch {
     // ignore
@@ -164,7 +279,11 @@ function saveProgressStore(store: Record<string, any>) {
 
 // Helper to push a single submission to Google Apps Script
 async function postToAppsScript(targetUrl: string, submission: any): Promise<{ ok: boolean; status: string }> {
-  if (!targetUrl) {
+  const checked = validateSafeAppsScriptUrl(targetUrl);
+  if (!checked.ok) {
+    return { ok: false, status: checked.reason };
+  }
+  if (!checked.url) {
     return { ok: false, status: 'URL Apps Script belum dikonfigurasi' };
   }
   try {
@@ -195,12 +314,16 @@ async function postToAppsScript(targetUrl: string, submission: any): Promise<{ o
       }
     };
 
-    const response = await fetch(targetUrl, {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7500);
+    const response = await fetch(checked.url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       redirect: 'follow',
+      signal: controller.signal,
       body: JSON.stringify(payload)
     });
+    clearTimeout(timer);
 
     const text = await response.text();
     if (!response.ok) {
@@ -227,13 +350,14 @@ async function postToAppsScript(targetUrl: string, submission: any): Promise<{ o
   }
 }
 
-// Fetch existing rows from Google Apps Script (used on Vercel / stateless restarts to recover history)
+// Fetch existing rows from Google Apps Script (used on Vercel / Netlify stateless restarts to recover history)
 async function fetchSubmissionsFromAppsScript(targetUrl: string): Promise<any[] | null> {
-  if (!targetUrl) return null;
+  const checked = validateSafeAppsScriptUrl(targetUrl);
+  if (!checked.ok || !checked.url) return null;
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    const response = await fetch(targetUrl, {
+    const response = await fetch(checked.url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       redirect: 'follow',
@@ -258,7 +382,8 @@ async function fetchSubmissionsFromAppsScript(targetUrl: string): Promise<any[] 
 app.get('/api/health', (_req: Request, res: Response) => {
   res.json({
     status: 'ok',
-    runtime: process.env.VERCEL ? 'vercel' : 'node',
+    runtime: isVercelRuntime ? 'vercel' : isNetlifyRuntime ? 'netlify' : 'node',
+    isServerless: isServerlessRuntime,
     appsScriptConfigured: Boolean(loadSettings().appsScriptUrl),
     time: new Date().toISOString()
   });
@@ -268,17 +393,17 @@ app.get('/api/health', (_req: Request, res: Response) => {
 app.post('/api/progress', (req: Request, res: Response) => {
   const { sessionId, studentName, studentClass, subjectId, mode, answers, remainingSeconds, cheatingStats } =
     req.body || {};
-  if (!sessionId) {
-    return res.status(400).json({ success: false, message: 'Missing sessionId' });
+  if (!isValidSessionId(sessionId)) {
+    return res.status(400).json({ success: false, message: 'Invalid or missing sessionId' });
   }
   const store = getProgressStore();
   store[sessionId] = {
     sessionId,
-    studentName,
-    studentClass,
+    studentName: typeof studentName === 'string' ? studentName.slice(0, 120) : '',
+    studentClass: typeof studentClass === 'string' ? studentClass.slice(0, 40) : '',
     subjectId,
     mode,
-    answers: answers || {},
+    answers: answers && typeof answers === 'object' ? answers : {},
     remainingSeconds,
     cheatingStats,
     updatedAt: new Date().toISOString()
@@ -288,8 +413,12 @@ app.post('/api/progress', (req: Request, res: Response) => {
 });
 
 app.get('/api/progress/:sessionId', (req: Request, res: Response) => {
+  const { sessionId } = req.params;
+  if (!isValidSessionId(sessionId)) {
+    return res.status(400).json({ success: false, message: 'Invalid sessionId' });
+  }
   const store = getProgressStore();
-  const data = store[req.params.sessionId];
+  const data = Object.prototype.hasOwnProperty.call(store, sessionId) ? store[sessionId] : undefined;
   if (!data) {
     return res.status(404).json({ success: false, message: 'Progress not found' });
   }
@@ -300,7 +429,12 @@ app.get('/api/progress/:sessionId', (req: Request, res: Response) => {
 app.post('/api/submit-exam', async (req: Request, res: Response) => {
   try {
     const submission = req.body;
-    if (!submission || !submission.sessionId || !submission.studentName) {
+    if (
+      !submission ||
+      !isValidSessionId(submission.sessionId) ||
+      typeof submission.studentName !== 'string' ||
+      !submission.studentName.trim()
+    ) {
       return res.status(400).json({ success: false, message: 'Invalid submission payload' });
     }
 
@@ -326,6 +460,8 @@ app.post('/api/submit-exam', async (req: Request, res: Response) => {
 
     const finalRecord = {
       ...submission,
+      studentName: submission.studentName.trim().slice(0, 120),
+      studentClass: typeof submission.studentClass === 'string' ? submission.studentClass.trim().slice(0, 40) : '',
       submittedAt: submission.submittedAt || new Date().toISOString(),
       googleSheetsSynced: syncResult.ok,
       googleSheetsStatus: syncResult.status
@@ -363,7 +499,7 @@ app.post('/api/teacher/login', (req: Request, res: Response) => {
 
 // Get all submissions for teacher analytics (merges local + Google Sheets remote rows if configured)
 app.get('/api/submissions', async (req: Request, res: Response) => {
-  const passcode = req.headers['x-teacher-passcode'] || req.query.passcode;
+  const passcode = req.headers['x-teacher-passcode'];
   if (!verifyTeacherPasscode(passcode)) {
     return res.status(401).json({ success: false, message: 'Unauthorized' });
   }
@@ -372,12 +508,22 @@ app.get('/api/submissions', async (req: Request, res: Response) => {
   const { appsScriptUrl } = loadSettings();
 
   if (!appsScriptUrl) {
-    return res.json({ success: true, submissions: localSubs, isVercel: Boolean(process.env.VERCEL) });
+    return res.json({
+      success: true,
+      submissions: localSubs,
+      isVercel: isVercelRuntime,
+      isServerless: isServerlessRuntime
+    });
   }
 
   const remoteSubs = await fetchSubmissionsFromAppsScript(appsScriptUrl);
   if (!remoteSubs) {
-    return res.json({ success: true, submissions: localSubs, isVercel: Boolean(process.env.VERCEL) });
+    return res.json({
+      success: true,
+      submissions: localSubs,
+      isVercel: isVercelRuntime,
+      isServerless: isServerlessRuntime
+    });
   }
 
   // Merge by sessionId without dropping local/test records
@@ -405,20 +551,22 @@ app.get('/api/submissions', async (req: Request, res: Response) => {
   res.json({
     success: true,
     submissions: Array.from(mergedMap.values()),
-    isVercel: Boolean(process.env.VERCEL)
+    isVercel: isVercelRuntime,
+    isServerless: isServerlessRuntime
   });
 });
 
 // Get teacher settings
 app.get('/api/teacher/settings', (req: Request, res: Response) => {
-  const passcode = req.headers['x-teacher-passcode'] || req.query.passcode;
+  const passcode = req.headers['x-teacher-passcode'];
   if (!verifyTeacherPasscode(passcode)) {
     return res.status(401).json({ success: false, message: 'Unauthorized' });
   }
   res.json({
     success: true,
     ...loadSettings(),
-    isVercel: Boolean(process.env.VERCEL),
+    isVercel: isVercelRuntime,
+    isServerless: isServerlessRuntime,
     hasEnvAppsScriptUrl: Boolean(process.env.APPS_SCRIPT_URL)
   });
 });
@@ -430,18 +578,21 @@ app.post('/api/teacher/settings', (req: Request, res: Response) => {
     return res.status(401).json({ success: false, message: 'Unauthorized' });
   }
   const { appsScriptUrl } = req.body || {};
-  if (typeof appsScriptUrl === 'string') {
-    saveSettings(appsScriptUrl.trim());
-    res.json({
-      success: true,
-      message: process.env.VERCEL
-        ? 'URL disimpan sementara di sesi serverless. Untuk permanen di Vercel, tambahkan juga APPS_SCRIPT_URL di Vercel Environment Variables.'
-        : 'URL Apps Script berhasil disimpan',
-      appsScriptUrl: appsScriptUrl.trim()
-    });
-  } else {
-    res.status(400).json({ success: false, message: 'Format URL tidak valid' });
+  if (typeof appsScriptUrl !== 'string') {
+    return res.status(400).json({ success: false, message: 'Format URL tidak valid' });
   }
+  const checked = validateSafeAppsScriptUrl(appsScriptUrl);
+  if (!checked.ok) {
+    return res.status(400).json({ success: false, message: checked.reason });
+  }
+  saveSettings(checked.url);
+  res.json({
+    success: true,
+    message: isServerlessRuntime
+      ? 'URL disimpan sementara di sesi serverless. Untuk permanen di Vercel / Netlify, tambahkan juga APPS_SCRIPT_URL di Environment Variables dashboard.'
+      : 'URL Apps Script berhasil disimpan',
+    appsScriptUrl: checked.url
+  });
 });
 
 // Test Apps Script connection (strict JSON check to ensure not a Google Login HTML page)
@@ -451,18 +602,26 @@ app.post('/api/teacher/test-connection', async (req: Request, res: Response) => 
     return res.status(401).json({ success: false, message: 'Unauthorized' });
   }
   const { url } = req.body || {};
-  const targetUrl = (url || loadSettings().appsScriptUrl || '').trim();
+  const targetUrl = (typeof url === 'string' && url.trim() ? url : loadSettings().appsScriptUrl).trim();
   if (!targetUrl) {
     return res.status(400).json({ success: false, message: 'URL Apps Script belum diisi' });
   }
+  const checked = validateSafeAppsScriptUrl(targetUrl);
+  if (!checked.ok) {
+    return res.status(400).json({ success: false, message: checked.reason });
+  }
 
   try {
-    const response = await fetch(targetUrl, {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const response = await fetch(checked.url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       redirect: 'follow',
+      signal: controller.signal,
       body: JSON.stringify({ action: 'ping', test: true })
     });
+    clearTimeout(timer);
 
     const text = await response.text();
     let json: any = null;

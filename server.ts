@@ -4,11 +4,13 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import app from './server/app.ts';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const currentDir =
+  typeof import.meta !== 'undefined' && typeof import.meta.url === 'string' && import.meta.url.length > 0
+    ? path.dirname(fileURLToPath(import.meta.url))
+    : process.cwd();
 const PORT = process.env.PORT || 3000;
 
-if (!process.env.VERCEL) {
+if (!process.env.VERCEL && !process.env.NETLIFY && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
   if (process.env.NODE_ENV !== 'production') {
     import('vite').then(async ({ createServer }) => {
       const viteServer = await createServer({
@@ -20,7 +22,7 @@ if (!process.env.VERCEL) {
       });
     });
   } else {
-    const distPath = path.resolve(__dirname, 'dist');
+    const distPath = path.resolve(currentDir, 'dist');
     if (fs.existsSync(distPath)) {
       app.use(express.static(distPath));
       app.get('*', (_req, res) => {
