@@ -72,10 +72,10 @@ Kriteria dan arsitektur wajib:
 6. Panel Guru:
    - Dilindungi sandi guru.
    - Menyediakan Analitik Nilai & Kejujuran Siswa.
-   - Peta Soal & Pembahasan Lengkap (240 soal) dengan filter bab, tingkat kesulitan, tabel ilustrasi, dan akurasi jawaban anak.`;
+   - Peta Soal & Pembahasan Lengkap (300 soal) dengan filter bab, tingkat kesulitan, tabel ilustrasi, dan akurasi jawaban anak.`;
 
 const APPS_SCRIPT_TEMPLATE = `// Google Apps Script Web App 24 Jam - MauPintar SAS Kelas 9
-// Otomatis membuat 1 Folder di Google Drive -> 8 Spreadsheet per Mapel -> Diurutkan A-Z per Nama Anak!
+// Otomatis membuat 1 Folder di Google Drive -> 10 Spreadsheet per Mapel -> Diurutkan A-Z per Nama Anak!
 // Cara pasang:
 // 1. Buka https://script.google.com -> New project -> Tempel kode ini
 // 2. (Opsional) Isi FOLDER_ID_DEFAULT jika ingin memakai folder Drive yang sudah Anda buat
@@ -94,7 +94,9 @@ var MAPEL_FILES = {
   ips: '05 - IPS',
   pai: '06 - PAI',
   pjok: '07 - PJOK',
-  prakarya: '08 - Prakarya'
+  prakarya: '08 - Prakarya',
+  matematika: '09 - Matematika',
+  pkn: '10 - Pendidikan Pancasila (PKN)'
 };
 
 var HEADERS = [
@@ -155,6 +157,8 @@ function inferSubjectIdFromFileName(name) {
   if (lower.indexOf('pai') >= 0 || lower.indexOf('agama') >= 0) return 'pai';
   if (lower.indexOf('pjok') >= 0 || lower.indexOf('jasmani') >= 0) return 'pjok';
   if (lower.indexOf('prakarya') >= 0) return 'prakarya';
+  if (lower.indexOf('matematika') >= 0 || lower.indexOf('mtk') >= 0) return 'matematika';
+  if (lower.indexOf('pancasila') >= 0 || lower.indexOf('pkn') >= 0 || lower.indexOf('ppkn') >= 0) return 'pkn';
   return 'indonesia';
 }
 
@@ -313,7 +317,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
   const [submissions, setSubmissions] = useState<SubmissionRecord[]>([]);
   const [loadingSubs, setLoadingSubs] = useState(false);
 
-  // Question Mapper States (Panel Guru 240 Soal & Pembahasan)
+  // Question Mapper States (Panel Guru 300 Soal & Pembahasan)
   const [questionSubject, setQuestionSubject] = useState<SubjectId>('indonesia');
   const [questionBabFilter, setQuestionBabFilter] = useState<string>('all');
   const [questionDifficultyFilter, setQuestionDifficultyFilter] = useState<string>('all');
@@ -595,7 +599,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
       soundEngine.playLevelUp();
       setStatusMessage({
         ok: true,
-        text: `Terhubung ke Google Drive (${user.email || 'Akun Google'}). Anda dapat langsung membuat/menyinkronkan Folder 8 Mapel.`
+        text: `Terhubung ke Google Drive (${user.email || 'Akun Google'}). Anda dapat langsung membuat/menyinkronkan Folder 10 Mapel.`
       });
     } catch (err: any) {
       soundEngine.playWarningBeep();
@@ -954,7 +958,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
             }`}
           >
             <BookOpenCheck className="w-4 h-4" />
-            <span>Peta Soal &amp; Pembahasan (240)</span>
+            <span>Peta Soal &amp; Pembahasan ({ALL_QUESTIONS.length})</span>
           </button>
 
           <button
@@ -1405,7 +1409,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
           </div>
         </div>
       ) : activeTab === 'questions' ? (
-        /* Peta Soal & Pembahasan (240 Soal Kelas 9 Kurikulum Merdeka) */
+        /* Peta Soal & Pembahasan (300 Soal Kelas 9 Kurikulum Merdeka) */
         <div className="space-y-6">
           {/* Top Subject Selector Bar */}
           <div className="mc-panel p-4 space-y-3">
@@ -1413,16 +1417,16 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
               <div className="flex items-center gap-2">
                 <BookOpenCheck className="w-5 h-5 text-[#255917]" />
                 <h2 className="font-pixel text-sm sm:text-base text-[#111827]">
-                  Peta Bank Soal &amp; Pembahasan Lengkap (240 Soal)
+                  Peta Bank Soal &amp; Pembahasan Lengkap ({ALL_QUESTIONS.length} Soal)
                 </h2>
               </div>
               <span className="text-xs text-gray-600 font-semibold">
-                8 Mata Pelajaran × 30 Soal = 240 Soal Terpetakan
+                {Object.keys(SUBJECTS).length} Mata Pelajaran &times; 30 Soal = {ALL_QUESTIONS.length} Soal Terpetakan
               </span>
             </div>
 
             {/* Subject Selector Buttons */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-1">
+            <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-5 gap-2 pt-1">
               {(Object.keys(SUBJECTS) as SubjectId[]).map(id => {
                 const sub = SUBJECTS[id];
                 const active = id === questionSubject;
@@ -1484,7 +1488,9 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                 <span className="bg-[#dcfce7] border border-[#255917] text-[#14532d] px-2.5 py-1 flex items-center gap-1.5">
                   <TableIcon className="w-3.5 h-3.5" />
-                  <span>3 Soal Ber-Tabel Ilustrasi</span>
+                  <span>
+                    {ALL_QUESTIONS.filter(q => q.subjectId === questionSubject && q.table).length} Soal Ber-Tabel Ilustrasi
+                  </span>
                 </span>
                 <span className="bg-[#fef9c3] border border-[#ca8a04] text-[#713f12] px-2.5 py-1 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
@@ -1812,7 +1818,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                     1 Folder Google Drive (Per Mapel &amp; Urut Nama Anak)
                   </h2>
                   <p className="text-xs text-gray-600">
-                    Otomatis membuat 1 folder berisi 8 file spreadsheet mapel yang terurut alfabet berdasarkan Nama Siswa.
+                    Otomatis membuat 1 folder berisi 10 file spreadsheet mapel yang terurut alfabet berdasarkan Nama Siswa.
                   </p>
                 </div>
               </div>
@@ -1880,7 +1886,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                   }}
                   className="mc-btn-emerald px-5 py-2.5 text-xs sm:text-sm font-bold disabled:opacity-50"
                 >
-                  {driveBusy ? 'Memproses Drive...' : 'Siapkan Folder 8 Mapel & Sinkronkan'}
+                  {driveBusy ? 'Memproses Drive...' : 'Siapkan Folder 10 Mapel & Sinkronkan'}
                 </button>
 
                 <button
@@ -2017,7 +2023,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
           <div className="mc-panel p-6 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-pixel text-sm text-[#111827]">
-                Template Google Apps Script (1 Folder &rarr; 8 Mapel &rarr; Urut Nama Siswa)
+                Template Google Apps Script (1 Folder &rarr; 10 Mapel &rarr; Urut Nama Siswa)
               </h3>
               <button
                 type="button"

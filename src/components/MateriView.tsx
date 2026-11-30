@@ -38,7 +38,7 @@ export const MateriView: React.FC<MateriViewProps> = ({
     soundEngine.unlockAudio();
     soundEngine.playXpOrb();
     setPrintingPdf(true);
-    setPrintStatus('Menyiapkan 1 file PDF seluruh 8 mapel (maks. 2 halaman/mapel)...');
+    setPrintStatus('Menyiapkan 1 file PDF seluruh 10 mapel (maks. 2 halaman/mapel)...');
     try {
       const res = await downloadAllMateriPdf();
       if (res.ok) {
@@ -151,9 +151,9 @@ export const MateriView: React.FC<MateriViewProps> = ({
       {/* Subject Switcher Tabs */}
       <div className="mc-panel-dark p-3">
         <div className="text-[11px] font-pixel text-[#ffd84d] mb-2 px-1">
-          Pilih Mata Pelajaran Materi Inti (8 Mapel):
+          Pilih Mata Pelajaran Materi Inti (10 Mapel):
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-5 gap-2">
           {(Object.keys(SUBJECTS) as SubjectId[]).map(id => {
             const item = SUBJECTS[id];
             const active = id === subjectId;

@@ -14,7 +14,9 @@ const SUBJECT_SPREADSHEET_TITLES: Record<string, string> = {
   ips: '05 - IPS',
   pai: '06 - PAI',
   pjok: '07 - PJOK',
-  prakarya: '08 - Prakarya'
+  prakarya: '08 - Prakarya',
+  matematika: '09 - Matematika',
+  pkn: '10 - Pendidikan Pancasila (PKN)'
 };
 
 const SHEET_HEADERS = [
@@ -339,6 +341,10 @@ export async function fetchSubmissionsFromSharedDriveFolder(folderId: string): P
         ? 'pjok'
         : lower.includes('prakarya')
         ? 'prakarya'
+        : lower.includes('matematika') || lower.includes('mtk')
+        ? 'matematika'
+        : lower.includes('pancasila') || lower.includes('pkn') || lower.includes('ppkn')
+        ? 'pkn'
         : 'indonesia';
 
       for (let i = 0; i < rows.length; i++) {

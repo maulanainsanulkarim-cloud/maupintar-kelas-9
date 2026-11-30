@@ -624,10 +624,185 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
         ]
       }
     ]
+  },
+  matematika: {
+    id: 'matematika',
+    name: 'Matematika',
+    shortName: 'Matematika',
+    blockColor: 'bg-[#dc2626]',
+    accentHex: '#dc2626',
+    description: 'Bab 1 Sistem Persamaan Linear Dua Variabel (SPLDV), Bab 2 Bangun Ruang & Perubahan Proporsional, Bab 3 Transformasi Geometri',
+    materiTitle: 'Materi Inti Wajib Paham: Matematika SMP/MTs Kelas IX (Kurikulum Merdeka)',
+    textbookReference: {
+      title: 'Buku Siswa Matematika SMP/MTs Kelas IX Kurikulum Merdeka (Yosep Dwi Kristanto, dkk. — Kemendikbudristek SIBI) & Modul MGMP Matematika Sidoarjo',
+      url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Matematika_BS_KLS_IX.pdf'
+    },
+    materiSections: [
+      {
+        title: 'Bab 1 · Sistem Persamaan Linear Dua Variabel (SPLDV)',
+        summary: 'Sistem Persamaan Linear Dua Variabel (SPLDV) adalah sistem yang terdiri atas dua persamaan linear berpangkat satu dengan dua variabel yang sama (misalnya x dan y), ditulis dalam bentuk umum ax + by = c dan dx + ey = f. Penyelesaian SPLDV mencari pasangan nilai (x, y) yang memenuhi kedua persamaan secara bersamaan.',
+        keyPoints: [
+          'Empat Metode Penyelesaian SPLDV: (1) Metode Grafik mencari titik potong dua garis pada bidang Kartesius; (2) Metode Substitusi mengganti satu variabel ke persamaan lain; (3) Metode Eliminasi menyamakan koefisien salah satu variabel lalu mengurangkan/menjumlahkannya; (4) Metode Campuran menggabungkan eliminasi lalu substitusi agar cepat dan akurat.',
+          'Kedudukan Dua Garis SPLDV: Garis berpotongan di 1 titik memiliki TEPAT SATU penyelesaian; garis berimpit (kelipatan persis, contoh 2x+y=6 dan 4x+2y=12) memiliki TAK HINGGA penyelesaian; garis sejajar (koefisien x dan y sebanding, konstanta berbeda, contoh x+2y=5 dan 2x+4y=14) TIDAK MEMILIKI penyelesaian.',
+          'SPLDV Bentuk Pecahan & Soal Cerita Kontekstual: Untuk bentuk pecahan seperti 6/x + 6/y = 5, misalkan a = 1/x dan b = 1/y agar menjadi linear biasa. Untuk soal cerita (harga paket UMKM, tarif parkir motor-mobil, keliling persegi panjang K = 2(p + l), serta soal umur/bilangan), ubah kalimat cerita ke model matematika x dan y terlebih dahulu.'
+        ],
+        formulasOrRules: [
+          'Bentuk Umum: ax + by = c | Keliling Persegi Panjang: K = 2(p + l) | Luas: L = p x l.',
+          'Pemisalan SPLDV Pecahan: a = 1/x dan b = 1/y -> cari nilai a dan b dahulu, lalu balik x = 1/a dan y = 1/b.'
+        ],
+        thinkingPattern: 'Untuk soal cerita SPLDV (paket belanja, parkir, atau keliling kebun), selalu tuliskan definisi x dan y di kertas buram, susun 2 persamaan, pakai Eliminasi untuk menghapus variabel termudah, lalu substitusi untuk memperoleh variabel kedua.',
+        sources: [
+          {
+            title: 'Buku Siswa Matematika Kelas IX PDF — Kemendikbudristek SIBI',
+            url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Matematika_BS_KLS_IX.pdf'
+          },
+          {
+            title: 'Ruangguru — Cara Menyelesaikan Sistem Persamaan Linear Dua Variabel (SPLDV)',
+            url: 'https://www.ruangguru.com/blog/matematika-kelas-8-cara-menyelesaikan-sistem-persamaan-linear-dua-variabel-spldv'
+          }
+        ]
+      },
+      {
+        title: 'Bab 2 · Bangun Ruang Sisi Datar, Sisi Lengkung, & Perubahan Proporsional',
+        summary: 'Bab ini memadukan perhitungan luas permukaan dan volume Bangun Ruang Sisi Datar (prisma dan limas) serta Bangun Ruang Sisi Lengkung (tabung, kerucut, dan bola), termasuk gabungan dua bangun ruang dan pengaruh perubahan skala ukuran secara proporsional.',
+        keyPoints: [
+          'Bangun Ruang Sisi Datar (Prisma & Limas): Volume Prisma = Luas Alas x tinggi prisma; Luas Permukaan Prisma = 2 x Luas Alas + (Keliling Alas x t). Volume Limas = 1/3 x Luas Alas x t; Luas Permukaan Limas = Luas Alas + jumlah luas seluruh segitiga sisi tegak (tinggi segitiga tegak dicari via Pythagoras: s_tegak = akar(t_limas^2 + (1/2 sisi)^2)).',
+          'Tabung, Kerucut, dan Bola: Tabung memiliki 3 sisi, 2 rusuk lengkung, 0 titik sudut. Kerucut memiliki 2 sisi, 1 rusuk lengkung, 1 titik puncak, serta garis pelukis s = akar(r^2 + t^2). Bola memiliki 1 sisi lengkung tanpa rusuk dan titik sudut. Gunakan pi = 22/7 jika r kelipatan 7, atau pi = 3,14 untuk angka lain.',
+          'Gabungan Bangun Ruang & Perubahan Proporsional: Pada luas permukaan tabung tanpa tutup (misal celengan) atau bangun gabungan tabung-kerucut, sisi yang tertutup atau berimpit TIDAK ikut dihitung; hanya hitung sisi yang tampak di permukaan luar! Jika ukuran panjang bangun ruang diperbesar dengan faktor skala k, luas permukaannya berubah menjadi k^2 kali semula dan volumenya berubah menjadi k^3 kali semula.'
+        ],
+        formulasOrRules: [
+          'Tabung: V = pi x r^2 x t | L_selimut = 2 x pi x r x t | L_penuh = 2 x pi x r x (r + t) | L_tanpa_tutup = pi x r^2 + 2 x pi x r x t.',
+          'Kerucut: V = (1/3) x pi x r^2 x t | L_selimut = pi x r x s | Bola: V = (4/3) x pi x r^3 | L_bola = 4 x pi x r^2.',
+          'Perubahan Ukuran Skala k: Panjang baru = k x lama | Luas baru = k^2 x lama | Volume baru = k^3 x lama.'
+        ],
+        thinkingPattern: 'Jika soal menyebut "tanpa tutup" atau "bangun gabungan", gambar sketsanya dan buang sisi alas/tutup yang saling menempel. Untuk soal pembesaran skala k, ingat cepat: Luas dikali k^2, Volume dikali k^3!',
+        sources: [
+          {
+            title: 'Ruangguru — Rumus Luas Permukaan & Volume Bangun Ruang',
+            url: 'https://www.ruangguru.com/blog/rumus-luas-dan-volume-bangun-ruang'
+          },
+          {
+            title: 'Ruangguru — Rumus Luas Permukaan dan Volume Kerucut',
+            url: 'https://www.ruangguru.com/blog/rumus-luas-dan-volume-kerucut'
+          }
+        ]
+      },
+      {
+        title: 'Bab 3 · Transformasi Geometri (Translasi, Refleksi, Rotasi, & Dilatasi)',
+        summary: 'Transformasi geometri adalah pemindahan atau pengubahan ukuran suatu titik maupun bangun pada bidang koordinat Kartesius. Translasi, refleksi, dan rotasi disebut transformasi kaku (isometri) karena hanya mengubah posisi tanpa mengubah ukuran, sedangkan dilatasi mengubah ukuran bangun secara sebangun.',
+        keyPoints: [
+          'Translasi (Pergeseran): Memindahkan titik (x, y) oleh vektor translasi T(a, b) menghasilkan bayangan (x + a, y + b). Jika digeser berurutan oleh T1(a, b) dan T2(c, d), cukup jumlahkan komponennya: (x + a + c, y + b + d).',
+          'Refleksi (Pencerminan): Sumbu-X -> (x, -y); Sumbu-Y -> (-x, y); Titik asal O(0,0) -> (-x, -y); Garis y = x -> (y, x); Garis y = -x -> (-y, -x); Garis vertikal x = h -> (2h - x, y); Garis horizontal y = k -> (x, 2k - y).',
+          'Rotasi (Perputaran) Pusat O(0,0): Sudut +90 derajat (berlawanan jarum jam) -> (-y, x); Sudut -90 derajat (searah jarum jam / +270 derajat) -> (y, -x); Sudut 180 derajat -> (-x, -y).',
+          'Dilatasi (Perkalian Skala): Pusat O(0,0) dengan faktor skala k mengubah titik (x, y) menjadi (kx, ky). Nilai k negatif akan memperbesar/memperkecil sekaligus membalik arah. Luas bangun bayangan hasil dilatasi skala k menjadi k^2 x Luas awal.'
+        ],
+        formulasOrRules: [
+          'Translasi T(a, b): (x, y) -> (x + a, y + b) | Dilatasi [O, k]: (x, y) -> (kx, ky) & L_bayangan = k^2 x L_awal.',
+          'Refleksi: sb-X -> (x, -y) | sb-Y -> (-x, y) | y=x -> (y, x) | x=h -> (2h - x, y) | Rotasi +90 -> (-y, x) | -90 -> (y, -x).'
+        ],
+        thinkingPattern: 'Hafalkan perbedaan arah rotasi terhadap O(0,0): +90 derajat (berlawanan jarum jam) membalik koordinat dan menegatifkan y menjadi (-y, x), sedangkan -90 derajat (searah jarum jam) menjadi (y, -x). Untuk garis x = h, cukup ganti x dengan (2h - x).',
+        sources: [
+          {
+            title: 'Ruangguru — Pengertian, Jenis, dan Rumus Transformasi Geometri',
+            url: 'https://www.ruangguru.com/blog/pengertian-dan-jenis-jenis-transformasi-geometri'
+          },
+          {
+            title: 'Ruangguru — Kumpulan Materi Matematika SMP Kelas 9',
+            url: 'https://www.ruangguru.com/blog/c/matematika/matematika-smp-kelas-9'
+          }
+        ]
+      }
+    ]
+  },
+  pkn: {
+    id: 'pkn',
+    name: 'Pendidikan Pancasila (PKN)',
+    shortName: 'PKN',
+    blockColor: 'bg-[#be123c]',
+    accentHex: '#be123c',
+    description: 'Bab 1 Pancasila, UUD 1945, Bhinneka Tunggal Ika & NKRI; Bab 2 Hak & Kewajiban Warga Negara; Bab 3 Kemerdekaan Berpendapat',
+    materiTitle: 'Materi Inti Wajib Paham: Pendidikan Pancasila SMP/MTs Kelas IX (Kurikulum Merdeka)',
+    textbookReference: {
+      title: 'Buku Siswa Pendidikan Pancasila SMP/MTs Kelas IX Kurikulum Merdeka (Yudha Dana Prahara, dkk. — Kemendikbudristek SIBI) & Modul MGMP PPKn Sidoarjo',
+      url: 'https://buku.kemendikdasmen.go.id/hasil-penilaian/99e4e7a1-5fff-4b63-8563-9ac5eb3ed78d?type=btpcatalogue'
+    },
+    materiSections: [
+      {
+        title: 'Bab 1 · Hubungan Pancasila dengan UUD NRI 1945, Bhinneka Tunggal Ika, & NKRI',
+        summary: 'Pancasila, UUD NRI Tahun 1945, Bhinneka Tunggal Ika, dan NKRI merupakan empat pilar kebangsaan yang saling menjiwai dalam satu kesatuan sistem ketatanegaraan Indonesia. Pancasila menjadi sumber nilai dan dasar filsafat negara, UUD 1945 menjadi landasan konstitusional tertulis, Bhinneka Tunggal Ika menjadi perekat keberagaman, dan NKRI menjadi wadah kedaulatan bangsa.',
+        keyPoints: [
+          'Hubungan Formal dan Material Pancasila dengan UUD 1945: Secara formal, Pancasila tercantum sah dalam Alinea IV Pembukaan UUD NRI Tahun 1945 dan berkedudukan sebagai kaidah dasar negara yang fundamental (tidak boleh diubah siapa pun karena mengubah Pembukaan berarti membubarkan NKRI hasil Proklamasi 17 Agustus 1945). Secara material, seluruh pasal UUD 1945 dan aturan di bawahnya (UU No. 12 Tahun 2011) harus bersumber pada nilai Pancasila.',
+          'Empat Pokok Pikiran Pembukaan UUD 1945: (1) Pokok Pikiran Persatuan = penjelmaan Sila ke-3; (2) Pokok Pikiran Keadilan Sosial = penjelmaan Sila ke-5; (3) Pokok Pikiran Kedaulatan Rakyat = penjelmaan Sila ke-4; dan (4) Pokok Pikiran Ketuhanan Yang Maha Esa menurut dasar kemanusiaan yang adil dan beradab = penjelmaan Sila ke-1 dan Sila ke-2.',
+          'Bhinneka Tunggal Ika & Keutuhan NKRI: Semboyan Bhinneka Tunggal Ika (diambil dari Kitab Sutasoma karya Mpu Tantular) berarti "berbeda-beda tetapi tetap satu jua", yang sejalan dengan Sila ke-3 untuk mencegah perundungan atau konflik SARA. Pasal 1 ayat (1) menetapkan negara Indonesia adalah Negara Kesatuan yang berbentuk Republik, dan Pasal 37 ayat (5) menegaskan bentuk NKRI tidak dapat diubah.'
+        ],
+        formulasOrRules: [
+          '4 Pilar: Pancasila = Roh/Sumber Nilai | UUD 1945 = Konstitusi Tertulis | Bhinneka Tunggal Ika = Perekat Sosial | NKRI = Wadah Negara.',
+          'Pokok Pikiran Pembukaan UUD 1945: I Persatuan (Sila 3) | II Keadilan Sosial (Sila 5) | III Kedaulatan Rakyat (Sila 4) | IV Ketuhanan & Kemanusiaan (Sila 1 & 2).'
+        ],
+        thinkingPattern: 'Jika ditanya hubungan Pancasila dengan Pembukaan UUD 1945: fokus pada Alinea IV (letak rumusan Pancasila) dan status Pancasila sebagai sumber dari segala sumber hukum nasional yang menyebabkan Pembukaan UUD 1945 tidak boleh diubah.',
+        sources: [
+          {
+            title: 'Katalog Resmi Buku Pendidikan Pancasila Kelas IX — SIBI Kemendikdasmen',
+            url: 'https://buku.kemendikdasmen.go.id/hasil-penilaian/99e4e7a1-5fff-4b63-8563-9ac5eb3ed78d?type=btpcatalogue'
+          },
+          {
+            title: 'Kompas Skola — Hubungan Pancasila dengan Pembukaan UUD 1945',
+            url: 'https://www.kompas.com/skola/read/2021/07/15/132944669/hubungan-pancasila-dengan-pembukaan-uud-1945'
+          }
+        ]
+      },
+      {
+        title: 'Bab 2 · Hak dan Kewajiban Warga Negara Secara Seimbang',
+        summary: 'Hak warga negara adalah segala sesuatu yang seharusnya diterima atau diperoleh seseorang secara sah dari negara, sedangkan kewajiban warga negara adalah segala sesuatu yang harus dilaksanakan dengan penuh tanggung jawab sesuai hukum. Pelaksanaan hak dan kewajiban harus berjalan harmonis dan seimbang.',
+        keyPoints: [
+          'Prinsip Harmonisasi Hak dan Kewajiban: Seseorang tidak boleh menuntut hak secara berlebihan sambil mengabaikan kewajiban (misalnya siswa menuntut fasilitas Wi-Fi gratis tetapi merusak meja kelas atau melanggar tata tertib). Kewajiban harus dilaksanakan dengan tanggung jawab agar hak orang lain tidak terganggu.',
+          'Pasal-Pasal Penting Hak & Kewajiban dalam UUD NRI Tahun 1945: Pasal 27 ayat (1) = persamaan kedudukan di dalam hukum & pemerintahan; Pasal 27 ayat (2) = hak atas pekerjaan & penghidupan layak; Pasal 27 ayat (3) = hak dan kewajiban ikut serta upaya pembelaan negara; Pasal 23A = kewajiban membayar pajak untuk pembangunan; Pasal 30 ayat (1) = hak & kewajiban usaha pertahanan dan keamanan negara (Sishankamrata); Pasal 31 ayat (1)-(2) = hak mendapat pendidikan & kewajiban mengikuti pendidikan dasar.',
+          'Pembatasan HAM & Kasus Pengingkaran Kewajiban: Pasal 28J ayat (1)-(2) menegaskan setiap orang wajib menghormati hak asasi orang lain dan tunduk pada pembatasan undang-undang demi moral, nilai agama, keamanan, dan ketertiban umum. Contoh pengingkaran kewajiban: membuang sampah ke sungai, menerobos rambu lalu lintas, dan mangkir pajak.'
+        ],
+        formulasOrRules: [
+          'Pasal 27(1): Hukum & Pemerintahan | 27(2): Pekerjaan Layak | 27(3): Bela Negara | 23A: Pajak | 30(1): Hankam | 31: Pendidikan | 28J: Hormati HAM Orang Lain.'
+        ],
+        thinkingPattern: 'Cocokkan kata kunci soal dengan pasal UUD 1945: "persamaan hukum" = 27(1); "pekerjaan layak" = 27(2); "bela negara" = 27(3); "pendidikan dasar" = 31; "membatasi hak demi ketertiban umum" = 28J ayat (2).',
+        sources: [
+          {
+            title: 'Kompas Skola — Hak Warga Negara Indonesia dalam UUD 1945',
+            url: 'https://www.kompas.com/skola/read/2021/01/13/135539669/hak-warga-negara-indonesia-dalam-uud-1945'
+          },
+          {
+            title: 'Kompas Skola — Hak dan Kewajiban Warga Negara Sesuai UUD 1945',
+            url: 'https://www.kompas.com/skola/read/2022/10/10/123000269/hak-dan-kewajiban-warga-negara-indonesia-sesuai-uud-1945'
+          }
+        ]
+      },
+      {
+        title: 'Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi',
+        summary: 'Kemerdekaan berpendapat adalah hak konstitusional setiap warga negara untuk menyampaikan pikiran, kritik, dan gagasan secara lisan maupun tulisan secara bebas namun bertanggung jawab. Di era keterbukaan informasi digital, kebebasan ini wajib disertai etika, data faktual, dan kepatuhan pada hukum.',
+        keyPoints: [
+          'Jaminan Konstitusi & UU No. 9 Tahun 1998: Kebebasan berserikat, berkumpul, dan berpendapat dijamin Pasal 28 serta Pasal 28E ayat (3) UUD 1945, sementara hak memperoleh informasi dijamin Pasal 28F. Penyampaian pendapat di muka umum (unjuk rasa, pawai, rapat umum, mimbar bebas) diatur dalam UU No. 9 Tahun 1998 dengan 5 asas: keseimbangan hak-kewajiban, musyawarah mufakat, kepastian hukum-keadilan, proporsionalitas, dan manfaat.',
+          'Tata Cara & Batasan Penyampaian Aspirasi: Penyelenggara unjuk rasa di muka umum wajib menyampaikan pemberitahuan tertulis kepada Polri paling lambat 3 x 24 jam sebelum kegiatan, serta dilarang dilakukan di istana presiden, tempat ibadah, instalasi militer, rumah sakit, atau objek vital nasional tanpa aturan khusus.',
+          'Keterbukaan Informasi Publik (UU No. 14/2008) & Kanal Resmi: Masyarakat berhak meminta informasi publik melalui PPID atau menyampaikan pengaduan layanan lewat SP4N-LAPOR! dan musyawarah OSIS/DPRD. Namun ada informasi dikecualikan (rahasia pertahanan negara, rekam medis/data pribadi). Di media sosial, kritik wajib berbasis data, menghindari hoaks, ujaran kebencian, dan doxing, serta meneladani Sila ke-3 dan ke-4.'
+        ],
+        formulasOrRules: [
+          'UUD 1945 Pasal 28E(3): Kebebasan Berpendapat | Pasal 28F: Memperoleh Informasi | UU No. 9/1998: Pendapat di Muka Umum (pemberitahuan Polri maks. 3x24 jam).',
+          'UU No. 14/2008 (KIP): Transparansi informasi publik via PPID, kecuali rahasia pertahanan negara dan privasi data pribadi.'
+        ],
+        thinkingPattern: 'Ingat batasan penting Bab 3: kebebasan berpendapat di Indonesia TIDAK bersifat mutlak, melainkan dibatasi hak orang lain dan ketertiban umum. Salurkan keluhan layanan publik lewat jalur resmi seperti SP4N-LAPOR!, musyawarah, atau PPID, bukan lewat fitnah atau doxing.',
+        sources: [
+          {
+            title: 'Kompas Skola — Kebebasan Menyampaikan Pendapat & UU No. 9/1998',
+            url: 'https://www.kompas.com/skola/read/2020/03/27/200000869/kebebasan-menyampaikan-pendapat'
+          },
+          {
+            title: 'Kompas Skola — Materi Kemerdekaan Berpendapat Kelas 9',
+            url: 'https://www.kompas.com/skola/read/2026/11/17/150000369/kunci-jawaban-ppkn-kelas-9-halaman-94-kemerdekaan-berpendapat?page=all'
+          }
+        ]
+      }
+    ]
   }
 };
 
-// 240 Total Questions (30 per subject)
+// 300 Total Questions (30 per subject x 10 subjects)
 export const ALL_QUESTIONS: Question[] = [
   {
     "id": 1,
@@ -5177,5 +5352,1275 @@ export const ALL_QUESTIONS: Question[] = [
     },
     "correctAnswer": "B",
     "explanation": "Prakarya melatih kreativitas, jiwa wirausaha, pelestarian kearifan lokal, serta kepedulian lingkungan."
+  },
+  {
+    "id": 241,
+    "subjectId": "matematika",
+    "bab": "Bab 1 · Sistem Persamaan Linear Dua Variabel",
+    "topic": "Model Matematika & Penyelesaian SPLDV",
+    "difficulty": "Mudah",
+    "text": "Di toko alat tulis dekat sekolah di Sidoarjo, harga 3 buku tulis dan 2 pensil adalah Rp19.000,00. Jika harga 2 buku tulis dan 1 pensil yang sama adalah Rp11.500,00, harga 1 buku tulis dan 1 pensil tersebut berturut-turut adalah ....",
+    "options": {
+      "A": "Rp3.500,00 dan Rp4.000,00",
+      "B": "Rp4.000,00 dan Rp3.500,00",
+      "C": "Rp4.500,00 dan Rp2.500,00",
+      "D": "Rp5.000,00 dan Rp2.000,00"
+    },
+    "correctAnswer": "B",
+    "explanation": "Misal buku = x dan pensil = y. Persamaan: 3x + 2y = 19.000 dan 2x + y = 11.500. Dari y = 11.500 - 2x disubstitusi: 3x + 2(11.500 - 2x) = 19.000 => -x = -4.000 => x = 4.000, sehingga y = 11.500 - 8.000 = 3.500."
+  },
+  {
+    "id": 242,
+    "subjectId": "matematika",
+    "bab": "Bab 1 · Sistem Persamaan Linear Dua Variabel",
+    "topic": "Metode Grafik & Titik Potong",
+    "difficulty": "Mudah",
+    "text": "Dua buah persamaan garis lurus dinyatakan dengan x + y = 8 dan x - y = 2. Jika kedua persamaan tersebut digambarkan pada bidang koordinat Kartesius, titik potong kedua garis sebagai penyelesaian SPLDV tersebut adalah ....",
+    "options": {
+      "A": "Titik koordinat (3, 5)",
+      "B": "Titik koordinat (4, 4)",
+      "C": "Titik koordinat (6, 2)",
+      "D": "Titik koordinat (5, 3)"
+    },
+    "correctAnswer": "D",
+    "explanation": "Jumlahkan kedua persamaan: (x + y) + (x - y) = 8 + 2 => 2x = 10 => x = 5. Substitusi ke x + y = 8 menghasilkan y = 3, sehingga titik potongnya (5, 3)."
+  },
+  {
+    "id": 243,
+    "subjectId": "matematika",
+    "bab": "Bab 1 · Sistem Persamaan Linear Dua Variabel",
+    "topic": "Metode Eliminasi-Substitusi",
+    "difficulty": "Sedang",
+    "text": "Rina membeli 4 pulpen dan 3 buku catatan di koperasi sekolah seharga Rp29.000,00, sedangkan Bagas membeli 2 pulpen dan 5 buku catatan jenis yang sama seharga Rp39.000,00. Jumlah uang yang harus dibayar jika membeli 1 pulpen dan 1 buku adalah ....",
+    "options": {
+      "A": "Total bayar Rp9.000,00 saja",
+      "B": "Total bayar Rp8.500,00 saja",
+      "C": "Total bayar Rp9.500,00 saja",
+      "D": "Total bayar Rp10.000,00 saja"
+    },
+    "correctAnswer": "A",
+    "explanation": "4p + 3b = 29.000 dan 2p + 5b = 39.000 (x2 -> 4p + 10b = 78.000). Eliminasi p: 7b = 49.000 => b = 7.000. Substitusi: 4p + 21.000 = 29.000 => p = 2.000. Maka p + b = Rp9.000,00."
+  },
+  {
+    "id": 244,
+    "subjectId": "matematika",
+    "bab": "Bab 1 · Sistem Persamaan Linear Dua Variabel",
+    "topic": "Metode Substitusi Aljabar",
+    "difficulty": "Sedang",
+    "text": "Diketahui sistem persamaan linear dua variabel berbentuk y = 2x - 3 dan 3x + 2y = 22. Nilai dari bentuk aljabar 4x - y yang tepat berdasarkan himpunan penyelesaian tersebut adalah ....",
+    "options": {
+      "A": "Bilangan bulat positif 9",
+      "B": "Bilangan bulat positif 10",
+      "C": "Bilangan bulat positif 11",
+      "D": "Bilangan bulat positif 12"
+    },
+    "correctAnswer": "C",
+    "explanation": "Substitusi y = 2x - 3 ke 3x + 2y = 22: 3x + 2(2x - 3) = 22 => 7x - 6 = 22 => 7x = 28 => x = 4. Diperoleh y = 2(4) - 3 = 5. Jadi 4x - y = 4(4) - 5 = 11."
+  },
+  {
+    "id": 245,
+    "subjectId": "matematika",
+    "bab": "Bab 1 · Sistem Persamaan Linear Dua Variabel",
+    "topic": "Soal Cerita Paket Belanja UMKM",
+    "difficulty": "HOTS",
+    "text": "Sebuah sentra oleh-oleh khas Sidoarjo menjual paket kemasan bandeng presto dan kerupuk udang tanpa potongan harga tambahan seperti rincian pada tabel berikut. Jika Ibu ingin membeli Paket Spesial berisi 1 bandeng presto dan 2 kerupuk udang, total harga yang harus dibayar adalah ....",
+    "table": {
+      "title": "Daftar Paket Oleh-Oleh Khas Sidoarjo",
+      "headers": [
+        "Nama Paket",
+        "Isi Kemasan Bandeng & Kerupuk",
+        "Harga Total Paket"
+      ],
+      "rows": [
+        [
+          "Paket Hemat",
+          "2 Bandeng Presto + 3 Kerupuk Udang",
+          "Rp130.000,00"
+        ],
+        [
+          "Paket Keluarga",
+          "4 Bandeng Presto + 2 Kerupuk Udang",
+          "Rp180.000,00"
+        ],
+        [
+          "Paket Spesial",
+          "1 Bandeng Presto + 2 Kerupuk Udang",
+          "Ditanyakan (?)"
+        ]
+      ]
+    },
+    "options": {
+      "A": "Harga total sebesar Rp75.000,00",
+      "B": "Harga total sebesar Rp70.000,00",
+      "C": "Harga total sebesar Rp80.000,00",
+      "D": "Harga total sebesar Rp85.000,00"
+    },
+    "correctAnswer": "A",
+    "explanation": "2B + 3K = 130.000 (x2 -> 4B + 6K = 260.000) dan 4B + 2K = 180.000. Eliminasi B menghasilkan 4K = 80.000 => K = 20.000, lalu 2B + 60.000 = 130.000 => B = 35.000. Paket Spesial (1B + 2K) = 35.000 + 2(20.000) = Rp75.000,00."
+  },
+  {
+    "id": 246,
+    "subjectId": "matematika",
+    "bab": "Bab 1 · Sistem Persamaan Linear Dua Variabel",
+    "topic": "Soal Cerita Jumlah & Selisih Bilangan",
+    "difficulty": "Sedang",
+    "text": "Jumlah dua buah bilangan cacah yang sedang dianalisis siswa dalam praktikum matematika adalah 42, sedangkan selisih antara bilangan terbesar dan terkecil tersebut adalah 14. Hasil kali kedua bilangan cacah tersebut adalah ....",
+    "options": {
+      "A": "Hasil kali bernilai 364",
+      "B": "Hasil kali bernilai 378",
+      "C": "Hasil kali bernilai 406",
+      "D": "Hasil kali bernilai 392"
+    },
+    "correctAnswer": "D",
+    "explanation": "x + y = 42 dan x - y = 14. Dijumlahkan: 2x = 56 => x = 28, lalu y = 42 - 28 = 14. Hasil kalinya 28 x 14 = 392."
+  },
+  {
+    "id": 247,
+    "subjectId": "matematika",
+    "bab": "Bab 1 · Sistem Persamaan Linear Dua Variabel",
+    "topic": "Aplikasi Geometri pada SPLDV",
+    "difficulty": "HOTS",
+    "text": "Kebun apotek hidup SMP di Sidoarjo berbentuk persegi panjang dengan keliling 64 meter. Diketahui selisih ukuran panjang dan lebar kebun tersebut adalah 8 meter. Luas kebun apotek hidup sekolah itu adalah ....",
+    "options": {
+      "A": "Luas kebun 220 meter persegi",
+      "B": "Luas kebun 240 meter persegi",
+      "C": "Luas kebun 256 meter persegi",
+      "D": "Luas kebun 260 meter persegi"
+    },
+    "correctAnswer": "B",
+    "explanation": "Keliling 2(p + l) = 64 => p + l = 32. Bersama p - l = 8 diperoleh 2p = 40 => p = 20 m dan l = 12 m. Luas = p x l = 20 x 12 = 240 m^2."
+  },
+  {
+    "id": 248,
+    "subjectId": "matematika",
+    "bab": "Bab 1 · Sistem Persamaan Linear Dua Variabel",
+    "topic": "SPLDV Bentuk Pecahan",
+    "difficulty": "Sedang",
+    "text": "Diketahui sistem persamaan bentuk pecahan 6/x + 6/y = 5 dan 4/x - 3/y = 1 dengan syarat x dan y tidak bernilai nol. Nilai dari penjumlahan x + y berdasarkan sistem persamaan tersebut adalah ....",
+    "options": {
+      "A": "Hasil penjumlahan bernilai 4",
+      "B": "Hasil penjumlahan bernilai 6",
+      "C": "Hasil penjumlahan bernilai 5",
+      "D": "Hasil penjumlahan bernilai 7"
+    },
+    "correctAnswer": "C",
+    "explanation": "Misal a = 1/x dan b = 1/y: 6a + 6b = 5 dan 4a - 3b = 1 (x2 -> 8a - 6b = 2). Dijumlahkan: 14a = 7 => a = 1/2 sehingga x = 2. Substitusi: 6(1/2) + 6b = 5 => 6b = 2 => b = 1/3 sehingga y = 3. Jadi x + y = 2 + 3 = 5."
+  },
+  {
+    "id": 249,
+    "subjectId": "matematika",
+    "bab": "Bab 1 · Sistem Persamaan Linear Dua Variabel",
+    "topic": "Soal Cerita Tarif Parkir Kendaraan",
+    "difficulty": "HOTS",
+    "text": "Area parkir Alun-Alun Sidoarjo menampung tepat 60 kendaraan yang terdiri atas sepeda motor beroda dua dan mobil beroda empat. Petugas menghitung terdapat 164 roda kendaraan seluruhnya. Jika tarif parkir motor Rp2.000,00 dan mobil Rp5.000,00, total uang parkir yang terkumpul saat itu adalah ....",
+    "options": {
+      "A": "Pendapatan sebesar Rp186.000,00",
+      "B": "Pendapatan sebesar Rp180.000,00",
+      "C": "Pendapatan sebesar Rp192.000,00",
+      "D": "Pendapatan sebesar Rp176.000,00"
+    },
+    "correctAnswer": "A",
+    "explanation": "x + y = 60 dan 2x + 4y = 164 (sederhanakan: x + 2y = 82). Kurangkan: y = 22 mobil dan x = 38 motor. Total pendapatan = 38(2.000) + 22(5.000) = 76.000 + 110.000 = Rp186.000,00."
+  },
+  {
+    "id": 250,
+    "subjectId": "matematika",
+    "bab": "Bab 1 · Sistem Persamaan Linear Dua Variabel",
+    "topic": "Analisis Kedudukan Garis SPLDV",
+    "difficulty": "HOTS",
+    "text": "Sekelompok siswa mengamati empat sistem persamaan linear dua variabel berbeda pada bidang koordinat Kartesius seperti dirangkum dalam tabel berikut. Sistem persamaan yang grafiknya berupa dua garis sejajar sehingga tidak memiliki penyelesaian sama sekali adalah ....",
+    "table": {
+      "title": "Pengamatan Kedudukan Dua Garis SPLDV",
+      "headers": [
+        "Kode Sistem",
+        "Persamaan Pertama",
+        "Persamaan Kedua"
+      ],
+      "rows": [
+        [
+          "Sistem I",
+          "2x + y = 6",
+          "4x + 2y = 12"
+        ],
+        [
+          "Sistem II",
+          "x + 2y = 5",
+          "2x + 4y = 14"
+        ],
+        [
+          "Sistem III",
+          "x + y = 5",
+          "x - y = 1"
+        ],
+        [
+          "Sistem IV",
+          "3x - y = 4",
+          "6x - 2y = 8"
+        ]
+      ]
+    },
+    "options": {
+      "A": "Sistem I karena garis berimpit",
+      "B": "Sistem II karena gradiennya sama",
+      "C": "Sistem III karena titik potong satu",
+      "D": "Sistem IV karena konstanta kelipatan"
+    },
+    "correctAnswer": "B",
+    "explanation": "Pada Sistem II, persamaan kedua merupakan kelipatan 2 pada ruas kiri (2x + 4y), namun ruas kanannya bukan 2 x 5 = 10 melainkan 14. Artinya gradien sama tetapi konstanta berbeda (sejajar), sehingga tidak ada titik potong."
+  },
+  {
+    "id": 251,
+    "subjectId": "matematika",
+    "bab": "Bab 2 · Bangun Ruang & Perubahan Proporsional",
+    "topic": "Volume Prisma Tegak Segitiga",
+    "difficulty": "Mudah",
+    "text": "Sebuah kotak kemasan kue kering UMKM berbentuk prisma tegak dengan alas segitiga siku-siku berukuran panjang sisi siku-siku 6 cm dan 8 cm. Jika tinggi kotak prisma tersebut 15 cm, volume maksimal ruang kotak kemasan itu adalah ....",
+    "options": {
+      "A": "Volume sebesar 320 cm³",
+      "B": "Volume sebesar 340 cm³",
+      "C": "Volume sebesar 380 cm³",
+      "D": "Volume sebesar 360 cm³"
+    },
+    "correctAnswer": "D",
+    "explanation": "Luas alas segitiga siku-siku = 1/2 x 6 x 8 = 24 cm^2. Volume prisma = Luas alas x tinggi = 24 x 15 = 360 cm^3."
+  },
+  {
+    "id": 252,
+    "subjectId": "matematika",
+    "bab": "Bab 2 · Bangun Ruang & Perubahan Proporsional",
+    "topic": "Luas Permukaan Limas Persegi",
+    "difficulty": "Sedang",
+    "text": "Sebuah miniatur atap pendopo berbentuk limas segiempat beraturan dengan panjang sisi alas persegi 10 cm dan tinggi tegak lurus limas 12 cm. Total luas seluruh permukaan miniatur limas tersebut termasuk alasnya adalah ....",
+    "options": {
+      "A": "Luas permukaan sebesar 320 cm²",
+      "B": "Luas permukaan sebesar 340 cm²",
+      "C": "Luas permukaan sebesar 360 cm²",
+      "D": "Luas permukaan sebesar 380 cm²"
+    },
+    "correctAnswer": "C",
+    "explanation": "Tinggi sisi tegak segitiga dicari memakai Pythagoras: akar(12^2 + 5^2) = 13 cm. Luas alas = 10 x 10 = 100 cm^2, dan luas 4 sisi tegak = 4 x (1/2 x 10 x 13) = 260 cm^2. Total luas = 100 + 260 = 360 cm^2."
+  },
+  {
+    "id": 253,
+    "subjectId": "matematika",
+    "bab": "Bab 2 · Bangun Ruang & Perubahan Proporsional",
+    "topic": "Volume Tabung",
+    "difficulty": "Mudah",
+    "text": "Sebuah wadah kaleng berbentuk tabung memiliki panjang jari-jari alas 7 cm dan tinggi 20 cm. Jika digunakan nilai pendekatan pi = 22/7, volume penuh air yang dapat ditampung wadah tabung tersebut adalah ....",
+    "options": {
+      "A": "Volume sebesar 3.080 cm³",
+      "B": "Volume sebesar 2.980 cm³",
+      "C": "Volume sebesar 3.180 cm³",
+      "D": "Volume sebesar 3.240 cm³"
+    },
+    "correctAnswer": "A",
+    "explanation": "Volume tabung = pi x r^2 x t = (22/7) x 7 x 7 x 20 = 154 x 20 = 3.080 cm^3."
+  },
+  {
+    "id": 254,
+    "subjectId": "matematika",
+    "bab": "Bab 2 · Bangun Ruang & Perubahan Proporsional",
+    "topic": "Luas Permukaan Tabung Tanpa Tutup",
+    "difficulty": "Sedang",
+    "text": "Siswa kelas IX membuat pot daur ulang dari kaleng silinder terbuka tanpa tutup atas dengan diameter alas 14 cm dan tinggi 25 cm (pi = 22/7). Luas permukaan bagian luar pot tabung tanpa tutup tersebut adalah ....",
+    "options": {
+      "A": "Luas permukaan 1.154 cm²",
+      "B": "Luas permukaan 1.244 cm²",
+      "C": "Luas permukaan 1.308 cm²",
+      "D": "Luas permukaan 1.254 cm²"
+    },
+    "correctAnswer": "D",
+    "explanation": "Jari-jari r = 14/2 = 7 cm. Luas tabung tanpa tutup = pi x r^2 + 2 x pi x r x t = (22/7 x 49) + (2 x 22/7 x 7 x 25) = 154 + 1.100 = 1.254 cm^2."
+  },
+  {
+    "id": 255,
+    "subjectId": "matematika",
+    "bab": "Bab 2 · Bangun Ruang & Perubahan Proporsional",
+    "topic": "Luas Selimut Kerucut",
+    "difficulty": "Sedang",
+    "text": "Untuk membuat topi ulang tahun siswa, panitia membandingkan ukuran empat model kerucut kertas tanpa alas pada tabel berikut. Model kerucut yang membutuhkan luas kertas selimut (L = pi x r x s) paling luas adalah ....",
+    "table": {
+      "title": "Spesifikasi Ukuran Empat Model Kerucut",
+      "headers": [
+        "Model Kerucut",
+        "Jari-Jari (r)",
+        "Tinggi Kerucut (t)"
+      ],
+      "rows": [
+        [
+          "Kerucut K",
+          "6 cm",
+          "8 cm"
+        ],
+        [
+          "Kerucut L",
+          "5 cm",
+          "12 cm"
+        ],
+        [
+          "Kerucut M",
+          "8 cm",
+          "15 cm"
+        ],
+        [
+          "Kerucut N",
+          "9 cm",
+          "12 cm"
+        ]
+      ]
+    },
+    "options": {
+      "A": "Kerucut K luas selimut 60π",
+      "B": "Kerucut M luas selimut 136π",
+      "C": "Kerucut L luas selimut 65π",
+      "D": "Kerucut N luas selimut 135π"
+    },
+    "correctAnswer": "B",
+    "explanation": "Garis pelukis s = akar(r^2 + t^2). K: s=10 => Ls=60pi; L: s=13 => Ls=65pi; M: s=akar(64+225)=17 => Ls=8x17pi=136pi; N: s=akar(81+144)=15 => Ls=9x15pi=135pi. Terbesar adalah Kerucut M (136 pi cm^2)."
+  },
+  {
+    "id": 256,
+    "subjectId": "matematika",
+    "bab": "Bab 2 · Bangun Ruang & Perubahan Proporsional",
+    "topic": "Volume Kerucut",
+    "difficulty": "Sedang",
+    "text": "Dalam acara syukuran sekolah, ibu guru menyiapkan nasi tumpeng berbentuk kerucut sempurna berjari-jari alas 14 cm dan tinggi 24 cm (pi = 22/7). Volume nasi tumpeng kerucut tersebut adalah ....",
+    "options": {
+      "A": "Volume sebesar 4.628 cm³",
+      "B": "Volume sebesar 4.828 cm³",
+      "C": "Volume sebesar 4.928 cm³",
+      "D": "Volume sebesar 5.128 cm³"
+    },
+    "correctAnswer": "C",
+    "explanation": "Volume kerucut = 1/3 x pi x r^2 x t = 1/3 x (22/7) x 14 x 14 x 24 = 22 x 2 x 14 x 8 = 4.928 cm^3."
+  },
+  {
+    "id": 257,
+    "subjectId": "matematika",
+    "bab": "Bab 2 · Bangun Ruang & Perubahan Proporsional",
+    "topic": "Luas Permukaan Bola",
+    "difficulty": "Mudah",
+    "text": "Sebuah bola basket standar latihan memiliki panjang jari-jari 21 cm dengan pi = 22/7. Luas seluruh permukaan bahan kulit pembungkus luar bola basket tersebut adalah ....",
+    "options": {
+      "A": "Luas kulit bola 5.444 cm²",
+      "B": "Luas kulit bola 5.544 cm²",
+      "C": "Luas kulit bola 5.644 cm²",
+      "D": "Luas kulit bola 5.744 cm²"
+    },
+    "correctAnswer": "B",
+    "explanation": "Luas permukaan bola = 4 x pi x r^2 = 4 x (22/7) x 21 x 21 = 4 x 22 x 3 x 21 = 5.544 cm^2."
+  },
+  {
+    "id": 258,
+    "subjectId": "matematika",
+    "bab": "Bab 2 · Bangun Ruang & Perubahan Proporsional",
+    "topic": "Volume Bangun Ruang Gabungan",
+    "difficulty": "HOTS",
+    "text": "Sebuah silo penyimpanan gabah petani Sidoarjo terdiri atas tabung berjari-jari 7 dm dan tinggi 10 dm yang bagian atasnya ditutup tepat oleh kerucut berjari-jari 7 dm dan tinggi 12 dm (pi = 22/7). Volume gabah maksimal yang dapat ditampung silo tersebut adalah ....",
+    "options": {
+      "A": "Volume total 2.156 liter",
+      "B": "Volume total 2.056 liter",
+      "C": "Volume total 2.256 liter",
+      "D": "Volume total 2.356 liter"
+    },
+    "correctAnswer": "A",
+    "explanation": "1 dm^3 = 1 liter. V tabung = (22/7) x 49 x 10 = 1.540 dm^3. V kerucut = 1/3 x (22/7) x 49 x 12 = 616 dm^3. Volume total = 1.540 + 616 = 2.156 liter."
+  },
+  {
+    "id": 259,
+    "subjectId": "matematika",
+    "bab": "Bab 2 · Bangun Ruang & Perubahan Proporsional",
+    "topic": "Perubahan Proporsional Skala Bangun",
+    "difficulty": "HOTS",
+    "text": "Sebuah akuarium kaca berbentuk balok memiliki volume tepat 24 liter. Jika seluruh ukuran panjang, lebar, dan tinggi akuarium tersebut diperbesar menjadi 3 kali ukuran semula, volume akuarium baru menjadi ....",
+    "options": {
+      "A": "Volume baru 72 liter",
+      "B": "Volume baru 216 liter",
+      "C": "Volume baru 432 liter",
+      "D": "Volume baru 648 liter"
+    },
+    "correctAnswer": "D",
+    "explanation": "Jika semua dimensi panjang diperbesar dengan faktor skala k, volume berubah menjadi k^3 kali semula. Maka V_baru = 3^3 x 24 = 27 x 24 = 648 liter."
+  },
+  {
+    "id": 260,
+    "subjectId": "matematika",
+    "bab": "Bab 2 · Bangun Ruang & Perubahan Proporsional",
+    "topic": "Perbandingan Perubahan Ukuran Tabung",
+    "difficulty": "HOTS",
+    "text": "Sebuah tangki air silinder awal bervolume 150 liter dimodifikasi ukurannya oleh teknisi sekolah sesuai empat skenario pada tabel berikut. Skenario modifikasi yang menghasilkan volume baru tepat sebesar 1.800 liter adalah ....",
+    "table": {
+      "title": "Skenario Modifikasi Jari-Jari (r) dan Tinggi (t) Tabung",
+      "headers": [
+        "Skenario",
+        "Perubahan Jari-Jari",
+        "Perubahan Tinggi"
+      ],
+      "rows": [
+        [
+          "Skenario P",
+          "2 kali semula",
+          "1/2 kali semula"
+        ],
+        [
+          "Skenario Q",
+          "3 kali semula",
+          "1 kali semula"
+        ],
+        [
+          "Skenario R",
+          "2 kali semula",
+          "3 kali semula"
+        ],
+        [
+          "Skenario S",
+          "1/2 kali semula",
+          "4 kali semula"
+        ]
+      ]
+    },
+    "options": {
+      "A": "Skenario P menjadi 300 liter",
+      "B": "Skenario Q menjadi 1.350 liter",
+      "C": "Skenario R menjadi 1.800 liter",
+      "D": "Skenario S menjadi 150 liter"
+    },
+    "correctAnswer": "C",
+    "explanation": "Volume tabung sebanding dengan r^2 x t. Pada Skenario R: (2r)^2 x (3t) = 4 x 3 x (r^2 t) = 12 kali semula = 12 x 150 = 1.800 liter."
+  },
+  {
+    "id": 261,
+    "subjectId": "matematika",
+    "bab": "Bab 3 · Transformasi Geometri",
+    "topic": "Translasi (Pergeseran) Titik",
+    "difficulty": "Mudah",
+    "text": "Sebuah titik koordinat P(4, -7) pada peta rancangan taman Minecraft siswa digeser oleh vektor translasi T(-6, 9). Letak koordinat bayangan titik P' setelah pergeseran tersebut adalah ....",
+    "options": {
+      "A": "Koordinat bayangan (-2, 16)",
+      "B": "Koordinat bayangan (-2, 2)",
+      "C": "Koordinat bayangan (10, 2)",
+      "D": "Koordinat bayangan (-10, -2)"
+    },
+    "correctAnswer": "B",
+    "explanation": "Translasi menambahkan komponen vektor: P'(4 + (-6), -7 + 9) = (-2, 2)."
+  },
+  {
+    "id": 262,
+    "subjectId": "matematika",
+    "bab": "Bab 3 · Transformasi Geometri",
+    "topic": "Translasi Berurutan",
+    "difficulty": "Sedang",
+    "text": "Sebuah drone pemetaan wilayah tambak Sidoarjo terbang dari posisi koordinat A(-3, 5), lalu bergeser sejauh T1(5, -2) dan dilanjutkan kembali dengan pergeseran T2(-4, 6). Koordinat posisi akhir drone tersebut berada pada titik ....",
+    "options": {
+      "A": "Posisi akhir titik (2, 9)",
+      "B": "Posisi akhir titik (-2, 3)",
+      "C": "Posisi akhir titik (-6, 9)",
+      "D": "Posisi akhir titik (-2, 9)"
+    },
+    "correctAnswer": "D",
+    "explanation": "Jumlahkan pergeseran berurutan: x' = -3 + 5 + (-4) = -2 dan y' = 5 + (-2) + 6 = 9. Posisi akhir (-2, 9)."
+  },
+  {
+    "id": 263,
+    "subjectId": "matematika",
+    "bab": "Bab 3 · Transformasi Geometri",
+    "topic": "Refleksi Terhadap Sumbu Koordinat",
+    "difficulty": "Mudah",
+    "text": "Titik sudut Q(-5, 8) pada sebuah segiempat di bidang Kartesius dicerminkan secara tepat terhadap sumbu-Y. Koordinat bayangan Q' hasil pencerminan tersebut adalah ....",
+    "options": {
+      "A": "Koordinat bayangan (5, 8)",
+      "B": "Koordinat bayangan (-5, -8)",
+      "C": "Koordinat bayangan (5, -8)",
+      "D": "Koordinat bayangan (8, -5)"
+    },
+    "correctAnswer": "A",
+    "explanation": "Pencerminan titik (x, y) terhadap sumbu-Y mengubah tanda absis x menjadi (-x, y), sehingga (-(-5), 8) = (5, 8)."
+  },
+  {
+    "id": 264,
+    "subjectId": "matematika",
+    "bab": "Bab 3 · Transformasi Geometri",
+    "topic": "Komposisi Refleksi Garis & Sumbu",
+    "difficulty": "Sedang",
+    "text": "Titik K(6, -2) dicerminkan terlebih dahulu terhadap garis vertikal x = 4, kemudian bayangannya dicerminkan lagi terhadap sumbu-X. Koordinat bayangan akhir K'' setelah dua kali pencerminan tersebut adalah ....",
+    "options": {
+      "A": "Koordinat akhir (2, -2)",
+      "B": "Koordinat akhir (-2, 2)",
+      "C": "Koordinat akhir (2, 2)",
+      "D": "Koordinat akhir (6, 2)"
+    },
+    "correctAnswer": "C",
+    "explanation": "Cermin x = 4 mengubah (x, y) menjadi (2h - x, y) = (2(4) - 6, -2) = (2, -2). Dilanjutkan cermin sumbu-X -> (x, -y) = (2, 2)."
+  },
+  {
+    "id": 265,
+    "subjectId": "matematika",
+    "bab": "Bab 3 · Transformasi Geometri",
+    "topic": "Rotasi Pusat O(0,0)",
+    "difficulty": "Sedang",
+    "text": "Titik M(3, -5) diputar dengan pusat perputaran titik asal O(0, 0) sebesar sudut +90 derajat (berlawanan arah jarum jam). Koordinat bayangan titik M' setelah rotasi tersebut adalah ....",
+    "options": {
+      "A": "Koordinat bayangan (-5, -3)",
+      "B": "Koordinat bayangan (5, 3)",
+      "C": "Koordinat bayangan (-3, 5)",
+      "D": "Koordinat bayangan (5, -3)"
+    },
+    "correctAnswer": "B",
+    "explanation": "Rumus rotasi pusat O(0,0) sejauh +90 derajat (berlawanan jarum jam) adalah (x, y) -> (-y, x). Maka (-(-5), 3) = (5, 3)."
+  },
+  {
+    "id": 266,
+    "subjectId": "matematika",
+    "bab": "Bab 3 · Transformasi Geometri",
+    "topic": "Verifikasi Hasil Transformasi Titik",
+    "difficulty": "HOTS",
+    "text": "Seorang siswa mencatat hasil empat percobaan transformasi terhadap titik awal A(2, -4) seperti tertera pada tabel berikut. Catatan hasil transformasi siswa yang masih KELIRU perhitungannya terdapat pada nomor ....",
+    "table": {
+      "title": "Catatan Eksperimen Transformasi Titik A(2, -4)",
+      "headers": [
+        "No.",
+        "Jenis Transformasi",
+        "Hasil Catatan Siswa"
+      ],
+      "rows": [
+        [
+          "1",
+          "Translasi T(3, -1)",
+          "A'(5, -5)"
+        ],
+        [
+          "2",
+          "Refleksi terhadap Sumbu-X",
+          "A'(2, 4)"
+        ],
+        [
+          "3",
+          "Refleksi terhadap Garis y = x",
+          "A'(-4, 2)"
+        ],
+        [
+          "4",
+          "Rotasi [O, -90° searah jarum jam]",
+          "A'(4, 2)"
+        ]
+      ]
+    },
+    "options": {
+      "A": "Catatan nomor 1 keliru",
+      "B": "Catatan nomor 2 keliru",
+      "C": "Catatan nomor 3 keliru",
+      "D": "Catatan nomor 4 keliru"
+    },
+    "correctAnswer": "D",
+    "explanation": "Rotasi -90 derajat (searah jarum jam) terhadap O(0,0) memenuhi (x, y) -> (y, -x), sehingga A(2, -4) seharusnya menjadi (-4, -2), bukan (4, 2). Catatan 1, 2, dan 3 sudah benar."
+  },
+  {
+    "id": 267,
+    "subjectId": "matematika",
+    "bab": "Bab 3 · Transformasi Geometri",
+    "topic": "Dilatasi Pusat O(0,0)",
+    "difficulty": "Mudah",
+    "text": "Salah satu titik sudut segitiga ABC terletak di koordinat A(2, 4). Jika segitiga tersebut mengalami dilatasi terhadap titik pusat O(0, 0) dengan faktor skala k = 3, koordinat bayangan A' adalah ....",
+    "options": {
+      "A": "Koordinat bayangan (6, 12)",
+      "B": "Koordinat bayangan (5, 7)",
+      "C": "Koordinat bayangan (6, 7)",
+      "D": "Koordinat bayangan (12, 6)"
+    },
+    "correctAnswer": "A",
+    "explanation": "Dilatasi terhadap pusat O(0,0) dengan skala k mengalikan setiap koordinat dengan k: A'(3 x 2, 3 x 4) = (6, 12)."
+  },
+  {
+    "id": 268,
+    "subjectId": "matematika",
+    "bab": "Bab 3 · Transformasi Geometri",
+    "topic": "Dilatasi Skala Pecahan Negatif",
+    "difficulty": "Sedang",
+    "text": "Sebuah titik koordinat B(-6, 9) didilatasikan dengan titik pusat O(0, 0) dan faktor skala k = -2/3. Koordinat bayangan titik B' yang dihasilkan dari dilatasi tersebut adalah ....",
+    "options": {
+      "A": "Koordinat bayangan (-4, 6)",
+      "B": "Koordinat bayangan (4, -6)",
+      "C": "Koordinat bayangan (-4, -6)",
+      "D": "Koordinat bayangan (6, -4)"
+    },
+    "correctAnswer": "B",
+    "explanation": "Kalikan masing-masing koordinat dengan k = -2/3: x' = (-2/3)(-6) = 4 dan y' = (-2/3)(9) = -6. Bayangan B'(4, -6)."
+  },
+  {
+    "id": 269,
+    "subjectId": "matematika",
+    "bab": "Bab 3 · Transformasi Geometri",
+    "topic": "Luas Bangun Hasil Dilatasi",
+    "difficulty": "HOTS",
+    "text": "Sebuah persegi panjang PQRS memiliki panjang 6 cm dan lebar 4 cm. Jika bangun tersebut diperbesar melalui dilatasi dengan pusat O(0, 0) dan faktor skala k = 2,5, luas bangun bayangan P'Q'R'S' adalah ....",
+    "options": {
+      "A": "Luas bayangan 60 cm²",
+      "B": "Luas bayangan 120 cm²",
+      "C": "Luas bayangan 150 cm²",
+      "D": "Luas bayangan 180 cm²"
+    },
+    "correctAnswer": "C",
+    "explanation": "Luas awal = 6 x 4 = 24 cm^2. Setelah dilatasi faktor skala k = 2,5, luas bayangan menjadi k^2 x Luas awal = (2,5)^2 x 24 = 6,25 x 24 = 150 cm^2."
+  },
+  {
+    "id": 270,
+    "subjectId": "matematika",
+    "bab": "Bab 3 · Transformasi Geometri",
+    "topic": "Menentukan Koordinat Asal Sebelum Translasi",
+    "difficulty": "HOTS",
+    "text": "Setelah digeser oleh translasi T(4, -5), suatu titik Z berhenti di posisi bayangan Z'(7, -1). Koordinat posisi awal titik Z sebelum dilakukan translasi adalah ....",
+    "options": {
+      "A": "Titik awal (11, -6)",
+      "B": "Titik awal (3, -6)",
+      "C": "Titik awal (11, 4)",
+      "D": "Titik awal (3, 4)"
+    },
+    "correctAnswer": "D",
+    "explanation": "Diketahui x + 4 = 7 => x = 3 dan y + (-5) = -1 => y = 4. Jadi koordinat asal titik Z adalah (3, 4)."
+  },
+  {
+    "id": 271,
+    "subjectId": "pkn",
+    "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
+    "topic": "Kedudukan Pancasila & UUD 1945",
+    "difficulty": "Mudah",
+    "text": "Sebagai dasar negara sekaligus sumber dari segala sumber hukum di Indonesia, kedudukan rumusan resmi Pancasila secara tertulis tercantum sah di dalam naskah konstitusi negara kita tepatnya pada ....",
+    "options": {
+      "A": "Bagian penjelas aturan pemerintah pusat",
+      "B": "Alinea pertama pembuka naskah proklamasi",
+      "C": "Alinea keempat Pembukaan UUD 1945",
+      "D": "Pasal penutup batang tubuh negara"
+    },
+    "correctAnswer": "C",
+    "explanation": "Secara formal konstitusional, lima sila Pancasila tercantum resmi dalam Alinea IV Pembukaan UUD NRI Tahun 1945."
+  },
+  {
+    "id": 272,
+    "subjectId": "pkn",
+    "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
+    "topic": "Hubungan Formal dan Material Pancasila",
+    "difficulty": "Sedang",
+    "text": "Undang-Undang Nomor 12 Tahun 2011 menegaskan bahwa seluruh peraturan daerah maupun undang-undang tidak boleh bertentangan dengan nilai-nilai Pancasila. Makna hubungan material antara Pancasila dan UUD 1945 berdasarkan ketentuan tersebut adalah ....",
+    "options": {
+      "A": "Seluruh pasal bersumber dari Pancasila",
+      "B": "Peraturan daerah berlaku melebihi konstitusi",
+      "C": "Pancasila hanya dibaca saat upacara",
+      "D": "UUD boleh menyimpangi nilai kemanusiaan"
+    },
+    "correctAnswer": "A",
+    "explanation": "Hubungan material bermakna seluruh isi pasal UUD 1945 dan aturan hukum di bawahnya harus bersumber dan dijiwai oleh nilai-nilai Pancasila."
+  },
+  {
+    "id": 273,
+    "subjectId": "pkn",
+    "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
+    "topic": "Pokok Pikiran Pembukaan UUD 1945",
+    "difficulty": "Sedang",
+    "text": "Dalam Musyawarah Perencanaan Pembangunan Daerah di Kabupaten Sidoarjo, aspirasi masyarakat disepakati lewat perwakilan rakyat dan hikmat kebijaksanaan. Hal ini selaras dengan Pokok Pikiran Ketiga Pembukaan UUD 1945, yakni pokok pikiran ....",
+    "options": {
+      "A": "Persatuan seluruh wilayah negara Indonesia",
+      "B": "Keadilan sosial bagi seluruh rakyat",
+      "C": "Ketuhanan menurut dasar kemanusiaan luhur",
+      "D": "Kedaulatan rakyat berdasar kerakyatan musyawarah"
+    },
+    "correctAnswer": "D",
+    "explanation": "Pokok Pikiran Ketiga Pembukaan UUD 1945 menegaskan negara yang berkedaulatan rakyat berdasar atas kerakyatan dan permusyawaratan/perwakilan (penjelmaan Sila ke-4)."
+  },
+  {
+    "id": 274,
+    "subjectId": "pkn",
+    "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
+    "topic": "Sifat Tetap Pembukaan UUD 1945",
+    "difficulty": "Sedang",
+    "text": "Walaupun pasal-pasal UUD NRI Tahun 1945 telah mengalami empat kali amendemen oleh MPR, bagian Pembukaan UUD NRI Tahun 1945 tetap tidak boleh diubah oleh siapa pun karena mengubah Pembukaan berarti ....",
+    "options": {
+      "A": "Mempermudah proses pembuatan aturan daerah",
+      "B": "Membubarkan negara hasil Proklamasi 1945",
+      "C": "Mempercepat masa jabatan anggota dewan",
+      "D": "Mengurangi jumlah pasal batang tubuh"
+    },
+    "correctAnswer": "B",
+    "explanation": "Pembukaan UUD 1945 memuat dasar negara Pancasila dan tujuan bernegara; mengubahnya berarti membubarkan NKRI hasil Proklamasi 17 Agustus 1945."
+  },
+  {
+    "id": 275,
+    "subjectId": "pkn",
+    "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
+    "topic": "Empat Pilar Kebangsaan Indonesia",
+    "difficulty": "HOTS",
+    "text": "Siswa kelas IX merangkum keterkaitan empat pilar utama ketatanegaraan Indonesia dalam bentuk tabel analisis berikut. Pernyataan pada baris tabel yang menunjukkan peran tepat dari keempat pilar tersebut terdapat pada nomor ....",
+    "table": {
+      "title": "Pemetaan Empat Pilar Kebangsaan Indonesia",
+      "headers": [
+        "No.",
+        "Pilar Kebangsaan",
+        "Fungsi Utama dalam Negara"
+      ],
+      "rows": [
+        [
+          "1",
+          "Pancasila",
+          "Hukum tertulis tertinggi pengatur lembaga negara"
+        ],
+        [
+          "2",
+          "UUD NRI 1945",
+          "Semboyan pemersatu keberagaman antarsuku"
+        ],
+        [
+          "3",
+          "NKRI",
+          "Ideologi dan pandangan hidup pribadi"
+        ],
+        [
+          "4",
+          "Bhinneka Tunggal Ika",
+          "Perekat persatuan dalam keberagaman bangsa"
+        ]
+      ]
+    },
+    "options": {
+      "A": "Nomor 1 fungsi Pancasila tertulis",
+      "B": "Nomor 2 fungsi konstitusi keberagaman",
+      "C": "Nomor 3 fungsi wadah ideologi",
+      "D": "Nomor 4 fungsi perekat keberagaman"
+    },
+    "correctAnswer": "D",
+    "explanation": "Pancasila adalah dasar negara/sumber nilai, UUD 1945 adalah konstitusi hukum tertulis tertinggi, NKRI adalah wadah bentuk negara, dan Bhinneka Tunggal Ika adalah perekat sosial persatuan dalam keberagaman."
+  },
+  {
+    "id": 276,
+    "subjectId": "pkn",
+    "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
+    "topic": "Makna Semboyan Bhinneka Tunggal Ika",
+    "difficulty": "Mudah",
+    "text": "Semboyan Bhinneka Tunggal Ika yang tertera pada pita cengkeraman burung Garuda Pancasila berasal dari Kitab Sutasoma karya Mpu Tantular pada masa Majapahit yang mengandung arti penting bagi bangsa kita, yaitu ....",
+    "options": {
+      "A": "Berbeda-beda tetapi tetap satu jua",
+      "B": "Bersatu hanya dalam satu adat",
+      "C": "Menyeragamkan semua logat bahasa lokal",
+      "D": "Mengutamakan budaya daerah tertentu saja"
+    },
+    "correctAnswer": "A",
+    "explanation": "Bhinneka Tunggal Ika berarti berbeda-beda (suku, agama, ras, budaya) namun tetap satu kesatuan bangsa Indonesia."
+  },
+  {
+    "id": 277,
+    "subjectId": "pkn",
+    "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
+    "topic": "Ketentuan Bentuk Negara NKRI",
+    "difficulty": "Sedang",
+    "text": "Komitmen bangsa Indonesia mempertahankan bentuk Negara Kesatuan Republik Indonesia bersifat final dan mengikat secara konstitusional, sebagaimana ditegaskan khusus di dalam batang tubuh UUD NRI Tahun 1945 pada ....",
+    "options": {
+      "A": "Pasal 23 ayat (1) anggaran",
+      "B": "Pasal 37 ayat (5) UUD",
+      "C": "Pasal 32 ayat (1) budaya",
+      "D": "Pasal 33 ayat (3) bumi"
+    },
+    "correctAnswer": "B",
+    "explanation": "Pasal 37 ayat (5) UUD NRI 1945 menegaskan bahwa khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan."
+  },
+  {
+    "id": 278,
+    "subjectId": "pkn",
+    "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
+    "topic": "Penerapan Persatuan di Lingkungan Sekolah",
+    "difficulty": "HOTS",
+    "text": "Saat kerja kelompok di kelas IX, dua siswa mengejek logat bicara seorang siswa pindahan dari luar Pulau Jawa sehingga memicu perdebatan. Sikap paling tepat sesuai semangat Bhinneka Tunggal Ika dan Sila Ketiga adalah ....",
+    "options": {
+      "A": "Menegur lembut dan menghargai perbedaan",
+      "B": "Membiarkan ejekan agar menjadi hiburan",
+      "C": "Meminta siswa pindahan mengganti kelompok",
+      "D": "Membalas ejekan dengan lelucon daerah"
+    },
+    "correctAnswer": "A",
+    "explanation": "Menegur secara santun dan mengajak saling menghargai logat daerah merupakan cerminan nyata Sila ke-3 dan Bhinneka Tunggal Ika."
+  },
+  {
+    "id": 279,
+    "subjectId": "pkn",
+    "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
+    "topic": "Penerapan Pokok Pikiran Kemanusiaan & Ketuhanan",
+    "difficulty": "Sedang",
+    "text": "Negara menjamin kemerdekaan tiap-tiap penduduk memeluk agamanya serta mendidik warga negara memiliki budi pekerti kemanusiaan yang luhur. Ketentuan tersebut merupakan perwujudan Pokok Pikiran Keempat Pembukaan UUD 1945 yang menjiwai ....",
+    "options": {
+      "A": "Sila ketiga dan sila kelima",
+      "B": "Sila kedua dan sila keempat",
+      "C": "Sila ketiga dan sila keempat",
+      "D": "Sila pertama dan sila kedua"
+    },
+    "correctAnswer": "D",
+    "explanation": "Pokok Pikiran Keempat berbunyi negara berdasarkan Ketuhanan Yang Maha Esa menurut dasar kemanusiaan yang adil dan beradab (Sila ke-1 dan Sila ke-2)."
+  },
+  {
+    "id": 280,
+    "subjectId": "pkn",
+    "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
+    "topic": "Integrasi Nilai Pancasila di Masyarakat",
+    "difficulty": "HOTS",
+    "text": "Perhatikan tabel hubungan nilai sila Pancasila dengan implementasinya di tingkat kabupaten dan sekolah berikut. Pasangan antara pokok pikiran, nilai sila Pancasila, dan contoh nyata di lingkungan siswa yang paling tepat adalah baris ....",
+    "table": {
+      "title": "Implementasi Nilai Pancasila dan Pokok Pikiran UUD 1945",
+      "headers": [
+        "Baris",
+        "Pokok Pikiran / Sila",
+        "Contoh Sikap Nyata Siswa"
+      ],
+      "rows": [
+        [
+          "Baris A",
+          "Persatuan (Sila ke-3)",
+          "Mengikuti kerja bakti lintas kelas tanpa membedakan teman"
+        ],
+        [
+          "Baris B",
+          "Keadilan Sosial (Sila ke-5)",
+          "Memilih ketua OSIS secara rahasia saja tanpa musyawarah"
+        ],
+        [
+          "Baris C",
+          "Kedaulatan Rakyat (Sila ke-4)",
+          "Menolak hasil rapat kelas karena berbeda dengan usulan sendiri"
+        ],
+        [
+          "Baris D",
+          "Ketuhanan (Sila ke-1)",
+          "Memaksa teman seagama lain ikut kegiatan doa kelompok kita"
+        ]
+      ]
+    },
+    "options": {
+      "A": "Baris B nilai keadilan sosial",
+      "B": "Baris C nilai kedaulatan rakyat",
+      "C": "Baris A nilai persatuan bangsa",
+      "D": "Baris D nilai toleransi agama"
+    },
+    "correctAnswer": "C",
+    "explanation": "Mengikuti kerja bakti tanpa membeda-bedakan latar belakang adalah wujud persatuan (Sila ke-3). Baris B keliru contohnya, Baris C menentang mufakat, dan Baris D melanggar kebebasan beragama."
+  },
+  {
+    "id": 281,
+    "subjectId": "pkn",
+    "bab": "Bab 2 · Hak dan Kewajiban Warga Negara",
+    "topic": "Keseimbangan Hak dan Kewajiban",
+    "difficulty": "Mudah",
+    "text": "Setiap warga negara memiliki hak dan kewajiban yang diatur dalam undang-undang agar kehidupan bermasyarakat berjalan tertib. Prinsip utama dalam melaksanakan hak dan kewajiban warga negara yang baik adalah ....",
+    "options": {
+      "A": "Menuntut hak pribadi tanpa kewajiban",
+      "B": "Menjalankan kewajiban dan hak seimbang",
+      "C": "Mendahulukan kepentingan kelompok atas negara",
+      "D": "Menunda kewajiban sampai hak terpenuhi"
+    },
+    "correctAnswer": "B",
+    "explanation": "Hak dan kewajiban bersifat timbal balik sehingga wajib dilaksanakan secara selaras dan seimbang tanpa mengabaikan hak orang lain."
+  },
+  {
+    "id": 282,
+    "subjectId": "pkn",
+    "bab": "Bab 2 · Hak dan Kewajiban Warga Negara",
+    "topic": "Persamaan Kedudukan dalam Hukum",
+    "difficulty": "Mudah",
+    "text": "Setiap warga negara memiliki kedudukan yang sama di hadapan hukum tanpa memandang jabatan atau status ekonomi, serta wajib menaati aturan lalu lintas di jalan raya. Prinsip ini ditegaskan dalam UUD 1945 ....",
+    "options": {
+      "A": "Pasal 27 ayat (1) hukum",
+      "B": "Pasal 27 ayat (2) kerja",
+      "C": "Pasal 29 ayat (2) ibadah",
+      "D": "Pasal 31 ayat (1) belajar"
+    },
+    "correctAnswer": "A",
+    "explanation": "Pasal 27 ayat (1) UUD NRI 1945 berbunyi segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum itu dengan tidak ada kecualinya."
+  },
+  {
+    "id": 283,
+    "subjectId": "pkn",
+    "bab": "Bab 2 · Hak dan Kewajiban Warga Negara",
+    "topic": "Hak Pekerjaan & Bela Negara",
+    "difficulty": "Sedang",
+    "text": "Pelajar kelas IX turut berpartisipasi mengharumkan nama daerah melalui lomba sains nasional serta disiplin menjaga keamanan lingkungan sekolah sebagai bentuk upaya pembelaan negara sesuai amanat konstitusi pada ....",
+    "options": {
+      "A": "Pasal 26 ayat (1) penduduk",
+      "B": "Pasal 28 ayat (1) kumpul",
+      "C": "Pasal 27 ayat (3) bela",
+      "D": "Pasal 34 ayat (1) sosial"
+    },
+    "correctAnswer": "C",
+    "explanation": "Pasal 27 ayat (3) UUD NRI 1945 menyatakan setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."
+  },
+  {
+    "id": 284,
+    "subjectId": "pkn",
+    "bab": "Bab 2 · Hak dan Kewajiban Warga Negara",
+    "topic": "Hak dan Kewajiban Pendidikan",
+    "difficulty": "Sedang",
+    "text": "Pemerintah Kabupaten Sidoarjo menyediakan fasilitas sekolah negeri dan program bantuan pendidikan bagi siswa agar seluruh anak dapat mengikuti pendidikan dasar dengan baik. Hal ini memenuhi kewajiban negara dalam UUD 1945 ....",
+    "options": {
+      "A": "Pasal 28B ayat (1) keluarga",
+      "B": "Pasal 30 ayat (2) pertahanan",
+      "C": "Pasal 33 ayat (1) koperasi",
+      "D": "Pasal 31 ayat (2) pendidikan"
+    },
+    "correctAnswer": "D",
+    "explanation": "Pasal 31 ayat (1) menjamin hak pendidikan, sedangkan Pasal 31 ayat (2) menegaskan setiap warga negara wajib mengikuti pendidikan dasar dan pemerintah wajib membiayainya."
+  },
+  {
+    "id": 285,
+    "subjectId": "pkn",
+    "bab": "Bab 2 · Hak dan Kewajiban Warga Negara",
+    "topic": "Pemetaan Pasal Hak & Kewajiban UUD 1945",
+    "difficulty": "HOTS",
+    "text": "Perhatikan tabel pasangan pasal UUD NRI Tahun 1945 dan contoh wujud pelaksanaannya oleh warga negara berikut. Pasangan pasal serta perwujudan hak atau kewajiban warga negara yang tepat terdapat pada baris ....",
+    "table": {
+      "title": "Pemetaan Pasal UUD NRI 1945 & Contoh Pelaksanaan",
+      "headers": [
+        "Kode",
+        "Pasal UUD NRI 1945",
+        "Contoh Wujud Pelaksanaan"
+      ],
+      "rows": [
+        [
+          "1",
+          "Pasal 23A",
+          "Warga taat membayar pajak daerah tepat waktu untuk pembangunan jalan"
+        ],
+        [
+          "2",
+          "Pasal 27 ayat (2)",
+          "Warga mengikuti pendidikan wajib belajar sembilan tahun"
+        ],
+        [
+          "3",
+          "Pasal 30 ayat (1)",
+          "Warga berhak memilih tempat tinggal di luar negeri secara bebas"
+        ],
+        [
+          "4",
+          "Pasal 28E ayat (1)",
+          "Warga wajib mengikuti wajib militer tanpa pengecualian"
+        ]
+      ]
+    },
+    "options": {
+      "A": "Kode 1 kewajiban membayar pajak",
+      "B": "Kode 2 kewajiban belajar dasar",
+      "C": "Kode 3 kebebasan pindah negara",
+      "D": "Kode 4 kewajiban bela militer"
+    },
+    "correctAnswer": "A",
+    "explanation": "Pasal 23A mengatur pajak dan pungutan bersifat memaksa untuk keperluan negara. Kode 2 seharusnya tentang pekerjaan/penghidupan layak, Kode 3 pertahanan keamanan, dan Kode 4 kebebasan memeluk agama."
+  },
+  {
+    "id": 286,
+    "subjectId": "pkn",
+    "bab": "Bab 2 · Hak dan Kewajiban Warga Negara",
+    "topic": "Harmonisasi Hak-Kewajiban di Sekolah",
+    "difficulty": "Mudah",
+    "text": "Sebagai pelajar SMP kelas IX, siswa berhak menerima penjelasan materi dari guru secara jelas serta menikmati lingkungan belajar yang nyaman. Kewajiban siswa yang seimbang dengan hak tersebut adalah ....",
+    "options": {
+      "A": "Membebankan jadwal piket kepada petugas",
+      "B": "Mematuhi tata tertib menjaga kebersihan",
+      "C": "Mengabaikan tugas proyek kelompok kelas",
+      "D": "Menggunakan ponsel saat ulangan harian"
+    },
+    "correctAnswer": "B",
+    "explanation": "Menjaga kebersihan kelas dan mematuhi tata tertib sekolah adalah kewajiban siswa agar hak mendapat lingkungan belajar yang nyaman terwujud bersama."
+  },
+  {
+    "id": 287,
+    "subjectId": "pkn",
+    "bab": "Bab 2 · Hak dan Kewajiban Warga Negara",
+    "topic": "Manfaat Ketaatan Membayar Pajak",
+    "difficulty": "Sedang",
+    "text": "Ketaatan warga negara dalam membayar pajak kendaraan bermotor serta pajak bumi dan bangunan merupakan kewajiban konstitusional yang manfaat nyatanya kembali kepada masyarakat dalam bentuk ....",
+    "options": {
+      "A": "Keuntungan pribadi pejabat pemungut pajak",
+      "B": "Penghapusan seluruh peraturan lalu lintas",
+      "C": "Pembangunan fasilitas kesehatan dan sekolah",
+      "D": "Pembagian hadiah barang elektronik warga"
+    },
+    "correctAnswer": "C",
+    "explanation": "Pajak merupakan sumber pendapatan negara untuk membiayai fasilitas publik seperti gedung sekolah, rumah sakit, jembatan, dan jalan raya."
+  },
+  {
+    "id": 288,
+    "subjectId": "pkn",
+    "bab": "Bab 2 · Hak dan Kewajiban Warga Negara",
+    "topic": "Studi Kasus Ketidakseimbangan Hak-Kewajiban",
+    "difficulty": "HOTS",
+    "text": "Sekelompok remaja menuntut pemerintah menyediakan taman kota dengan fasilitas Wi-Fi gratis, namun saat fasilitas tersebut tersedia mereka justru mencoret-coret bangku taman dan membuang sampah sembarangan. Tindakan remaja tersebut menunjukkan ....",
+    "options": {
+      "A": "Kepedulian menjaga ruang publik bersama",
+      "B": "Pelaksanaan bela negara bidang seni",
+      "C": "Pemenuhan hak asasi secara bertanggung jawab",
+      "D": "Ketidakseimbangan antara hak dan kewajiban"
+    },
+    "correctAnswer": "D",
+    "explanation": "Menikmati fasilitas publik adalah hak warga negara, sedangkan merawat dan menjaga kebersihannya adalah kewajiban. Merusak taman menunjukkan pengingkaran kewajiban."
+  },
+  {
+    "id": 289,
+    "subjectId": "pkn",
+    "bab": "Bab 2 · Hak dan Kewajiban Warga Negara",
+    "topic": "Pembatasan Hak Asasi oleh UU",
+    "difficulty": "Sedang",
+    "text": "Dalam menjalankan hak dan kebebasannya, setiap warga negara wajib menghormati hak asasi orang lain serta tunduk pada pembatasan yang ditetapkan undang-undang demi ketertiban umum. Ketentuan ini tercantum dalam UUD 1945 ....",
+    "options": {
+      "A": "Pasal 28J ayat (1) dan (2)",
+      "B": "Pasal 28A ayat (1) hidup",
+      "C": "Pasal 28C ayat (2) maju",
+      "D": "Pasal 28G ayat (1) diri"
+    },
+    "correctAnswer": "A",
+    "explanation": "Pasal 28J ayat (1) mewajibkan penghormatan HAM orang lain, dan ayat (2) mengatur pembatasan undang-undang demi moral, agama, keamanan, dan ketertiban umum."
+  },
+  {
+    "id": 290,
+    "subjectId": "pkn",
+    "bab": "Bab 2 · Hak dan Kewajiban Warga Negara",
+    "topic": "Solusi Kasus Pengingkaran Kewajiban",
+    "difficulty": "HOTS",
+    "text": "Data pengamatan lingkungan warga Sidoarjo mencatat berbagai kasus pengingkaran kewajiban yang berujung pada terganggunya hak masyarakat lain seperti pada tabel berikut. Solusi pencegahan yang paling adil dan berkesinambungan untuk kasus nomor 2 adalah ....",
+    "table": {
+      "title": "Matriks Kasus Pengingkaran Kewajiban & Dampaknya",
+      "headers": [
+        "No.",
+        "Bentuk Pengingkaran Kewajiban",
+        "Hak Warga yang Terganggu"
+      ],
+      "rows": [
+        [
+          "1",
+          "Mengendarai motor melawan arus jalan",
+          "Hak keselamatan pengguna jalan lain"
+        ],
+        [
+          "2",
+          "Membuang limbah plastik ke saluran sungai",
+          "Hak warga atas lingkungan bersih & bebas banjir"
+        ],
+        [
+          "3",
+          "Menghindari kewajiban pajak usaha besar",
+          "Hak warga atas fasilitas layanan publik"
+        ]
+      ]
+    },
+    "options": {
+      "A": "Menutup saluran irigasi sungai warga",
+      "B": "Edukasi bank sampah serta sanksi",
+      "C": "Menyalahkan petugas kebersihan tingkat desa",
+      "D": "Membiarkan limbah hanyut menuju laut"
+    },
+    "correctAnswer": "B",
+    "explanation": "Penanganan tepat terhadap pembuangan sampah ke sungai menggabungkan edukasi pemilahan/bank sampah dan penegakan sanksi peraturan daerah agar menimbulkan efek jera."
+  },
+  {
+    "id": 291,
+    "subjectId": "pkn",
+    "bab": "Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi",
+    "topic": "Landasan Konstitusi Kemerdekaan Berpendapat",
+    "difficulty": "Mudah",
+    "text": "Setiap warga negara Indonesia memiliki kebebasan untuk berserikat, berkumpul, dan mengeluarkan pendapat secara lisan maupun tulisan. Jaminan konstitusional utama kemerdekaan berpendapat tersebut tercantum di dalam UUD 1945 ....",
+    "options": {
+      "A": "Pasal 28E ayat (3) UUD",
+      "B": "Pasal 29 ayat (1) negara",
+      "C": "Pasal 34 ayat (2) jaminan",
+      "D": "Pasal 36A lambang negara"
+    },
+    "correctAnswer": "A",
+    "explanation": "Pasal 28E ayat (3) UUD NRI 1945 secara tegas menyatakan bahwa setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat."
+  },
+  {
+    "id": 292,
+    "subjectId": "pkn",
+    "bab": "Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi",
+    "topic": "UU No. 9 Tahun 1998",
+    "difficulty": "Mudah",
+    "text": "Tata cara, hak, kewajiban, serta bentuk-bentuk penyampaian pendapat di muka umum seperti unjuk rasa, pawai, rapat umum, dan mimbar bebas di Indonesia diatur secara khusus dalam peraturan perundang-undangan, yaitu ....",
+    "options": {
+      "A": "Undang-Undang Nomor 20 Tahun 2003",
+      "B": "Undang-Undang Nomor 22 Tahun 2009",
+      "C": "Undang-Undang Nomor 9 Tahun 1998",
+      "D": "Undang-Undang Nomor 32 Tahun 2009"
+    },
+    "correctAnswer": "C",
+    "explanation": "UU Nomor 9 Tahun 1998 mengatur tentang Kemerdekaan Menyampaikan Pendapat di Muka Umum beserta asas, tujuan, bentuk, dan tata caranya."
+  },
+  {
+    "id": 293,
+    "subjectId": "pkn",
+    "bab": "Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi",
+    "topic": "Asas UU Kemerdekaan Berpendapat",
+    "difficulty": "Sedang",
+    "text": "Berdasarkan UU Nomor 9 Tahun 1998, warga negara yang menyampaikan aspirasi di muka umum harus mematuhi lima asas utama. Asas yang menekankan pentingnya kesesuaian antara alasan penyampaian aspirasi dan cara melakukannya adalah asas ....",
+    "options": {
+      "A": "Keseimbangan hak dengan kewajiban bersama",
+      "B": "Musyawarah dan mufakat seluruh warga",
+      "C": "Kepastian hukum serta keadilan sosial",
+      "D": "Proporsionalitas dalam menyampaikan pendapat"
+    },
+    "correctAnswer": "D",
+    "explanation": "Lima asas UU No. 9 Tahun 1998: keseimbangan hak-kewajiban, musyawarah-mufakat, kepastian hukum-keadilan, proporsionalitas (kesesuaian cara dan tujuan tanpa berlebihan), serta manfaat."
+  },
+  {
+    "id": 294,
+    "subjectId": "pkn",
+    "bab": "Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi",
+    "topic": "Prosedur Pemberitahuan Unjuk Rasa",
+    "difficulty": "Sedang",
+    "text": "Sebelum melaksanakan kegiatan unjuk rasa atau pawai secara tertib di tempat terbuka, penanggung jawab kegiatan wajib menyampaikan surat pemberitahuan tertulis kepada pihak Kepolisian (Polri) selambat-lambatnya dalam jangka waktu ....",
+    "options": {
+      "A": "1 x 24 jam sebelumnya",
+      "B": "3 x 24 jam sebelumnya",
+      "C": "7 x 24 jam sebelumnya",
+      "D": "14 x 24 jam sebelumnya"
+    },
+    "correctAnswer": "B",
+    "explanation": "Pasal 10 ayat (3) UU No. 9 Tahun 1998 mensyaratkan pemberitahuan tertulis disampaikan selambat-lambatnya 3 x 24 jam sebelum kegiatan dimulai agar polisi dapat memberi pengamanan."
+  },
+  {
+    "id": 295,
+    "subjectId": "pkn",
+    "bab": "Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi",
+    "topic": "Payung Hukum Era Keterbukaan Informasi",
+    "difficulty": "HOTS",
+    "text": "Perhatikan tabel perbandingan tiga regulasi penting terkait penyampaian pendapat dan informasi publik berikut. Berdasarkan tabel tersebut, kombinasi regulasi yang paling relevan ketika seorang warga ingin meminta rincian penggunaan anggaran desa secara transparan adalah ....",
+    "table": {
+      "title": "Regulasi Kebebasan Berpendapat & Keterbukaan Informasi",
+      "headers": [
+        "Regulasi Hukum",
+        "Fokus Pengaturan Utama",
+        "Contoh Penerapan Warga"
+      ],
+      "rows": [
+        [
+          "UU No. 9 Tahun 1998",
+          "Pendapat di muka umum (fisik/lapangan)",
+          "Audiensi, rapat umum, dan unjuk rasa damai"
+        ],
+        [
+          "UU No. 14 Tahun 2008",
+          "Keterbukaan Informasi Publik (KIP)",
+          "Mengajukan permohonan data anggaran ke PPID"
+        ],
+        [
+          "Pasal 28F UUD 1945",
+          "Hak berkomunikasi dan memperoleh informasi",
+          "Mengakses berita serta layanan data resmi"
+        ]
+      ]
+    },
+    "options": {
+      "A": "UU Nomor 9 Tahun 1998",
+      "B": "Pasal 29 tentang ibadah",
+      "C": "UU KIP Nomor 14 Tahun 2008",
+      "D": "Aturan lalu lintas jalan raya"
+    },
+    "correctAnswer": "C",
+    "explanation": "UU Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik (KIP) menjamin hak warga negara memperoleh informasi terbuka dari badan publik melalui Pejabat Pengelola Informasi dan Dokumentasi (PPID)."
+  },
+  {
+    "id": 296,
+    "subjectId": "pkn",
+    "bab": "Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi",
+    "topic": "Pemilihan Kanal Aspirasi Resmi",
+    "difficulty": "HOTS",
+    "text": "Seorang warga Kabupaten Sidoarjo menemukan jalan berlubang di depan sekolah yang membahayakan siswa dan ingin melaporkannya agar segera diperbaiki pemerintah daerah secara resmi. Merujuk tabel kanal berikut, saluran pengaduan terintegrasi nasional yang paling tepat adalah ....",
+    "table": {
+      "title": "Kanal Resmi Penyampaian Aspirasi & Pengaduan Publik",
+      "headers": [
+        "Nama Kanal",
+        "Pengelola Resmi",
+        "Kegunaan Utama"
+      ],
+      "rows": [
+        [
+          "SP4N-LAPOR!",
+          "Pemerintah Pusat & Pemda Terintegrasi",
+          "Pengaduan layanan publik & infrastruktur daerah"
+        ],
+        [
+          "PPID Instansi",
+          "Pejabat Informasi Publik Sekolah/Dinas",
+          "Permohonan salinan dokumen & informasi publik"
+        ],
+        [
+          "Forum OSIS / MPK",
+          "Organisasi Kesiswaan Sekolah",
+          "Penyaluran ide kegiatan dan tata tertib siswa"
+        ]
+      ]
+    },
+    "options": {
+      "A": "Aplikasi resmi layanan SP4N-LAPOR!",
+      "B": "Komentar anonim pada akun hiburan",
+      "C": "Grup jual beli barang bekas",
+      "D": "Forum diskusi tugas kelompok kelas"
+    },
+    "correctAnswer": "A",
+    "explanation": "SP4N-LAPOR! (lapor.go.id) adalah Sistem Pengelolaan Pengaduan Pelayanan Publik Nasional resmi yang diteruskan langsung kepada instansi pemerintah daerah terkait."
+  },
+  {
+    "id": 297,
+    "subjectId": "pkn",
+    "bab": "Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi",
+    "topic": "Informasi Publik yang Dikecualikan",
+    "difficulty": "Sedang",
+    "text": "Meskipun UU Nomor 14 Tahun 2008 menjamin keterbukaan informasi publik, tidak semua data boleh disebarkan ke masyarakat luas. Contoh informasi yang wajib dirahasiakan (dikecualikan) demi melindungi warga dan negara adalah ....",
+    "options": {
+      "A": "Jadwal layanan puskesmas kecamatan setempat",
+      "B": "Daftar nama pemenang lomba kebersihan",
+      "C": "Data pribadi dan rahasia pertahanan",
+      "D": "Laporan tahunan kegiatan perpustakaan sekolah"
+    },
+    "correctAnswer": "C",
+    "explanation": "Menurut Pasal 17 UU KIP, informasi mengenai pertahanan keamanan negara, rahasia pribadi/rekam medis, dan hak kekayaan intelektual termasuk informasi yang dikecualikan."
+  },
+  {
+    "id": 298,
+    "subjectId": "pkn",
+    "bab": "Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi",
+    "topic": "Etika Kritik di Media Sosial",
+    "difficulty": "HOTS",
+    "text": "Seorang pelajar ingin mengkritik jadwal keterlambatan bus sekolah melalui akun media sosial resmi milik dinas terkait. Bentuk penyampaian kritik digital yang beretika dan efektif sesuai kaidah berpendapat adalah ....",
+    "options": {
+      "A": "Menuliskan cacian kasar tanpa fakta",
+      "B": "Menyampaikan data jam beserta usulan",
+      "C": "Menyebarkan foto pribadi sopir bus",
+      "D": "Membuat akun palsu untuk provokasi"
+    },
+    "correctAnswer": "B",
+    "explanation": "Kritik yang baik dan bertanggung jawab harus disertai data nyata, bahasa santun, serta solusi perbaikan, bukan cacian atau penyebaran data pribadi (doxing)."
+  },
+  {
+    "id": 299,
+    "subjectId": "pkn",
+    "bab": "Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi",
+    "topic": "Nilai Pancasila dalam Diskusi Digital",
+    "difficulty": "Sedang",
+    "text": "Ketika muncul perbedaan pendapat tajam di kolom komentar diskusi kelas daring mengenai pemilihan tema pentas seni, sikap siswa yang mencerminkan penerapan nilai Sila Keempat Pancasila adalah ....",
+    "options": {
+      "A": "Mengajak musyawarah mencari mufakat bersama",
+      "B": "Memblokir teman yang berbeda pendapat",
+      "C": "Memaksakan usulan sendiri secara sepihak",
+      "D": "Menghapus komentar teman tanpa izin"
+    },
+    "correctAnswer": "A",
+    "explanation": "Sila Keempat menuntun warga negara mengutamakan musyawarah dengan kepala dingin dan menghormati pendapat orang lain demi mufakat bersama."
+  },
+  {
+    "id": 300,
+    "subjectId": "pkn",
+    "bab": "Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi",
+    "topic": "Pencegahan Hoaks & Doxing Digital",
+    "difficulty": "HOTS",
+    "text": "Kebebasan berpendapat pada era keterbukaan informasi bukan berarti bebas melakukan ujaran kebencian, menyebar hoaks, atau membocorkan alamat rumah seseorang tanpa izin (doxing). Langkah awal terbaik sebelum membagikan berita viral di grup keluarga adalah ....",
+    "options": {
+      "A": "Langsung meneruskan ke seluruh grup",
+      "B": "Mengubah judul berita agar ramai",
+      "C": "Menambahkan komentar yang memancing emosi",
+      "D": "Memeriksa kebenaran sumber berita resmi"
+    },
+    "correctAnswer": "D",
+    "explanation": "Prinsip saring sebelum sharing mewajibkan verifikasi kebenaran berita melalui media tepercaya atau kanal resmi pemerintah agar tidak ikut menyebarkan hoaks yang merugikan publik."
   }
 ];

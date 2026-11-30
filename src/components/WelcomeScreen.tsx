@@ -306,18 +306,18 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           />
         </div>
 
-        {/* 8 Subjects Grid — Clicking any card opens Honesty & Readiness Modal */}
+        {/* 10 Subjects Grid — Clicking any card opens Honesty & Readiness Modal */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span className="font-pixel text-xs text-[#374151]">
-              Klik Mata Pelajaran untuk Mulai Mengerjakan (8 Mapel Kelas 9)
+              Klik Mata Pelajaran untuk Mulai Mengerjakan (10 Mapel Kelas 9)
             </span>
             <span className="text-xs text-gray-600">
               Nilai otomatis tersimpan ke folder Drive guru per mapel
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {(Object.keys(SUBJECTS) as SubjectId[]).map(subId => {
               const info = SUBJECTS[subId];
               const isSelected = selectedSubject === subId;

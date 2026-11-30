@@ -6,7 +6,9 @@ export type SubjectId =
   | 'ips'
   | 'pai'
   | 'pjok'
-  | 'prakarya';
+  | 'prakarya'
+  | 'matematika'
+  | 'pkn';
 
 export interface QuestionTable {
   title?: string;

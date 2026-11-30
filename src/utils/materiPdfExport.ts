@@ -11,7 +11,9 @@ const SUBJECT_ORDER: SubjectId[] = [
   'ips',
   'pai',
   'pjok',
-  'prakarya'
+  'prakarya',
+  'matematika',
+  'pkn'
 ];
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -39,6 +41,13 @@ function sanitizePdfText(raw: string): string {
     .replace(/•|▪|·/g, '-')
     .replace(/≥/g, '>=')
     .replace(/≤/g, '<=')
+    .replace(/≠/g, '!=')
+    .replace(/π/g, 'pi')
+    .replace(/√/g, 'akar ')
+    .replace(/θ/g, 'theta')
+    .replace(/²/g, '^2')
+    .replace(/³/g, '^3')
+    .replace(/¹/g, '^1')
     .replace(/★|☆/g, '*')
     .replace(/[“”]/g, '"')
     .replace(/[‘’]/g, "'")
