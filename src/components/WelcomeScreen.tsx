@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { SubjectId, ExamMode, StudentSession } from '../types';
 import { SUBJECTS } from '../data/questions';
 import { soundEngine } from '../utils/sound';
+import { downloadAllMateriPdf } from '../utils/materiPdfExport';
 import {
   Play,
   BookOpen,
@@ -14,7 +15,8 @@ import {
   Award,
   RotateCcw,
   AlertTriangle,
-  X
+  X,
+  Printer
 } from 'lucide-react';
 
 const STUDENT_NAME_STORAGE_KEY = 'maupintar_student_name_v1';
@@ -62,6 +64,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   const [pledge3, setPledge3] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [modalError, setModalError] = useState('');
+  const [printingPdf, setPrintingPdf] = useState(false);
 
   const nameInputRef = useRef<HTMLInputElement>(null);
 
@@ -248,17 +251,33 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              soundEngine.playClick();
-              onOpenMateri(selectedSubject);
-            }}
-            className="mc-btn-oak px-4 py-2 font-pixel text-xs flex items-center gap-2 self-start sm:self-auto"
-          >
-            <BookOpen className="w-4 h-4" />
-            <span>Materi Inti {SUBJECTS[selectedSubject].shortName}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <button
+              type="button"
+              disabled={printingPdf}
+              onClick={() => {
+                soundEngine.playXpOrb();
+                setPrintingPdf(true);
+                void downloadAllMateriPdf().finally(() => setPrintingPdf(false));
+              }}
+              className="mc-btn-diamond px-3.5 py-2 font-pixel text-xs flex items-center gap-2 disabled:opacity-60"
+            >
+              <Printer className="w-4 h-4" />
+              <span>{printingPdf ? 'Menyiapkan PDF...' : 'Print Out Materi (PDF)'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                onOpenMateri(selectedSubject);
+              }}
+              className="mc-btn-oak px-4 py-2 font-pixel text-xs flex items-center gap-2"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Materi Inti {SUBJECTS[selectedSubject].shortName}</span>
+            </button>
+          </div>
         </div>
 
         {errorMsg && (

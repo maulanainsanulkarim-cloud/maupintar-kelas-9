@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { SubjectId } from '../types';
 import { SUBJECTS } from '../data/questions';
 import { soundEngine } from '../utils/sound';
+import { downloadAllMateriPdf } from '../utils/materiPdfExport';
 import {
   BookOpen,
   Volume2,
@@ -10,7 +11,8 @@ import {
   ExternalLink,
   Lightbulb,
   Calculator,
-  CheckCircle2
+  CheckCircle2,
+  Printer
 } from 'lucide-react';
 
 interface MateriViewProps {
@@ -28,6 +30,28 @@ export const MateriView: React.FC<MateriViewProps> = ({
 }) => {
   const subject = SUBJECTS[subjectId];
   const speechLang: 'id-ID' | 'en-US' = subjectId === 'english' ? 'en-US' : 'id-ID';
+  const [printingPdf, setPrintingPdf] = useState(false);
+  const [printStatus, setPrintStatus] = useState('');
+
+  const handleDownloadAllMateriPdf = async () => {
+    if (printingPdf) return;
+    soundEngine.unlockAudio();
+    soundEngine.playXpOrb();
+    setPrintingPdf(true);
+    setPrintStatus('Menyiapkan 1 file PDF seluruh 8 mapel (maks. 2 halaman/mapel)...');
+    try {
+      const res = await downloadAllMateriPdf();
+      if (res.ok) {
+        setPrintStatus(
+          `File "${res.filename}" (${res.totalPages} halaman, maks. ${res.maxPagesPerSubject} hal/mapel) berhasil terunduh!`
+        );
+      } else {
+        setPrintStatus('Gagal membuat file PDF. Silakan coba kembali.');
+      }
+    } finally {
+      setPrintingPdf(false);
+    }
+  };
 
   const handleReadSection = (index: number) => {
     const sec = subject.materiSections[index];
@@ -79,6 +103,16 @@ export const MateriView: React.FC<MateriViewProps> = ({
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
+            disabled={printingPdf}
+            onClick={() => void handleDownloadAllMateriPdf()}
+            className="mc-btn-diamond px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2 disabled:opacity-60"
+          >
+            <Printer className="w-4 h-4" />
+            <span>{printingPdf ? 'Menyiapkan PDF...' : 'Print Out Semua Materi (PDF)'}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handleReadAllMateri}
             className="mc-btn-oak px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2"
           >
@@ -100,6 +134,19 @@ export const MateriView: React.FC<MateriViewProps> = ({
           </button>
         </div>
       </div>
+
+      {printStatus && (
+        <div className="bg-[#eff6ff] border-2 border-[#1d4ed8] text-[#1e3a8a] px-4 py-2.5 text-xs font-bold flex items-center justify-between gap-3">
+          <span>{printStatus}</span>
+          <button
+            type="button"
+            onClick={() => setPrintStatus('')}
+            className="underline text-[11px]"
+          >
+            Tutup
+          </button>
+        </div>
+      )}
 
       {/* Subject Switcher Tabs */}
       <div className="mc-panel-dark p-3">

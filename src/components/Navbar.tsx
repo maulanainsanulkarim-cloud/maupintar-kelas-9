@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, VolumeX, Play, Square, Settings, BookOpen, Home, Mic, Gauge } from 'lucide-react';
+import { Volume2, VolumeX, Play, Square, Settings, BookOpen, Home, Mic, Gauge, Printer } from 'lucide-react';
 import { soundEngine } from '../utils/sound';
+import { downloadAllMateriPdf } from '../utils/materiPdfExport';
 import { SubjectId } from '../types';
 
 interface NavbarProps {
@@ -26,6 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [autoDubbing, setAutoDubbing] = useState(soundEngine.isAutoDubbing());
   const [speechRate, setSpeechRate] = useState(soundEngine.getSpeechRate());
   const [isSpeaking, setIsSpeaking] = useState(soundEngine.isSpeaking());
+  const [isPrintingPdf, setIsPrintingPdf] = useState(false);
 
   useEffect(() => {
     return soundEngine.subscribe(() => {
@@ -65,6 +67,18 @@ export const Navbar: React.FC<NavbarProps> = ({
     soundEngine.unlockAudio();
     soundEngine.playClick();
     soundEngine.stopSpeech();
+  };
+
+  const handlePrintAllMateri = async () => {
+    if (isPrintingPdf || isExamActive) return;
+    soundEngine.unlockAudio();
+    soundEngine.playXpOrb();
+    setIsPrintingPdf(true);
+    try {
+      await downloadAllMateriPdf();
+    } finally {
+      setIsPrintingPdf(false);
+    }
   };
 
   const isExamActive = currentView === 'exam';
@@ -119,6 +133,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <BookOpen className="w-4 h-4" />
               <span>Materi Inti Wajib Paham</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={isExamActive || isPrintingPdf}
+              onClick={() => void handlePrintAllMateri()}
+              title="Download 1 file PDF seluruh 8 mapel (maksimal 2 halaman per mapel)"
+              className="flex items-center gap-1.5 whitespace-nowrap shrink-0 pb-0.5 text-[#93c5fd] hover:text-white transition-colors disabled:opacity-40"
+            >
+              <Printer className="w-4 h-4" />
+              <span>{isPrintingPdf ? 'Membuat PDF...' : 'Print Out Materi (PDF)'}</span>
             </button>
 
             {currentSubjectName && (
