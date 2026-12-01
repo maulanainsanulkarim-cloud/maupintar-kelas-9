@@ -13,7 +13,9 @@ const SUBJECT_ORDER: SubjectId[] = [
   'pjok',
   'prakarya',
   'matematika',
-  'pkn'
+  'pkn',
+  'ipa',
+  'seni'
 ];
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -43,6 +45,9 @@ function sanitizePdfText(raw: string): string {
     .replace(/≤/g, '<=')
     .replace(/≠/g, '!=')
     .replace(/π/g, 'pi')
+    .replace(/ρ/g, 'rho')
+    .replace(/Δ/g, 'delta')
+    .replace(/μ/g, 'mikro')
     .replace(/√/g, 'akar ')
     .replace(/θ/g, 'theta')
     .replace(/²/g, '^2')
@@ -67,6 +72,9 @@ function sanitizePdfText(raw: string): string {
     .replace(/\(صلى\)/g, '(tanda Shad-Lam-Ya)')
     .replace(/\(قلى\)/g, '(tanda Qaf-Lam-Ya)')
     .replace(/\(ج\)/g, '(huruf Jim)')
+    .replace(/\(لا\)/g, '(huruf Lam-Alif)')
+    .replace(/\(∴ \.\.\. ∴\)/g, '(tanda titik tiga ganda)')
+    .replace(/\(∴\)/g, '(tanda titik tiga ganda)')
     .replace(/صلى \(shad-lam-ya\)/g, 'Shad-Lam-Ya')
     .replace(/قلى \(qaf-lam-ya\)/g, 'Qaf-Lam-Ya');
 

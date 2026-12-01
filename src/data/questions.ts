@@ -7,90 +7,89 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'B. Indonesia',
     blockColor: 'bg-[#3b8526]',
     accentHex: '#3b8526',
-    description: 'Bab 1 Demi Keluarga (Teks Deskripsi), Bab 2 Buku-Buku Berbicara (Teks Prosedur), Bab 3 Komunikasi Ujung Jari (Teks Rekon)',
+    description: 'Bab 1 Teks Deskripsi, Bab 2 Teks Prosedur & Esai, Bab 3 Teks Rekon & Netiket, serta Pengayaan Teks Eksplanasi & Diskusi',
     materiTitle: 'Materi Inti Wajib Paham: Bahasa Indonesia Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa Bahasa Indonesia SMP/MTs Kelas IX Edisi Revisi — Kemendikbudristek (SIBI) & Modul Pendamping MGMP Bahasa Indonesia',
+      title: 'Buku Siswa Bahasa Indonesia SMP/MTs Kelas IX Edisi Revisi — Kemendikdasmen (SIBI) & Modul MGMP Sidoarjo',
       url: 'https://buku.kemendikdasmen.go.id/katalog/bahasa-indonesia-untuk-smpmts-kelas-ix-edisi-revisi'
     },
     materiSections: [
       {
-        title: 'Bab 1 · Demi Keluarga (Teks Deskripsi, Sudut Pandang, Kohesi & Koherensi)',
-        summary: 'Menurut Kamus Besar Bahasa Indonesia (KBBI), deskripsi adalah pemaparan atau penggambaran dengan kata-kata secara jelas dan terperinci. Teks deskripsi menggambarkan suatu objek (benda, tempat, makhluk hidup, peristiwa, atau suasana keluarga) secara konkret dengan melibatkan pancaindra agar pembaca seolah-olah melihat, mendengar, dan merasakan langsung objek tersebut.',
+        title: 'Bab 1 · Demi Keluarga (Teks Deskripsi, Pancaindra, Kohesi-Koherensi, & EYD V)',
+        summary: 'Teks deskripsi menggambarkan suatu objek (tempat, keluarga, benda, atau peristiwa) secara jelas dan rinci dengan melibatkan pancaindra agar pembaca seolah melihat, mendengar, dan merasakan langsung. Menurut KBBI, deskripsi adalah pemaparan dengan kata-kata secara terperinci.',
         keyPoints: [
-          'Struktur Teks Deskripsi: (1) Identifikasi (gambaran umum), memuat pengenalan nama objek, lokasi, dan gambaran awal; (2) Deskripsi Bagian, merinci bagian-bagian objek atau tata letak ruangan secara mendetail; (3) Simpulan atau Kesan (opsional), berisi pesan dan kesan pribadi penulis.',
-          'Jenis Deskripsi & Ciri Kebahasaan: Deskripsi Spasial menggambarkan ruang dan tata letak benda di suatu tempat secara rinci; Deskripsi Objektif sesuai fakta nyata tanpa opini; Deskripsi Subjektif disertai perasaan penulis. Ciri bahasanya memakai kalimat perincian yang konkret, kata sifat, dan pancaindra.',
-          'Sudut Pandang & Jenis Keluarga: Teks "Yang Lebih Penting dari Aku" menggunakan sudut pandang orang pertama pelaku utama (memakai kata ganti "aku" atau "kami"). Keluarga inti terdiri atas ayah, ibu, dan anak; sedangkan keluarga besar mencakup kerabat lain seperti kakek dan nenek yang tinggal bersama.',
-          'Kohesi dan Koherensi Paragraf: Paragraf yang padu wajib memenuhi dua syarat. Kohesi adalah kepaduan bentuk bahasa antarunsur kalimat melalui repetisi (pengulangan kata kunci) dan pronomina (kata ganti seperti "mereka", "beliau"). Koherensi adalah kepaduan makna atau kelogisan ide; kalimat sumbang yang menyimpang dari gagasan utama akan merusak koherensi.',
-          'Kosakata Daerah & Menilai Infografik: Penyerapan kosakata daerah (seperti "sungkan" atau "guyub") berguna memperkaya pilihan kata dan menghidupkan nuansa lokal. Untuk menilai kualitas infografik, mulailah dengan memeriksa kesesuaian judul, kejelasan alur baca, dan keakuratan pesan visualnya.'
+          'Struktur & Jenis Deskripsi: (1) Identifikasi (gambaran umum nama/lokasi objek), (2) Deskripsi Bagian (rincian bagian ruang/objek), dan (3) Simpulan/Kesan (opsional). Deskripsi Spasial merinci tata letak ruang; Objektif sesuai fakta apa adanya; Subjektif memuat perasaan penulis.',
+          'Cerapan Pancaindra & Majas: Memakai kalimat perincian konkret yang merangsang indra penglihatan, pendengaran, penciuman, pengecapan, dan perabaan, serta majas (seperti personifikasi, metafora, dan asosiasi) untuk menghidupkan suasana.',
+          'Sudut Pandang & Keluarga: Teks "Yang Lebih Penting dari Aku" memakai sudut pandang orang pertama pelaku utama ("aku"). Keluarga inti = ayah, ibu, anak; keluarga besar = ditambah kerabat seperti kakek dan nenek.',
+          'Kohesi vs Koherensi & Kosakata Daerah: Kohesi = kepaduan bentuk antarkalimat lewat pengulangan kata (repetisi) dan kata ganti (pronomina: beliau, mereka). Koherensi = kepaduan makna/ide (rusak jika ada kalimat sumbang). Kosakata daerah (guyub, sungkan) memperkaya nuansa lokal.',
+          'EYD V (Kata Depan vs Imbuhan & Huruf Kapital): Kata depan "di" menunjukkan tempat dan ditulis TERPISAH (di rumah, di Sidoarjo), sedangkan imbuhan pasif "di-" ditulis SERANGKAI (ditulis, dibuka). Huruf kapital dipakai untuk awal kalimat, nama orang, geografi, dan kata sapaan langsung.'
         ],
         formulasOrRules: [
-          'Konjungsi Subordinatif Tujuan: Kata hubung "agar" dan "supaya" digunakan untuk menyatakan maksud atau hubungan tujuan.',
-          'Tanda Koma Konjungsi Antarkalimat (EYD V): Penghubung di awal kalimat seperti "Oleh karena itu,", "Namun,", dan "Dengan demikian," wajib diikuti tanda koma (,).'
+          'Konjungsi Tujuan: "agar", "supaya" | Koma Antarkalimat: "Oleh karena itu,", "Namun,", "Dengan demikian," wajib diikuti koma (,).',
+          'Kata Baku Wajib Ingat: apotek (bukan apotik), praktik (bukan praktek), nasihat (bukan nasehat), sistem (bukan sistim), analisis (bukan analisa).'
         ],
-        thinkingPattern: 'Membedakan Kohesi vs Koherensi: jika soal menanyakan ikatan kata seperti pengulangan kata (repetisi) atau kata ganti ("mereka"), jawabannya Kohesi (bentuk). Jika ada satu kalimat yang topiknya melenceng keluar jalur, berarti melanggar Koherensi (makna).',
+        thinkingPattern: 'Bedakan cepat: ikatan kata/kata ganti = Kohesi; nyambung secara makna tanpa kalimat melenceng = Koherensi. Untuk "di": diikuti tempat/arah (di sekolah) = pisah; diikuti kata kerja pasif (dikerjakan) = sambung.',
         sources: [
           {
             title: 'Buku Bahasa Indonesia Kelas IX Edisi Revisi — SIBI Kemendikdasmen',
             url: 'https://buku.kemendikdasmen.go.id/katalog/bahasa-indonesia-untuk-smpmts-kelas-ix-edisi-revisi'
           },
           {
-            title: 'Kompas Skola — Mengenal Teks Deskripsi: Pengertian, Struktur, & Ciri',
-            url: 'https://www.kompas.com/skola/read/2026/09/21/230000769/mengenal-teks-deskripsi-lengkap-dengan-pengertian-struktur-ciri-ciri-dan?page=all'
+            title: 'EYD V Kemendikdasmen — Pedoman Umum Ejaan Bahasa Indonesia',
+            url: 'https://ejaan.kemendikdasmen.go.id/'
           },
           {
-            title: 'EYD V Kemendikbud — Pedoman Umum Ejaan Bahasa Indonesia',
-            url: 'https://ejaan.kemdikbud.go.id'
+            title: 'Kompas Skola — Kaidah Ejaan Bahasa Indonesia & Penerapannya',
+            url: 'https://www.kompas.com/skola/read/2023/09/19/040000769/kaidah-ejaan-bahasa-indonesia-pengertian-fungsi-dan-penerapannya?page=all'
           }
         ]
       },
       {
         title: 'Bab 2 · Buku-Buku Berbicara (Teks Prosedur, Kata Serapan, Wawancara, & Esai)',
-        summary: 'Teks prosedur adalah teks yang menyajikan panduan atau langkah-langkah sistematis untuk membuat produk, melakukan kegiatan, atau mengoperasikan alat secara tepat. Bab ini juga melatih siswa mengubah kutipan cerpen menjadi teks prosedur (alih wahana), memahami proses kata serapan, melakukan wawancara terstruktur, dan menulis esai singkat.',
+        summary: 'Teks prosedur menyajikan langkah sistematis untuk membuat produk, melakukan kegiatan, atau mengoperasikan alat. Bab ini juga melatih alih wahana cerpen menjadi panduan praktis, penyerapan kosakata, wawancara ADiKSiMBa, serta penulisan esai dan infografik.',
         keyPoints: [
-          'Struktur & Kaidah Teks Prosedur: Terdiri atas Tujuan/Judul, Alat dan Bahan (daftar perlengkapan yang diperlukan), Langkah-Langkah Kerja secara berurutan, dan Penutup (opsional). Kaidah bahasanya memakai kalimat perintah/imperatif ("Catatlah..."), verba material (kata kerja tindakan), keterangan cara ("dengan rapi"), serta konjungsi urutan waktu (temporal) seperti "selanjutnya" atau "kemudian".',
-          'Alih Wahana Cerpen menjadi Teks Prosedur: Mengubah kutipan cerita pendek menjadi panduan praktis dilakukan dengan mengubah kalimat naratif menjadi kalimat perintah (imperatif) yang urut, jelas, dan logis.',
-          'Tahapan Wawancara Terstruktur: Meliputi tiga tahap: (1) Persiapan, yaitu menyusun daftar pertanyaan dengan rumus ADiKSiMBa (Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana) dan membuat janji temu; (2) Pelaksanaan tanya jawab; serta (3) Penyusunan Laporan, di mana bagian Hasil Wawancara memuat transkrip atau narasi lengkap jawaban narasumber.',
-          'Struktur Esai Singkat: Esai adalah karangan prosa yang membahas topik dari sudut pandang penulis. Bagian pendahuluan esai wajib memuat latar belakang masalah sekaligus tesis (gagasan utama atau pernyataan sikap penulis).'
+          'Struktur & Kaidah Teks Prosedur: Meliputi Tujuan/Judul, Alat dan Bahan, Langkah-Langkah berurutan, dan Penutup (opsional). Cirinya memakai kalimat perintah/imperatif ("Catatlah..."), kata kerja tindakan (verba material), keterangan cara, serta konjungsi urutan waktu (kemudian, selanjutnya).',
+          'Alih Wahana Cerpen & Menilai Infografik: Mengubah cerpen ke teks prosedur dilakukan dengan mengubah narasi tokoh menjadi kalimat perintah logis dan runtut. Kualitas infografik dinilai dari kesesuaian judul, keterbacaan alur, dan keakuratan data.',
+          'Wawancara & Esai: Tahap wawancara meliputi Persiapan (menyusun pertanyaan rumus ADiKSiMBa & janji temu), Pelaksanaan, dan Laporan (bagian Hasil memuat narasi/transkrip jawaban narasumber). Pendahuluan esai wajib memuat latar belakang dan tesis (pernyataan gagasan utama).'
         ],
         formulasOrRules: [
-          'Penyerapan Adopsi: Mengambil kata asing secara utuh tanpa mengubah ejaan/lafal, misalnya: museum, radio, internet, dan video.',
-          'Penyerapan Adaptasi: Menyesuaikan ejaan/pelafalan kata asing dengan kaidah bahasa Indonesia, misalnya: literacy -> literasi, organization -> organisasi.',
-          'Penyerapan Pungutan / Terjemahan Konsep: Mengalihkan makna istilah asing ke padanan kata Indonesia baru, misalnya: download -> unduh, upload -> unggah, online -> daring.'
+          'Penyerapan Adopsi (utuh): museum, radio, internet, video | Adaptasi (sesuai ejaan): literasi, organisasi, aktivitas.',
+          'Penyerapan Pungutan/Terjemahan Konsep: download -> unduh | upload -> unggah | online -> daring | offline -> luring.'
         ],
-        thinkingPattern: 'Cara cepat membedakan cara penyerapan kata: bentuk masih persis bahasa asing = Adopsi; ejaan disesuaikan lidah Indonesia = Adaptasi; berganti menjadi kata bahasa Indonesia baru (unduh, unggah, daring) = Pungutan / Terjemahan Konsep.',
+        thinkingPattern: 'Cara cepat kata serapan: ejaan persis bahasa asing = Adopsi; bunyi/tulisan disesuaikan = Adaptasi; berganti kata Indonesia baru (unduh, unggah, daring) = Pungutan/Terjemahan.',
         sources: [
           {
-            title: 'KBBI Daring Kemendikbudristek — Definisi Kosakata & Kata Serapan',
-            url: 'https://kbbi.kemdikbud.go.id'
+            title: 'KBBI Daring Kemendikdasmen — Kosakata Baku & Kata Serapan',
+            url: 'https://kbbi.kemendikdasmen.go.id/'
           },
           {
-            title: 'Buku Bahasa Indonesia Kelas IX Bab 2 — SIBI Kemendikdasmen',
-            url: 'https://buku.kemendikdasmen.go.id/katalog/bahasa-indonesia-untuk-smpmts-kelas-ix-edisi-revisi'
+            title: 'Ruangguru — Teks Prosedur: Pengertian, Struktur, & Kaidah Bahasa',
+            url: 'https://www.ruangguru.com/blog/teks-prosedur'
           }
         ]
       },
       {
-        title: 'Bab 3 · Komunikasi Ujung Jari (Teks Rekon, Fakta-Opini-Asumsi, & Etika Digital)',
-        summary: 'Teks rekon (cerita ulang) adalah teks yang menceritakan kembali peristiwa atau pengalaman yang telah terjadi di masa lampau secara kronologis. Bab 3 membedah perkembangan komunikasi internet, pemilahan fakta, opini, dan asumsi, serta etika menulis surat pembaca dan berkomunikasi di ruang digital.',
+        title: 'Bab 3 & Pengayaan · Teks Rekon, Fakta-Opini-Asumsi, Eksplanasi, & Etika Digital',
+        summary: 'Teks rekon menceritakan kembali peristiwa lampau secara kronologis, sedangkan pengayaan SAS kelas IX juga mencakup Teks Eksplanasi (menjelaskan proses sebab-akibat fenomena alam/sosial) dan Teks Diskusi (membandingkan argumen pro dan kontra secara objektif).',
         keyPoints: [
-          'Pengertian Internet (KBBI) & Jenis Teks Rekon: Menurut KBBI, internet adalah jaringan komunikasi elektronik yang menghubungkan jaringan komputer dan fasilitas komputer terorganisasi di seluruh dunia melalui telepon atau satelit. Teks Rekon Pribadi menceritakan pengalaman langsung penulis, sedangkan Teks Rekon Faktual (informasional) memaparkan peristiwa nyata/sejarah berdasarkan fakta (misalnya sejarah penemuan telepon tahun 1876).',
-          'Struktur & Ciri Kebahasaan Teks Rekon: Terdiri atas (1) Orientasi, pengenalan tokoh, waktu, dan tempat peristiwa; (2) Urutan Peristiwa secara kronologis dari awal hingga akhir; dan (3) Reorientasi, kesan penutup penulis yang bersifat opsional (boleh tidak dicantumkan). Teks rekon ditandai keterangan waktu lampau seperti "Pada tahun 1990-an".',
-          'Membedakan Fakta, Opini, dan Asumsi: Fakta adalah hal nyata yang dapat dibuktikan data atau sejarah; Opini adalah pendapat subjektif ("Menurut saya..."); Asumsi adalah dugaan sementara yang belum terbukti kebenarannya (ditandai kata "mungkin", "sepertinya", "diperkirakan").',
-          'Etika Digital (Netiket) & Surat Pembaca: Prinsip utama bermedia digital adalah "saring sebelum sharing", yakni memverifikasi kebenaran berita sebelum menyebarkannya agar bebas hoaks. Surat pembaca yang baik ditulis menggunakan bahasa Indonesia baku yang lugas, santun, berdasarkan fakta, dan mencantumkan identitas pengirim yang jelas.'
+          'Teks Rekon (Cerita Ulang): Terdiri atas Orientasi (tokoh, waktu, tempat), Urutan Peristiwa kronologis, dan Reorientasi (kesan penutup opsional). Rekon Pribadi berisi pengalaman penulis; Rekon Faktual berisi peristiwa nyata/sejarah (misal penemuan telepon 1876). Penandanya memakai keterangan waktu lampau.',
+          'Fakta vs Opini vs Asumsi: Fakta = peristiwa nyata/angka/tanggal terverifikasi; Opini = pendapat pribadi ("menurut saya", "sebaiknya"); Asumsi = dugaan belum pasti kebenarannya ("mungkin", "sepertinya", "diperkirakan").',
+          'Pengayaan Teks Eksplanasi & Diskusi: Teks Eksplanasi memaparkan "mengapa" dan "bagaimana" suatu fenomena terjadi secara faktual dengan struktur: (1) Pernyataan Umum, (2) Deretan Penjelas (sebab-akibat), dan (3) Interpretasi (penutup opsional). Teks Diskusi terdiri atas Isu, Argumen Mendukung (Pro), Argumen Menentang (Kontra), dan Simpulan.',
+          'Netiket & Surat Pembaca: Prinsip utama bermedia digital adalah "saring sebelum sharing" agar terhindar dari hoaks. Surat pembaca ditulis memakai bahasa baku, santun, berdasarkan fakta, dan mencantumkan identitas jelas.'
         ],
         formulasOrRules: [
-          'Fakta = peristiwa nyata/angka/tanggal terverifikasi | Opini = pendapat pribadi ("menurut saya", "sebaiknya") | Asumsi = dugaan belum pasti ("mungkin", "sepertinya", "diperkirakan").'
+          'Struktur Rekon: Orientasi -> Urutan Peristiwa -> Reorientasi (opsional) | Struktur Eksplanasi: Pernyataan Umum -> Deretan Penjelas -> Interpretasi.',
+          'Fakta = data/tahun terverifikasi | Opini = pendapat ("sebaiknya") | Asumsi = dugaan ("mungkin", "diperkirakan").'
         ],
-        thinkingPattern: 'Perhatikan penanda kalimat: ada kata "Menurut saya" = Opini; ada kata dugaan "mungkin/sepertinya/diperkirakan" = Asumsi; ada data/tahun sejarah nyata = Fakta.',
+        thinkingPattern: 'Bedakan Rekon vs Eksplanasi: Rekon menjawab "apa yang terjadi secara berurutan di masa lalu" (kronologis); Eksplanasi menjawab "mengapa dan bagaimana fenomena terjadi" (sebab-akibat ilmiah/sosial).',
         sources: [
           {
-            title: 'Kompas Skola — Teks Rekon: Pengertian, Struktur, dan Fungsinya',
-            url: 'https://www.kompas.com/skola/read/2023/03/03/110000369/teks-rekon--pengertian-struktur-dan-fungsinya'
+            title: 'Ruangguru — Teks Rekon: Pengertian, Jenis, & Struktur Kelas 9',
+            url: 'https://www.ruangguru.com/blog/teks-rekon'
           },
           {
-            title: 'Ruangguru — Pengertian, Jenis, & Struktur Teks Rekon Kelas 9',
-            url: 'https://www.ruangguru.com/blog/teks-rekon'
+            title: 'Ruangguru — Pengertian, Ciri-Ciri, dan Struktur Teks Eksplanasi',
+            url: 'https://www.ruangguru.com/blog/ciri-ciri-dan-contoh-teks-eksplanasi'
           }
         ]
       }
@@ -102,84 +101,90 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'B. Inggris',
     blockColor: 'bg-[#0284c7]',
     accentHex: '#0284c7',
-    description: 'Chapter 1 Narrative Text & Simple Past, Chapter 2 Reported Speech, Chapter 3 Descriptive Text & Present Perfect Tense',
+    description: 'Ch 1 Exploring Fauna (Report, Noun Groups, Passive) & Narrative; Ch 2 Taking Trips (Recount, Past Continuous, Reported Speech); Ch 3 Descriptive & Present Perfect',
     materiTitle: 'Materi Inti Wajib Paham: English for Nusantara Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Panduan & Siswa English for Nusantara SMP/MTs Kelas IX — Kemendikbudristek (SIBI) & Modul Pendamping',
+      title: 'Buku Panduan & Siswa English for Nusantara SMP/MTs Kelas IX — Kemendikbudristek (SIBI) & Modul MGMP Sidoarjo',
       url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Inggris_BG_KLS_IX.pdf'
     },
     materiSections: [
       {
-        title: 'Chapter 1 · Narrative Text, Simple Past Tense, & Expressing Opinions',
-        summary: 'Narrative Text adalah teks cerita imajinatif (dongeng, fabel, atau legenda asal-usul suatu tempat) yang bertujuan menghibur pembaca sekaligus menyampaikan amanat moral. Bab ini membahas struktur teks legenda Nusantara, kaidah Simple Past Tense untuk peristiwa lampau, saying & thinking verbs, serta ungkapan menyampaikan pendapat.',
+        title: 'Chapter 1 · Exploring Fauna (Report Text, Noun Groups, Passive Voice) & Narrative Legend',
+        summary: 'Pada buku resmi English for Nusantara Kelas IX, Chapter 1 membahas Report Text tentang satwa langka Indonesia (Bekantan, Orangutan, Cendrawasih) menggunakan Simple Present, Noun Groups, dan Passive Voice, sekaligus Narrative/Legend untuk cerita rakyat Nusantara.',
         keyPoints: [
-          'Pengertian Legend & Generic Structure Narrative Text: Cerita rakyat yang menjelaskan asal-usul suatu nama atau tempat disebut Legend. Strukturnya terdiri atas: (1) Orientation, pengenalan tokoh, waktu ("Once upon a time"), dan latar tempat; (2) Complication, munculnya masalah/konflik hingga memuncak ke klimaks; (3) Resolution, penyelesaian konflik; dan (4) Re-orientation (opsional), berupa pesan moral.',
-          'Saying & Thinking Verbs: Cerita naratif menggunakan kata kerja pengucapan dan pikiran seperti said (berkata), told (memberitahu), asked (bertanya), thought (berpikir), dan promised (berjanji).',
-          'Expressing Opinions (Menyampaikan Pendapat, Setuju, Tidak Setuju, Ragu): Memberi pendapat: "From my point of view..." atau "In my opinion...". Setuju penuh (strong agreement): "I couldn\'t agree more!". Tidak setuju secara sopan: "I\'m afraid I have to disagree." Menyatakan keraguan (doubt): "It\'s hard to say. Maybe...".'
+          'Report Text vs Descriptive Text: Report Text mendeskripsikan suatu jenis/spesies secara UMUM dan ilmiah (misal: Bekantan in general) dengan struktur (1) General Classification (definisi/nama ilmiah) dan (2) Description (ciri fisik, habitat, makanan, ancaman). Sebaliknya, Descriptive Text mendeskripsikan satu objek KHUSUS/spesifik (misal: Lusi Island in Sidoarjo).',
+          'Noun Groups & Has/Have: Noun group merangkai kata sifat sebelum kata benda inti (contoh: "a reddish-brown long-nosed monkey"). Subjek tunggal memakai "has", subjek jamak memakai "have" ("Orangutans have long arms"; "Bekantan has a big nose").',
+          'Narrative Text (Legend) & Expressing Opinions: Legend adalah cerita rakyat asal-usul suatu tempat dengan struktur Orientation -> Complication -> Resolution -> Re-orientation (moral value). Memakai Simple Past Tense (S + V2 positif; did not + V1 negatif; was/were nominal) dan saying/thinking verbs (said, asked, thought). Pendapat: "In my opinion...", setuju penuh: "I couldn\'t agree more!", tidak setuju sopan: "I\'m afraid I have to disagree."'
         ],
         formulasOrRules: [
-          'Simple Past Verbal: (+) S + V2 (contoh: swim -> swam; "The warrior swam across the river") | (-) S + did not + V1 (contoh: "The king did not build the palace") | (?) Did + S + V1?',
-          'Simple Past Nominal (To Be): Gunakan "was" untuk subjek tunggal (I, he, she, it, the hero) dan "were" untuk subjek jamak (you, we, they, the villagers).'
+          'Passive Voice Simple Present (Report Text): S + is/am/are + V3 (+ by ...). Contoh: "Bekantan is categorized as an endangered species"; "Mangroves are protected by the community."',
+          'Simple Past (Narrative): (+) S + V2 (swam, built) | (-) S + did not + V1 (did not build) | To Be: was (tunggal) / were (jamak).'
         ],
-        thinkingPattern: 'Aturan emas Simple Past Tense: jika kalimat negatif sudah memakai "did not", kata kerja wajib kembali ke bentuk dasar V1 ("did not build", BUKAN "did not built"). Untuk kalimat positif, pakai V2 seperti "swam".',
+        thinkingPattern: 'Bedakan Report vs Descriptive: judul umum seperti "Bekantan" atau "Cendrawasih" = Report Text (General Classification + Description). Untuk Passive Voice fakta ilmiah, selalu gunakan "is/are + V3".',
         sources: [
           {
             title: 'Buku English for Nusantara Kelas IX PDF — Kemendikbudristek',
             url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Inggris_BG_KLS_IX.pdf'
           },
           {
-            title: 'British Council LearnEnglish — Past Simple Grammar Reference',
-            url: 'https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/past-simple'
+            title: 'Ruangguru — Struktur & Kaidah Bahasa Report Text Bahasa Inggris',
+            url: 'https://www.ruangguru.com/blog/kupas-tuntas-kaidah-bahasa-report-text-berbahasa-inggris'
+          },
+          {
+            title: 'Ruangguru — Rumus dan Contoh Passive Voice (Kalimat Pasif)',
+            url: 'https://www.ruangguru.com/blog/pola-kalimat-dan-contoh-passive-form'
           }
         ]
       },
       {
-        title: 'Chapter 2 · Taking Trips (Direct & Indirect / Reported Speech)',
-        summary: 'Direct Speech adalah kalimat langsung yang mengutip ucapan persis pembicara di dalam tanda kutip. Indirect Speech (Reported Speech) adalah kalimat tidak langsung yang melaporkan kembali ucapan seseorang tanpa tanda kutip, dengan mengubah kata ganti orang (pronoun), memundurkan bentuk waktu kata kerja (tense backshift), dan menyesuaikan keterangan waktu.',
+        title: 'Chapter 2 · Taking Trips (Recount Text, Past Continuous Tense, & Reported Speech)',
+        summary: 'Chapter 2 mengulas Recount Text (menceritakan pengalaman wisata masa lampau secara kronologis), kombinasi Past Continuous + Simple Past dengan penghubung when/while, serta Reported Speech (mengubah kalimat langsung menjadi tidak langsung).',
         keyPoints: [
-          'Perubahan Tense pada Kalimat Berita (Statements): Jika kata pengantar berbentuk lampau ("said" atau "told"), maka kata kerja Simple Present ("I live near the forest") berubah menjadi Simple Past ("she lived near the forest"). Kata bantu "will" berubah menjadi "would" ("will visit" -> "would visit").',
-          'Perubahan Pronoun & Time Expressions: "I" menyesuaikan pembicara menjadi "he" atau "she". Penanda waktu berubah: "now" -> "then", "today" -> "that day", "tomorrow" -> "the next day", dan "yesterday" -> "the day before".',
-          'Kalimat Larangan (Negative Imperative): Ucapan larangan seperti "Don\'t throw trash into the river!" diubah memakai pola "told + object + not to + V1", menjadi: "He told them not to throw trash into the river."',
-          'Pertanyaan Yes/No (Yes/No Question): Pertanyaan Simple Past seperti "Did you finish reading... yesterday?" dilaporkan menggunakan kata hubung "if" atau "whether" serta mundur ke Past Perfect (had + V3): "Mother asked Beni if he had finished reading the folktale the day before."'
+          'Recount Text & Connectors: Struktur Recount Text terdiri atas Orientation (who, where, when) -> Events (urutan peristiwa lampau) -> Re-orientation (kesan penutup). Memakai sequence connectors seperti first, then, after that, dan finally.',
+          'Past Continuous vs Simple Past (When / While): Past Continuous (S + was/were + V-ing) menyatakan kegiatan yang SEDANG berlangsung di masa lalu, lalu disela oleh kejadian singkat Simple Past (V2). Gunakan "while" sebelum Past Continuous ("While I was taking photos, the boat arrived"), dan "when" sebelum Simple Past ("I was walking when it started to rain").',
+          'Reported (Indirect) Speech: Saat kalimat pengantar lampau (said/told), lakukan 3 penyesuaian: (1) Ubah pronoun (I -> he/she); (2) Mundurkan tense (V1 -> V2; will -> would; did + V1 -> had + V3); dan (3) Ubah penanda waktu (tomorrow -> the next day; yesterday -> the day before). Untuk larangan: "Don\'t + V1" -> "told [object] not to + V1".'
         ],
         formulasOrRules: [
-          'Direct V1 -> Indirect V2 | Direct "will" -> Indirect "would" | "tomorrow" -> "the next day" | "yesterday" -> "the day before".',
-          'Larangan: "Don\'t + V1" -> "told [object] not to + V1" | Tanya Yes/No lampau: "Did + S + V1" -> "asked if + S + had + V3".'
+          'Past Continuous: S + was (I/he/she/it) / were (you/we/they) + V-ing | Pola selaan: was/were + V-ing + WHEN + V2.',
+          'Reported Speech: "Don\'t throw..." -> "told them not to throw..." | "Did you... yesterday?" -> "asked if he had... the day before."'
         ],
-        thinkingPattern: 'Periksa 3 komponen saat mengubah Direct ke Indirect Speech: (1) Kata ganti (I -> he/she), (2) Kemunduran tense (live -> lived, will -> would, did -> had+V3), dan (3) Keterangan waktu (tomorrow -> the next day, yesterday -> the day before).',
+        thinkingPattern: 'Kunci Past Continuous: aktivitas berdurasi panjang memakai "was/were + V-ing" (biasanya setelah "while"), sedangkan kejadian tiba-tiba memakai "V2" (biasanya setelah "when").',
         sources: [
           {
-            title: 'British Council LearnEnglish — Reported Speech Statements & Questions',
-            url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/reported-speech-statements'
+            title: 'Ruangguru — Past Continuous Tense: Rumus, Fungsi, & Contoh',
+            url: 'https://www.ruangguru.com/blog/past-continuous-tense-dan-fungsinya'
           },
           {
-            title: 'English for Nusantara Kelas IX Chapter 2 — Kemendikbudristek',
-            url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Inggris_BG_KLS_IX.pdf'
+            title: 'Ruangguru — Pengertian dan Struktur Recount Text',
+            url: 'https://www.ruangguru.com/blog/aspects-of-recount-text'
           }
         ]
       },
       {
-        title: 'Chapter 3 · Descriptive Text (Lusi Island) & Present Perfect Tense (Reog Cemandi)',
-        summary: 'Bab ini memadukan Descriptive Text untuk menggambarkan suatu tempat wisata spesifik (seperti Pulau Lusi di Sidoarjo) menggunakan Simple Present Tense, dengan Present Perfect Tense untuk menyatakan pengalaman budaya atau peristiwa masa lalu tanpa waktu spesifik (seperti pelestarian kesenian Reog Cemandi Sidoarjo).',
+        title: 'Chapter 3 · Fantasy Worlds, Descriptive Text (Lusi Island), & Present Perfect Tense',
+        summary: 'Memadukan pemahaman Descriptive Text tempat spesifik (Pulau Lusi Sidoarjo), kisah fantasi/Narrative, serta penggunaan Present Perfect Tense (have/has + V3) untuk menyatakan pengalaman budaya atau peristiwa yang masih berdampak hingga kini.',
         keyPoints: [
-          'Descriptive Text (Identification & Description): Bertujuan mendeskripsikan suatu objek atau tempat tertentu secara spesifik (to describe Lusi Island specifically). Identification mengenalkan objek/lokasi, sedangkan Description merinci bagian fisik, flora/fauna, fasilitas, dan daya tariknya. Kalimatnya memakai Simple Present Tense (subjek tunggal + V1-s/es seperti "Lusi Island attracts...", subjek jamak + V1 seperti "the mangrove trees serve...") dan linking verb + adjectives ("is lush and peaceful"). Pertanyaan "Does the boat trip take...?" dijawab "Yes, it does."',
-          'Present Perfect Tense (Have/Has + V3): Digunakan untuk menyatakan pengalaman atau tindakan yang sudah/belum terjadi tanpa menyebut waktu pasti (contoh pelestarian seni Reog Cemandi oleh generasi muda Sidoarjo: "has performed"). Subjek tunggal (Nadia/she/he/it) memakai "has" ("has never watched"); subjek jamak (they/we/you/I) memakai "have" ("Have you ever gone to Sedati?", "They have not prepared... yet").',
-          'Penggunaan "For", "Since", & "Yet": "For" menyatakan durasi/rentang waktu ("for more than fifty years"). "Since" menyatakan titik awal dimulainya kegiatan ("since early this morning"). "Yet" diletakkan di akhir kalimat negatif/tanya.',
-          'Simple Past vs Present Perfect: Gunakan Simple Past (V2) bila waktu lampau disebutkan spesifik (contoh: "last Sunday"). Gunakan Present Perfect (have/has + V3) bila menekankan pengalaman tanpa waktu spesifik.'
+          'Descriptive Text (Identification & Description): Bertujuan menggambarkan objek/tempat spesifik (misal Lusi Island). Memakai Simple Present Tense (tunggal + V1-s/es: "Lusi Island attracts..."; jamak + V1: "mangrove trees serve..."), relating verbs (is/are), serta kata sifat ("lush and peaceful"). Pertanyaan "Does the boat trip take...?" dijawab "Yes, it does."',
+          'Present Perfect Tense (Have/Has + V3): Menyatakan pengalaman hidup atau peristiwa tanpa waktu spesifik (contoh kesenian Reog Cemandi: "has performed"). Subjek tunggal (Nadia/she/he/it) memakai "has"; jamak (they/we/you/I) memakai "have".',
+          'Penanda Waktu (For, Since, Yet) vs Simple Past: "For" menyatakan durasi ("for 50 years"); "Since" menyatakan titik awal mulai ("since early morning"); "Yet" ditaruh di akhir kalimat negatif/tanya. Jika waktu lampau spesifik disebut ("last Sunday"), wajib memakai Simple Past (V2), bukan Present Perfect.'
         ],
         formulasOrRules: [
-          'Irregular Verbs (V1 - V2 - V3) Wajib Hafal: sing - sang - sung | win - won - won | wear - wore - worn | write - wrote - written | go - went - gone.',
-          'FOR = lama durasi ("for 50 years") | SINCE = titik waktu mulai ("since early morning") | YET = akhir kalimat negatif/tanya.'
+          'Irregular Verbs (V1-V2-V3): sing-sang-sung | win-won-won | wear-wore-worn | write-wrote-written | go-went-gone | see-saw-seen.',
+          'Simple Past (waktu pasti: yesterday, last Sunday) vs Present Perfect (pengalaman/durasi: ever, never, already, yet, for, since).'
         ],
-        thinkingPattern: 'Lihat penanda waktunya: ada waktu pasti seperti "last Sunday" -> pakai Simple Past (V2). Ada kata "for", "since", "ever", "never", "yet", "already", atau pengalaman budaya tanpa tanggal pasti -> wajib Present Perfect (have/has + V3).',
+        thinkingPattern: 'Cek kata waktunya: ada "last Sunday" -> pakai V2 (visited). Ada "for/since/ever/never/yet" atau pengalaman budaya tanpa tanggal pasti -> pakai Present Perfect (have/has + V3).',
         sources: [
-          {
-            title: 'British Council LearnEnglish — Present Perfect Grammar',
-            url: 'https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/present-perfect'
-          },
           {
             title: 'Kompas Skola — Pengertian, Tujuan, dan Struktur Descriptive Text',
             url: 'https://www.kompas.com/skola/read/2020/10/26/163000569/descriptive-text--pengertian-tujuan-struktur-dan-contohnya?page=all'
+          },
+          {
+            title: 'Ruangguru — Rumus dan Contoh Present Perfect Tense',
+            url: 'https://www.ruangguru.com/blog/rumus-kalimat-present-perfect-tense'
+          },
+          {
+            title: 'Ruangguru — Pengertian dan Struktur Narrative Text',
+            url: 'https://www.ruangguru.com/blog/struktur-dari-narrative-text'
           }
         ]
       }
@@ -191,80 +196,76 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'B. Jawa',
     blockColor: 'bg-[#b45309]',
     accentHex: '#b45309',
-    description: 'Wulangan 1 Upacara Adat Mantu, Wulangan 2 Macapat Dhandhanggula & Cangkriman, Wulangan 3 Aksara Jawa Lanjutan & Ramayana',
+    description: 'Wulangan 1 Upacara Adat Mantu, Wulangan 2 Macapat Dhandhanggula, Basa Rinengga & Cangkriman, Wulangan 3 Aksara Jawa Lanjutan & Ramayana',
     materiTitle: 'Materi Inti Wajib Paham: Bahasa Jawa Kelas IX (Kirtya Basa Jatim & MGMP Sidoarjo)',
     textbookReference: {
-      title: 'Buku Kirtya Basa SMP/MTs Kelas IX — Dinas Pendidikan Jawa Timur & Modul Pendamping MGMP Bahasa Jawa Kab. Sidoarjo',
+      title: 'Buku Kirtya Basa SMP/MTs Kelas IX — Dinas Pendidikan Jawa Timur & Modul MGMP Bahasa Jawa Kab. Sidoarjo',
       url: 'https://galerimedia.bbgtkjateng.org/koleksi-media/aksara-jawa-lanjutan-penggunaan-aksara-murda-aksara-rekan-atau-aksara-swara'
     },
     materiSections: [
       {
         title: 'Wulangan 1 · Teks Dheskripsi Upacara Adat Penganten Jawa',
-        summary: 'Upacara adat mantu adalah rangkaian prosesi pernikahan adat Jawa yang sarat nasihat luhur dan lambang filosofis. Pada bab ini siswa mempelajari struktur teks deskripsi upacara adat, makna perlengkapan (ubarampe) pasang tarub, serta urutan prosesi panggih penganten Jawa.',
+        summary: 'Upacara adat mantu adalah rangkaian prosesi pernikahan adat Jawa yang penuh nasihat luhur dan lambang filosofis. Siswa mempelajari struktur teks deskripsi adat, makna perlengkapan (ubarampe) pasang tarub, dan urutan lengkap prosesi penganten Jawa.',
         keyPoints: [
-          'Struktur Teks Dheskripsi Upacara Adat: Terdiri dari tiga bagian: (1) Idhentifikasi (mengenalkan nama dan lokasi upacara), (2) Dheskripsi Bagean (merinci alat/ubarampe seperti pasang tarub dan jalannya acara), dan (3) Dudutan/Simpulan (makna dan pitutur luhur).',
-          'Makna Ubarampe Pasang Tarub & Tuwuhan: Tebu Wulung (Tebu Arjuna) melambangkan antebing kalbu (keteguhan hati dan tekad bulat membangun rumah tangga). Gedhang Raja setandan melambangkan harapan agar penganten memiliki watak luhur, mulia, dan berwibawa seperti raja.',
-          'Urutan Prosesi Upacara Penganten Jawa: (1) Midodareni, dilaksanakan pada malam sebelum ijab kabul (calon penganten putri dipingit di kamar); (2) Wiji Dadi, penganten kakung menginjak telur ayam (ngidak endhog) lalu penganten putri membasuh kaki suami dengan air bunga setaman sebagai lambang bakti dan kesetiaan; (3) Kacar-Kucur (Tampa Kaya), penganten kakung menuangkan uang receh, beras kuning, dan biji-bijian ke pangkuan istri sebagai simbol tanggung jawab memberi nafkah.',
-          'Papan Krobongan: Ruangan khusus berhias kain cinde di senthong tengah rumah adat Jawa sebagai pajangan kemuliaan tempat duduk penganten sarimbit setelah upacara panggih.'
+          'Struktur Teks Dheskripsi Adat: (1) Idhentifikasi (mengenalkan nama/lokasi acara), (2) Dheskripsi Bagean (merinci ubarampe dan jalannya prosesi), dan (3) Dudutan/Simpulan (pesan moral luhur).',
+          'Makna Ubarampe Pasang Tarub & Tuwuhan: Tebu Wulung (Tebu Arjuna) melambangkan antebing kalbu (keteguhan hati dan tekad bulat); Gedhang Raja setandan melambangkan harapan watak luhur, mulia, lan berwibawa; Cengkir Gading melambangkan tekad suci; Krobongan adalah ruang khusus berhias kain cinde di senthong tengah sebagai tempat duduk penganten.',
+          'Urutan Lengkap Prosesi Mantu Jawa: (1) Siraman (mandi suci nyuwun pangestu), (2) Midodareni (malam sebelum ijab kabul), (3) Panggih meliputi: Balangan Gantal (saling lempar sirih lambang kasih), Wiji Dadi (ngidak endhog & penganten putri mijiki sikil suami lambang bakti), Sinduran (diiringi kain sindur), Kacar-Kucur / Tampa Kaya (menuang uang receh & beras kuning ke pangkuan istri lambang tanggung jawab nafkah), Dulangan (suap-suapan lambang kerukunan), lalu Sungkeman (memohon restu orang tua).'
         ],
         formulasOrRules: [
-          'Ubarampe Tarub: Tebu Wulung = Antebing Kalbu (mantep atine) | Gedhang Raja = Watak Luhur Mulya.',
-          'Prosesi Mantu: Midodareni = wengi sadurunge ijab | Wiji Dadi = ngidak endhog & mijiki sikil | Kacar-Kucur = tampa kaya (nafkah).'
+          'Ubarampe Tarub: Tebu Wulung = Antebing Kalbu | Gedhang Raja = Watak Luhur Mulya | Krobongan = Senthong Tengah.',
+          'Kata Kunci Panggih: Wiji Dadi = ngidak endhog & mijiki sikil | Kacar-Kucur = tampa kaya (nafkah) | Midodareni = wengi sadurunge ijab.'
         ],
-        thinkingPattern: 'Kata kunci mudah menghafal prosesi adat Jawa: "ngidak endhog & mijiki sikil" = Wiji Dadi; "menuang uang receh & beras kuning" = Kacar-Kucur (Tampa Kaya); "malam sebelum ijab" = Midodareni; "pajangan di senthong tengah" = Krobongan.',
+        thinkingPattern: 'Cocokkan ciri adicara: ngidak endhog = Wiji Dadi; nuang dhuwit receh & beras kuning = Kacar-Kucur; wengi sadurunge akad = Midodareni; saling suap = Dulangan; sungkem wong tuwa = Sungkeman.',
         sources: [
           {
-            title: 'Portal Sastra & Budaya Jawa — Sastra.org',
-            url: 'https://www.sastra.org'
-          },
-          {
-            title: 'Kompas Regional — Mengenal Prosesi Upacara Panggih Adat Jawa',
+            title: 'Kompas Stori — Urutan Prosesi Pernikahan Adat Jawa dan Maknanya',
             url: 'https://www.kompas.com/stori/read/2022/08/25/140000879/urutan-prosesi-pernikahan-adat-jawa-dan-maknanya'
           }
         ]
       },
       {
-        title: 'Wulangan 2 · Tembang Macapat Dhandhanggula, Serat Tripama, & Cangkriman',
-        summary: 'Tembang macapat adalah puisi tradisional Jawa yang terikat aturan jumlah baris (guru gatra), jumlah suku kata (guru wilangan), dan huruf vokal akhir baris (guru lagu). Bab ini membahas watak dan aturan Dhandhanggula, ajaran keprajuritan dalam Serat Tripama, sandi asma, serta cangkriman Jawa.',
+        title: 'Wulangan 2 · Tembang Dhandhanggula, Basa Rinengga, Serat Tripama, & Cangkriman',
+        summary: 'Memahami aturan tembang macapat Dhandhanggula, nilai keprajuritan 3 tokoh utama Serat Tripama, keindahan gaya bahasa Basa Rinengga (Saroja, Entar, Pepindhan, Paribasan, Purwakanthi), serta empat jenis teka-teki Cangkriman Jawa.',
         keyPoints: [
-          'Watak, Aturan, & Cara Nggancarake Dhandhanggula: Tembang Dhandhanggula berwatak luwes, manis, dan menyenangkan hati, terdiri dari 10 gatra (baris) per bait (sapada). Saat nggancarake (memparafrasekan) tembang ke dalam bentuk prosa, langkah pertamanya adalah negesi tembung-tembung angel (mengartikan kata sulit/basa Kawi).',
-          'Piwulang Serat Tripama (KGPAA Mangkunegara IV): Mengisahkan teladan tiga tokoh kesatria, salah satunya Patih Suwanda dari Maespati yang memegang Tri Prakara (tiga watak utama): Guna (pandai dan mumpuni dalam ilmu serta olah keprajuritan), Kaya (kaya pengalaman dan harta untuk kejayaan negara), dan Purun (berani membela kebenaran dan tanah air).',
-          'Pengertian Sandi Asma: Nama pujangga atau pengarang tembang yang disamarkan dan disisipkan di dalam susunan suku kata atau awal baris tembang.',
-          'Cangkriman (Teka-teki Jawa): Cangkriman wancahan (singkatan) contohnya "Pakboletus" = tapak kebo lelene satus, dan "Burnaskopen" = bubur panas kokopen. Cangkriman pepindhan (perumpamaan) contohnya "Sega sekepel dirubung tinggi" = buah salak, dan "Pitik walik saba kebon" = buah nanas.'
+          'Dhandhanggula & Sandi Asma: Berwatak luwes, manis, lan nyenengake ati (10 gatra). Langkah awal nggancarake (memparafrasekan) tembang ke prosa adalah negesi tembung angel (mengartikan kata sulit/Kawi). Sandi asma adalah nama pengarang yang disamarkan di awal baris/suku kata tembang.',
+          '3 Tokoh Serat Tripama (KGPAA Mangkunegara IV): (1) Patih Suwanda (Sumantri) meneladankan Tri Prakara: Guna (pinter/mumpuni), Kaya (sugih ilmu/bandha), Purun (wani mbela negara); (2) Kumbakarna meneladankan jiwa nasionalisme membela tanah kelahiran meski menentang angkara Dasamuka; (3) Adipati Karna meneladankan kesetiaan menepati janji kesatria.',
+          'Basa Rinengga (Gaya Bahasa Indah): Tembung Saroja = dua kata hampir sama arti digabung untuk penekanan (andhap asor, babak bundhas, gugur gunung); Tembung Entar = kata kiasan/tidak sebenarnya (dawa tangane = seneng nyolong, gedhe endhase = sombong); Pepindhan = perumpamaan memakai "kaya/lir/pindha" (polahe kaya gabah diinteri); Paribasan = ungkapan tetap lugas; Purwakanthi = sajak bunyi (guru swara, sastra, lumaksita).',
+          '4 Jenis Cangkriman: (1) Wancahan/singkatan ("Pakboletus" = tapak kebo lelene satus; "Burnaskopen" = bubur panas kokopen); (2) Pepindhan/perumpamaan ("Sega sekepel dirubung tinggi" = salak; "Pitik walik saba kebon" = nanas); (3) Blenderan/plesetan ("Wong mati dilangkahi kucing urip"); (4) Sinawung ing Tembang (di dalam tembang Pocung).'
         ],
         formulasOrRules: [
-          'Paugeran Tembang Dhandhanggula (10 Gatra): 10i, 10a, 8e, 7u, 9i, 7a, 6u, 8a, 12i, 7a.',
-          'Tri Prakara Patih Suwanda: Guna (pinter/mumpuni) + Kaya (sugih ilmu/bandha) + Purun (wani mbela negara).'
+          'Paugeran Dhandhanggula (10 Gatra): 10i, 10a, 8e, 7u, 9i, 7a, 6u, 8a, 12i, 7a.',
+          'Basa Rinengga: Saroja (kata kembar arti: andhap asor) | Entar (makna kias: dawa tangane) | Pepindhan (pakai kata "kaya/pindha").'
         ],
-        thinkingPattern: 'Hafalkan rumus Dhandhanggula 10 gatra: 10i, 10a, 8e, 7u, 9i, 7a, 6u, 8a, 12i, 7a. Pada Serat Tripama, "Guna" berarti pandai/mumpuni dalam tugas.',
+        thinkingPattern: 'Bedakan cepat Basa Rinengga: dua kata bermakna mirip = Saroja; bermakna kiasan (bukan arti kamus) = Entar; ada kata pembanding "kaya/pindha" = Pepindhan.',
         sources: [
           {
-            title: 'Arsip Digital Serat Tripama — Sastra.org',
-            url: 'https://www.sastra.org'
+            title: 'Kompas Skola — Tembang Dhandhanggula: Watak, Aturan, dan Contohnya',
+            url: 'https://www.kompas.com/skola/read/2021/10/18/140000169/tembang-dhandhanggula--watak-aturan-dan-contohnya'
           },
           {
-            title: 'Kompas Skola — Tembang Macapat Dhandhanggula: Watak & Guru Wilangan',
-            url: 'https://www.kompas.com/skola/read/2021/10/18/140000169/tembang-dhandhanggula--watak-aturan-dan-contohnya'
+            title: 'Kompas Skola — Tembung Pepindhan: Pengertian, Contoh, dan Artinya',
+            url: 'https://www.kompas.com/skola/read/2024/03/19/170000569/tembung-pepindhan--contoh-dan-artinya'
           }
         ]
       },
       {
-        title: 'Wulangan 3 · Aksara Jawa Lanjutan, Wayang Ramayana, & Basa Krama Alus',
-        summary: 'Wulangan 3 mengulas kaidah penulisan Aksara Jawa tingkat lanjut (Aksara Swara, Aksara Rekan, Aksara Murda, dan Angka Jawa), kisah wiracarita Ramayana, serta penerapan unggah-ungguh basa Krama Alus/Inggil untuk menghormati orang tua dan tokoh mulia.',
+        title: 'Wulangan 3 · Aksara Jawa Lanjutan (Swara, Rekan, Murda, Sandhangan), Ramayana, & Krama Alus',
+        summary: 'Wulangan 3 menguasai penulisan Aksara Jawa lanjutan beserta sandhangannya, amanat wiracarita Ramayana karya Empu Walmiki, serta penggunaan Basa Krama Alus/Inggil untuk menghormati orang tua atau guru.',
         keyPoints: [
-          'Aksara Swara (5 Huruf Vokal: ꦄ A, ꦆ I, ꦈ U, ꦌ E, ꦎ O): Dipakai menulis huruf vokal kata serapan asing atau nama bulan/tempat (Agustus = ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀, Oktober = ꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ). Aturan wajibnya: aksara swara TIDAK boleh menjadi pasangan dan TIDAK boleh diberi sandhangan swara lagi.',
-          'Aksara Rekan (5 Huruf bertanda Cecak Telu / titik tiga di atas): Dipakai menulis konsonan serapan bahasa Arab/asing seperti zakat (ꦗ꦳ꦏꦠ꧀) dan fitrah (ꦥ꦳ꦶꦠꦿꦃ).',
-          'Aksara Murda (8 Huruf: Na, Ka, Ta, Sa, Pa, Nya, Ga, Ba): Berfungsi sebagai huruf kapital penghormatan untuk nama gelar atau kota (Surabaya = ꦯꦸꦫꦧꦪ, Sidoarjo = ꦯꦶꦢꦺꦴꦲꦂꦗ). Aturannya cukup ditulis satu huruf murda saja pada bagian depan kata yang memiliki aksara murda.',
-          'Penulisan Angka Jawa: Setiap menuliskan angka Jawa (꧑, ꧒, ꧓, ...) di dalam kalimat wajib diapit tanda Pada Pangkat (꧇ ... ꧇) di depan dan belakangnya (contoh: Tanggal 17 Agustus 1945 = ꦠꦁꦒꦭ꧀꧇꧑꧗꧇ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀꧇꧑꧙꧔꧕꧇).',
-          'Wayang Ramayana & Krama Alus/Inggil: Kitab Ramayana dikarang oleh Empu Walmiki (berbeda dengan Mahabharata karangan Empu Wiyasa). Tokoh utamanya: Raden Kumbakarna (kesatria Alengka yang gugur membela tanah kelahiran meski menentang angkara Dasamuka), Raden Gunawan Wibisana (jujur dan bijaksana membela kebenaran di pihak Prabu Rama), serta Anoman/Senggana (kera putih duta Prabu Rama ke Taman Argasoka). Amanat utama Ramayana adalah "Sura dira jayaningrat lebur dening pangastuti" (kejahatan dan angkara murka pasti kalah oleh kebaikan dan keluhuran budi). Dalam Krama Alus: lunga -> tindak, teka -> rawuh, mangan -> dhahar, ngomong -> dhawuh, marang -> dhateng.'
+          'Aksara Swara (5 Vokal: ꦄ A, ꦆ I, ꦈ U, ꦌ E, ꦎ O): Untuk kata serapan asing/nama bulan (Agustus = ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀, Oktober = ꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ). TIDAK boleh menjadi pasangan dan TIDAK boleh diberi sandhangan swara lagi.',
+          'Aksara Rekan (5 Huruf ber-Cecak Telu / titik 3: Kha, Dza, Fa/Va, Za, Gha): Untuk kata serapan Arab/asing seperti zakat (ꦗ꦳ꦏꦠ꧀) dan fitrah (ꦥ꦳ꦶꦠꦿꦃ).',
+          'Aksara Murda (8 Huruf: Na, Ka, Ta, Sa, Pa, Nya, Ga, Ba): Pengganti huruf kapital penghormatan nama kota/gelar (Surabaya = ꦯꦸꦫꦧꦪ, Sidoarjo = ꦯꦶꦢꦺꦴꦲꦂꦗ). Cukup 1 aksara murda di huruf paling depan kata yang memilikinya. Sandhangan Swara: wulu (i), suku (u), taling (e), pepet (e lemah), taling tarung (o); Sandhangan Panyigeg: wignyan (-h), layar (-r), cecak (-ng), pangkon (mematikan vokal akhir kalimat).',
+          'Penulisan Angka Jawa (0-9): Wajib diapit tanda Pada Pangkat (꧇ ... ꧇) di depan dan belakangnya (contoh: Tanggal 17 Agustus 1945 = ꦠꦁꦒꦭ꧀꧇꧑꧗꧇ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀꧇꧑꧙꧔꧕꧇).',
+          'Wayang Ramayana & Krama Alus: Ramayana dikarang Empu Walmiki (Mahabharata = Empu Wiyasa). Tokoh teladan: Kumbakarna (membela tanah air), Gunawan Wibisana (jujur membela Prabu Rama), Anoman (kera putih duta Rama). Amanat: "Sura dira jayaningrat lebur dening pangastuti" (angkara kalah oleh budi luhur). Krama Alus: lunga -> tindak, teka -> rawuh, mangan -> dhahar, ngomong -> dhawuh, turu -> sare, marang -> dhateng.'
         ],
         formulasOrRules: [
-          'Aksara Swara = tidak boleh pasangan & sandhangan swara | Aksara Rekan = ditandai cecak telu (titik tiga) | Aksara Murda = cukup 1 huruf di depan | Angka Jawa = wajib diapit Pada Pangkat (꧇...꧇).'
+          'Sandhangan Swara: Wulu (i), Suku (u), Taling (é/è), Pepet (ê), Taling Tarung (o) | Panyigeg Wanda: Wignyan (-h), Layar (-r), Cecak (-ng).',
+          'Aksara Swara = tidak boleh pasangan/sandhangan swara | Rekan = titik tiga (cecak telu) | Murda = 8 huruf (Na Ka Ta Sa Pa Nya Ga Ba).'
         ],
-        thinkingPattern: 'Cara cepat membedakan aksara: ada titik tiga di atas = Aksara Rekan (zakat/fitrah); diapit titik dua ganda = Angka Jawa; penulis Ramayana = Empu Walmiki (bukan Wiyasa).',
+        thinkingPattern: 'Jika ditanya akhiran suku kata mati: "-ng" = Cecak, "-r" = Layar, "-h" = Wignyan. Untuk kata Arab seperti zakat/fitrah = Aksara Rekan. Untuk angka Jawa wajib diapit Pada Pangkat.',
         sources: [
           {
-            title: 'BBGTK Kemendikdasmen — Aksara Jawa Lanjutan: Swara, Rekan, & Murda',
+            title: 'BBGTK Kemendikdasmen — Aksara Jawa Lanjutan: Murda, Rekan, & Swara',
             url: 'https://galerimedia.bbgtkjateng.org/koleksi-media/aksara-jawa-lanjutan-penggunaan-aksara-murda-aksara-rekan-atau-aksara-swara'
           }
         ]
@@ -277,27 +278,26 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'Informatika',
     blockColor: 'bg-[#4338ca]',
     accentHex: '#4338ca',
-    description: 'Bangunan Informatika, Berpikir Komputasional (Tree, Graph, Boolean), Integrasi Office, Blog/Vlog, & Keamanan Siber',
+    description: 'Bangunan Informatika, 4 Pilar Berpikir Komputasional (Tree, Graph, Boolean), Office, Blog/Vlog, Bilangan Biner, Hardware, Jaringan, & Keamanan Siber',
     materiTitle: 'Materi Inti Wajib Paham: Informatika Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa Informatika SMP/MTs Kelas IX Edisi Revisi — Kemendikbudristek (SIBI) & Modul Ajar Informatika Fase D',
+      title: 'Buku Siswa Informatika SMP/MTs Kelas IX Edisi Revisi — Kemendikbudristek (SIBI) & Modul Informatika Sidoarjo',
       url: 'https://buku.kemendikdasmen.go.id/katalog/informatika-untuk-smpmts-kelas-ix-edisi-revisi'
     },
     materiSections: [
       {
-        title: 'Bab 1 & Bab 2 · Bangunan Informatika dan Berpikir Komputasional (Tree, Graph, Logika Boolean)',
-        summary: 'Berpikir Komputasional (Computational Thinking) adalah pendekatan sistematis untuk memecahkan persoalan kompleks. Pada peta Bangunan Informatika Kelas IX, Berpikir Komputasional menjadi fondasi utama yang memadukan seluruh elemen pengetahuan guna menyelesaikan masalah nyata secara logis.',
+        title: 'Bab 1 & Bab 2 · Bangunan Informatika & Berpikir Komputasional (4 Pilar, Tree, Graph, Boolean)',
+        summary: 'Berpikir Komputasional (Computational Thinking) menjadi fondasi peta Bangunan Informatika Kelas IX untuk memecahkan persoalan rumit secara terstruktur melalui empat pilar, pemodelan struktur data Tree dan Graph, serta logika Boolean.',
         keyPoints: [
-          'Bangunan Informatika & Profil Pelajar Pancasila: Pada Kelas IX, siswa memadukan seluruh elemen informatika untuk memecahkan masalah. Kerja sama tim yang menghargai perbedaan pendapat mencerminkan dimensi Bergotong Royong dan Berkebinekaan Global.',
-          'Struktur Data Pohon (Tree): Tree adalah struktur data hierarkis (bertingkat) tanpa siklus berulang (acyclic). Simpul paling atas disebut Root (akar), sedangkan simpul ujung yang tidak punya cabang anak lagi disebut Leaf (daun).',
-          'Struktur Data Graf (Graph): Graph adalah struktur data bebas (non-hierarkis) yang dapat memiliki siklus (cycle), terdiri atas Vertex (simpul) dan Edge (sisi penghubung yang dapat berarah dan memiliki bobot jarak/waktu). Jaringan rute jalan raya dimodelkan sebagai Graf berbobot dan dapat berarah.',
-          'Aljabar dan Logika Boolean: Operasi logika dengan nilai TRUE (Benar) atau FALSE (Salah). Operasi AND bernilai TRUE hanya jika KEDUA masukan benar (misal akses pintu lab butuh kartu valid AND PIN benar). Operasi OR bernilai TRUE jika salah satu masukan benar. NOT membalik nilai kebenaran.'
+          '4 Pilar Berpikir Komputasional & Algoritma Modular: (1) Dekomposisi = memecah masalah besar menjadi sub-masalah kecil; (2) Pengenalan Pola = menemukan kemiripan berulang; (3) Abstraksi = menyaring detail penting dan membuang hal tidak relevan; (4) Algoritma = menyusun langkah solusi urut. Di kelas IX, tugas berulang dipecah menjadi subprogram/algoritma modular (Function/Procedure). Kolaborasi tim mencerminkan Profil Pelajar Pancasila Bergotong Royong & Berkebinekaan Global.',
+          'Struktur Data Tree vs Graph: Tree bersifat hierarkis (bertingkat) tanpa siklus (acyclic); simpul paling atas = Root (akar), simpul ujung tanpa cabang = Leaf (daun). Graph bersifat non-hierarkis dan boleh bersiklus, terdiri atas Vertex (simpul) dan Edge (sisi yang dapat berarah dan berbobot jarak/waktu, misal peta rute jalan raya).',
+          'Gerbang & Logika Boolean: Nilai kebenaran hanya TRUE (1) dan FALSE (0). Gerbang AND = TRUE hanya jika SEMUA input TRUE; Gerbang OR = TRUE jika MINIMAL SATU input TRUE; NOT membalik nilai.'
         ],
         formulasOrRules: [
-          'Evaluasi Logika: Jika P = BENAR dan Q = SALAH, maka (P AND Q) OR (NOT Q) = SALAH OR BENAR = BENAR.',
-          'Tree = hierarkis tanpa siklus (ujungnya disebut Leaf) | Graph = bebas dan boleh bersiklus (persimpangan = Vertex, jalan = Edge).'
+          'Logika Boolean: Jika P = BENAR dan Q = SALAH, maka (P AND Q) OR (NOT Q) = SALAH OR BENAR = BENAR.',
+          '4 Pilar BK: Dekomposisi (pecah) -> Pola (cari mirip) -> Abstraksi (ambil inti) -> Algoritma (langkah terurut).'
         ],
-        thinkingPattern: 'Bedakan Tree vs Graph: struktur folder bertingkat tanpa berputar = Tree (ujungnya Leaf); peta rute jalan raya dengan bobot jarak = Graph berbobot dan dapat berarah. Pada Boolean, selesaikan operasi di dalam tanda kurung terlebih dahulu.',
+        thinkingPattern: 'Membedakan 4 Pilar BK: memecah proyek besar menjadi tugas kecil = Dekomposisi; meringkas peta hanya menampilkan jalan utama tanpa gambar pohon = Abstraksi.',
         sources: [
           {
             title: 'Buku Informatika Kelas IX Edisi Revisi — SIBI Kemendikdasmen',
@@ -307,16 +307,16 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
       },
       {
         title: 'Bab 3 & Bab 4 · Integrasi Aplikasi Perkantoran, Konten Blog/Vlog, & Analisis Data',
-        summary: 'Mengintegrasikan data antara pengolah lembar kerja (Spreadsheet/Excel) dan pengolah kata (Word), mengelola konten kreatif digital (Blog dan Vlog) sesuai etika hak cipta, serta mengolah data mentah menjadi informasi visual yang siap diambil keputusannya.',
+        summary: 'Mengintegrasikan data antara Spreadsheet (Excel) dan Word, mengelola Blog dan Vlog secara etis bebas pelanggaran hak cipta, serta mengubah data mentah menjadi visualisasi informasi untuk pengambilan keputusan.',
         keyPoints: [
-          'Integrasi Aplikasi Perkantoran (Word & Spreadsheet): Spreadsheet (Excel/Sheets) dirancang khusus mengolah angka, statistik, dan grafik. Agar grafik Excel di dokumen Word ikut diperbarui otomatis saat angka Excel berubah, gunakan Paste Special lalu pilih Link (Object Linking). Untuk membuat surat undangan atau sertifikat massal dari satu tabel data nama, gunakan Mail Merge. Format .csv menyimpan data tabel dalam bentuk teks terpisah tanda koma.',
-          'Pengelolaan Blog & Vlog: Blog (Web Log) adalah jurnal web yang menampilkan artikel pada bagian Posts (diurutkan kronologis terbalik dari terbaru), sedangkan halaman statis (Profil/Kontak) ditempatkan pada menu Pages. Produksi Vlog diawali tahap Praproduksi (menentukan ide, menulis naskah, dan menyusun storyboard), dan pada tahap penyuntingan wajib menggunakan musik bebas royalti (Creative Commons / berizin).',
-          'Data vs Informasi & Langkah Analisis Data: Catatan mentah (seperti daftar harga satuan barang) adalah Data, sedangkan hasil olahan bermakna (seperti grafik perbandingan penjualan untuk mengambil keputusan) adalah Informasi. Langkah pertama analisis data adalah menentukan kriteria dan tujuan kebutuhan informasi. Untuk menunjukkan persentase proporsi bagian terhadap keseluruhan 100%, gunakan Diagram Lingkaran (Pie Chart).'
+          'Integrasi Office (Word & Spreadsheet): Spreadsheet mengolah angka, rumus statistik, dan grafik. Agar grafik Excel di Word otomatis terbarui ketika angka sumber diubah, pilih Paste Special -> Link (Object Linking). Pembuatan undangan/sertifikat massal dari satu tabel data memakai Mail Merge. Berkas .csv menyimpan data tabel teks terpisah koma.',
+          'Pengelolaan Blog & Vlog: Pada Blog (Blogger/WordPress), artikel berkala ditempatkan di menu Posts (urutan terbaru di atas), sedangkan halaman tetap (Profil/Kontak) di menu Pages. Produksi Vlog dimulai tahap Praproduksi (ide, naskah, storyboard); penyuntingan video wajib memakai musik berlisensi Creative Commons (bebas royalti).',
+          'Data vs Informasi & Grafik: Data adalah fakta mentah (daftar harga 15 barang); Informasi adalah hasil olahan bermakna (grafik perbandingan untuk keputusan). Langkah pertama analisis data = menentukan kriteria/tujuan. Persentase bagian dari total 100% paling tepat memakai Pie Chart (Diagram Lingkaran).'
         ],
         formulasOrRules: [
-          'Fungsi Spreadsheet: =AVERAGE(B2:B20) menghitung rata-rata sel B2 sampai B20; =IF(C2>=75;"Tuntas";"Remedial") memberi keterangan "Tuntas" jika nilai pada sel C2 minimal 75.'
+          'Rumus Spreadsheet: =AVERAGE(B2:B20) menghitung rata-rata | =IF(C2>=75;"Tuntas";"Remedial") memeriksa kelulusan >= 75.'
         ],
-        thinkingPattern: 'Ingat kata kunci soal: "grafik Word ikut berubah otomatis" = Paste Special -> Link; "buat sertifikat massal dari tabel" = Mail Merge; "persentase proporsi 100%" = Pie Chart (Diagram Lingkaran).',
+        thinkingPattern: 'Kata kunci Integrasi & Data: grafik Word ikut update otomatis = Paste Special Link; sertifikat massal = Mail Merge; persentase total 100% = Pie Chart.',
         sources: [
           {
             title: 'Katalog Informatika Kelas IX — SIBI Kemendikdasmen',
@@ -325,19 +325,23 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
         ]
       },
       {
-        title: 'Bab 5, 6, & 8 · Perawatan Perangkat, Sistem Komputer, LAN, & Keamanan Digital',
-        summary: 'Memahami prinsip kerja inti perangkat keras komputer, jaringan komputer lokal di sekolah, prosedur merawat komputer secara aman, serta kesadaran menjaga jejak digital dan melindungi data pribadi dari kejahatan siber.',
+        title: 'Bab 5, 6, & 8 · Sistem Bilangan Biner, Perangkat Komputer, Jaringan, & Keamanan Siber',
+        summary: 'Memahami sistem bilangan biner komputer, perbedaan memori RAM dan ROM, cakupan jaringan LAN/MAN/WAN dan alamat IP, perawatan perangkat yang aman, enkripsi dasar, serta perlindungan dari kejahatan siber.',
         keyPoints: [
-          'Perawatan Komputer yang Aman: Jauhkan makanan dan cairan minuman dari meja komputer guna mencegah korsleting listrik dan kerusakan komponen. Matikan komputer selalu melalui menu Shut Down agar sistem operasi dan berkas tidak rusak. Sebelum mencabut flashdisk, klik Safely Remove Hardware agar proses baca-tulis data berhenti aman.',
-          'Sistem Pemroses & Jaringan Lokal: CPU (Central Processing Unit) merupakan pusat pemroses dan pengendali seluruh instruksi program komputer. Jaringan komputer yang menghubungkan perangkat dalam satu gedung sekolah atau laboratorium disebut LAN (Local Area Network).',
-          'Jejak Digital & Cyberbullying: Setiap unggahan atau komentar daring meninggalkan Jejak Digital yang sulit dihapus permanen dan berdampak pada reputasi masa depan. Tindakan mengejek atau mempermalukan orang lain di dunia maya termasuk Cyberbullying.',
-          'Keamanan Siber (Phishing & 2FA): Phishing adalah penipuan melalui tautan atau situs tiruan untuk mencuri data sensitif (NIK, kata sandi, kode OTP, rekening). Untuk mencegah pembobolan akun, aktifkan Autentikasi Dua Faktor (2FA) yang meminta kode verifikasi kedua setelah kata sandi.'
+          'Sistem Bilangan Biner (Basis 2) & Perawatan Komputer: Komputer bekerja memakai angka biner (0 dan 1). Jauhkan makanan/minuman dari komputer (cegah korsleting), matikan lewat menu Shut Down, dan klik Safely Remove Hardware sebelum mencabut flashdisk.',
+          'Sistem Pemroses & Memori (CPU, RAM, ROM): CPU adalah otak pemroses instruksi. RAM bersifat sementara/volatile (data hilang saat listrik mati) untuk menjalankan program aktif; ROM bersifat permanen/non-volatile menyimpan firmware booting (BIOS); SSD/HDD menyimpan berkas pengguna jangka panjang.',
+          'Jaringan (LAN, MAN, WAN, IP Address) & Keamanan Siber: LAN = jaringan satu gedung/lab; MAN = antarkota/wilayah; WAN = antarpulau/negara; setiap perangkat di jaringan dikenali lewat IP Address. Jejak Digital bersifat permanen. Cyberbullying adalah perundungan daring; Phishing adalah jebakan tautan palsu pencuri NIK/password/OTP; Enkripsi (misal Caesar Cipher) menyandikan pesan; dan 2FA menambah kode verifikasi kedua agar akun aman.'
         ],
         formulasOrRules: [
-          'Langkah Keamanan Akun: Password kuat + aktifkan 2FA + jangan pernah memasukkan NIK/password/kode OTP pada tautan mencurigakan.'
+          'Konversi Biner -> Desimal: Kalikan tiap digit dari kanan dengan 2^0, 2^1, 2^2, 2^3... Contoh: 10110(biner) = 16 + 0 + 4 + 2 + 0 = 22(desimal).',
+          'Desimal -> Biner: Bagi 2 berulang dan catat sisanya dari bawah ke atas. Contoh: 13 : 2 -> sisa 1, 0, 1, 1 => 1101(biner).'
         ],
-        thinkingPattern: 'Kenali istilah cepat: pusat pemroses komputer = CPU; jaringan satu gedung = LAN; tautan palsu pencuri password/OTP = Phishing; verifikasi kode kedua saat login = 2FA.',
+        thinkingPattern: 'Untuk konversi Biner cepat, ingat bobot posisi dari kiri (5 bit): 16 - 8 - 4 - 2 - 1. Contoh 10110 = 16 + 4 + 2 = 22. Bedakan memori: hilang saat mati = RAM; permanen booting = ROM.',
         sources: [
+          {
+            title: 'Kompas Skola — 4 Sistem Bilangan Komputer (Desimal, Biner, Oktal, Heksadesimal)',
+            url: 'https://www.kompas.com/skola/read/2023/02/24/163000669/4-bilangan-komputer--desimal-biner-oktal-dan-heksadesimal?page=all'
+          },
           {
             title: 'Badan Siber dan Sandi Negara (BSSN) — Literasi Keamanan Siber',
             url: 'https://bssn.go.id'
@@ -352,28 +356,27 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'IPS',
     blockColor: 'bg-[#d97706]',
     accentHex: '#d97706',
-    description: 'Tema 1 Manusia dan Perubahan (Perubahan Sosial, Globalisasi, Kearifan Lokal) & Tema 2 Perkembangan Ekonomi Digital',
+    description: 'Tema 1 Perubahan Sosial, Modernisasi, Globalisasi & Kearifan Lokal; Tema 2 Sejarah Uang, Bank/LKBB, & Ekonomi Digital',
     materiTitle: 'Materi Inti Wajib Paham: IPS Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa IPS SMP/MTs Kelas IX Edisi Revisi PDF — Kemendikbudristek & Modul Pendamping IPS Terpadu',
+      title: 'Buku Siswa IPS SMP/MTs Kelas IX Edisi Revisi PDF — Kemendikbudristek & Modul MGMP IPS Sidoarjo',
       url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/IPS_BS_KLS_IX_Rev_.pdf'
     },
     materiSections: [
       {
         title: 'Tema 1 · Manusia dan Perubahan (Perubahan Sosial, Modernisasi, Globalisasi, & Kearifan Lokal)',
-        summary: 'Perubahan sosial adalah perubahan pada lembaga kemasyarakatan yang memengaruhi sistem nilai, sikap, dan pola perilaku masyarakat. Tema ini membahas bentuk perubahan sosial, faktor pendorong dan penghambat, modernisasi, dampak globalisasi, dan pelestarian kearifan lokal Nusantara.',
+        summary: 'Perubahan sosial adalah perubahan lembaga kemasyarakatan yang memengaruhi sistem nilai, sikap, dan perilaku masyarakat. Tema ini merinci klasifikasi perubahan sosial, faktor pendorong-penghambat, dampak globalisasi, dan pelestarian kearifan lokal Nusantara.',
         keyPoints: [
-          'Bentuk Perubahan Sosial: Evolusi adalah perubahan sangat lambat bertahap dalam waktu lama; Revolusi adalah perubahan cepat yang mengubah sendi pokok kehidupan. Planned Change adalah perubahan yang sengaja direncanakan oleh agen perubahan (seperti pembangunan terprogram oleh pemerintah).',
-          'Faktor Internal & Penghambat Perubahan Sosial: Faktor pendorong dari dalam masyarakat (internal) meliputi bertambah atau berkurangnya jumlah penduduk, penemuan baru, konflik internal, dan pemberontakan. Faktor penghambat meliputi sikap masyarakat tradisional yang kaku dan berprasangka buruk terhadap hal baru.',
-          'Discovery vs Invention & Akulturasi: Discovery adalah penemuan unsur/ide baru pertama kali; ketika sudah diakui, diproduksi, dan diterapkan luas oleh masyarakat disebut Invention. Akulturasi adalah perpaduan dua unsur budaya berbeda tanpa menghilangkan ciri kepribadian budaya asli.',
-          'Cultural Shock vs Cultural Lag: Cultural Shock (gegar budaya) adalah kebingungan atau keguncangan batin saat menghadapi nilai budaya baru secara tiba-tiba. Cultural Lag (ketertinggalan budaya) adalah ketimpangan saat teknologi fisik melesat maju tetapi aturan/kesadaran perilaku masyarakat tertinggal jauh.',
-          'Modernisasi, Globalisasi, & Kearifan Lokal Sidoarjo: Modernisasi berorientasi pada rasionalitas dan IPTEK tanpa meniru gaya hidup Barat secara buta (Westernisasi). Menurut Alex Inkeles, manusia modern terbuka pada pengalaman baru, berorientasi masa depan, dan menghargai waktu. Globalisasi ekonomi ditandai hadirnya perusahaan multinasional dan ekspor-impor. Tradisi Nyadran (sedekah laut nelayan Sidoarjo) adalah kearifan lokal; pelestarian budaya dengan terjun langsung mempraktikkan tradisi/kesenian disebut Culture Experience (berbeda dengan Culture Knowledge yang hanya mempelajari informasinya).'
+          'Klasifikasi Bentuk Perubahan Sosial: (1) Berdasarkan waktu: Evolusi (lambat bertahap) vs Revolusi (cepat mendasar); (2) Berdasarkan pengaruh: Kecil (gaya rambut/mode) vs Besar (industrialisasi); (3) Berdasarkan perencanaan: Planned Change (direncanakan pemerintah/agen perubahan, misal tol & wajib belajar) vs Unplanned Change (bencana alam).',
+          'Faktor Penyebab & Penghambat: Faktor internal = perubahan jumlah penduduk, penemuan baru, konflik, pemberontakan; faktor eksternal = bencana alam, peperangan, dan pengaruh budaya asing. Faktor penghambat = sikap tradisional kaku dan prasangka buruk terhadap hal baru.',
+          'Discovery-Invention, Akulturasi, Cultural Shock-Lag: Discovery (penemuan baru awal) -> Invention (diakui dan dipakai massal masyarakat). Akulturasi = perpaduan budaya tanpa menghilangkan jati diri asli. Cultural Shock = bingung/kaget menghadapi budaya baru; Cultural Lag = kesadaran/aturan sosial tertinggal dari kemajuan teknologi fisik.',
+          'Modernisasi, Dampak Globalisasi, & Kearifan Lokal: Modernisasi mengutamakan IPTEK dan rasionalitas (Alex Inkeles: terbuka hal baru, berorientasi masa depan, hargai waktu). Dampak negatif globalisasi meliputi Westernisasi (meniru gaya hidup Barat secara buta), Konsumerisme (boros belanja), Hedonisme (mengutamakan kesenangan semata), dan Demoralisasi. Tradisi Nyadran nelayan Sidoarjo dilestarikan melalui Culture Experience (terjun langsung mempraktikkan) dan Culture Knowledge (mempelajari informasinya).'
         ],
         formulasOrRules: [
           'Tahapan Penemuan: Discovery (penemuan awal) -> Invention (diakui & diterapkan masyarakat).',
-          'Cultural Shock = bingung menghadapi budaya baru | Cultural Lag = kesadaran/aturan tertinggal dari kemajuan teknologi.'
+          'Cultural Shock = bingung hadapi budaya baru | Cultural Lag = aturan/perilaku tertinggal dari teknologi.'
         ],
-        thinkingPattern: 'Jika teknologi canggih sudah ada tetapi perilaku/aturan warganya tertinggal -> Cultural Lag. Jika ikut langsung menari atau mempraktikkan tradisi daerah -> Culture Experience.',
+        thinkingPattern: 'Bedakan dampak globalisasi: meniru gaya hidup Barat tanpa seleksi = Westernisasi; mengejar kesenangan semata = Hedonisme; perilaku tertinggal dari kemajuan alat/teknologi = Cultural Lag.',
         sources: [
           {
             title: 'Buku Siswa IPS Kelas IX Edisi Revisi PDF — Kemendikbudristek',
@@ -386,31 +389,27 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
         ]
       },
       {
-        title: 'Tema 2 · Perkembangan Ekonomi Digital (Sejarah Uang, Bank/LKBB, Masyarakat Jaringan, & Literasi Finansial)',
-        summary: 'Ekonomi digital memadukan jaringan internet dan teknologi pembayaran elektronik dalam aktivitas perdagangan dan keuangan. Tema ini membahas sejarah uang, peran Bank Sentral dan LKBB, masyarakat jaringan (Network Society), serta pengelolaan keuangan pribadi yang cerdas.',
+        title: 'Tema 2 · Perkembangan Ekonomi Digital (Uang, Bank/LKBB, Masyarakat Jaringan, & Literasi Finansial)',
+        summary: 'Ekonomi digital memadukan jaringan internet dan layanan pembayaran modern dalam aktivitas perdagangan. Tema ini membahas sejarah dan jenis uang, peran Bank Sentral-Bank Umum-LKBB, masyarakat jaringan, serta literasi keuangan pelajar.',
         keyPoints: [
-          'Sejarah, Syarat, & Fungsi Uang: Sistem barter terhambat oleh sulitnya menemukan kecocokan kebutuhan ganda (double coincidence of wants). Syarat uang Divisibility berarti uang mudah dibagi ke dalam berbagai satuan pecahan tanpa mengurangi nilainya. Fungsi asli uang meliputi Alat Tukar dan Satuan Hitung (mengukur dan membandingkan nilai harga barang).',
-          'Bank Sentral dan LKBB: Bank Indonesia (BI) berperan sebagai Bank Sentral Republik Indonesia. Lembaga Keuangan Bukan Bank (LKBB) antara lain Pegadaian (penyalur kredit dengan jaminan barang bergerak/emas sesuai hukum gadai) dan Perusahaan Asuransi (penghimpun premi untuk menanggung risiko kesehatan, jiwa, atau kerugian).',
-          'Masyarakat Jaringan (Network Society) & Prinsip REP: Menurut Manuel Castells, masyarakat modern terhubung jaringan digital lintas ruang dan waktu serta meninggalkan jejak digital permanen. Prinsip kewarganegaraan digital REP meliputi Educate (meningkatkan literasi dan verifikasi berita anti-hoaks) serta Protect (melindungi kerahasiaan data pribadi seperti NIK, kata sandi, dan kode OTP).',
-          'E-Commerce, Fintech, & Literasi Finansial: Jual beli lewat lokapasar daring disebut E-Commerce, sedangkan layanan pembayaran QRIS dan dompet digital disebut Financial Technology (Fintech). Kemudahan promo daring dapat memicu belanja impulsif (impulsive buying). Pelajar wajib mendahulukan kebutuhan pokok (needs) sebelum keinginan (wants), mencatat arus kas (pemasukan dan pengeluaran), serta rutin menabung.'
+          'Sejarah, Fungsi, & Jenis Uang: Barter terhambat oleh sulitnya double coincidence of wants. Syarat Divisibility berarti uang mudah dibagi ke pecahan kecil tanpa turun nilainya. Fungsi asli uang: Alat Tukar dan Satuan Hitung (penunjuk nilai harga); fungsi turunan: penyimpan nilai dan pemindah kekayaan. Jenis uang meliputi Uang Kartal (uang kertas dan logam sah dari BI), Uang Giral (cek, bilyet giro), serta Uang Elektronik / QRIS.',
+          'Bank Sentral, Bank Umum, BPR, & LKBB: Bank Indonesia (BI) adalah Bank Sentral pengatur kebijakan moneter dan sistem pembayaran rupiah; Bank Umum menghimpun giro/tabungan dan memberi layanan transaksi lengkap; BPR melayani tabungan dan kredit rakyat tanpa jasa lalu lintas giro. LKBB meliputi Pegadaian (kredit jaminan barang bergerak/emas), Asuransi (premi penanggung risiko), Dana Pensiun, dan Pasar Modal (saham/obligasi diawasi OJK).',
+          'Masyarakat Jaringan (Network Society) & Prinsip REP: Menurut Manuel Castells, masyarakat modern terhubung jaringan digital lintas batas dan meninggalkan jejak digital permanen. Prinsip REP: Respect (saling hormat), Educate (literasi & cek fakta anti-hoaks), Protect (lindungi NIK, sandi, dan OTP).',
+          'E-Commerce, Fintech, & Literasi Finansial: Jual beli lokapasar daring = E-Commerce; pembayaran QRIS/dompet digital = Fintech. Waspadai belanja impulsif (impulsive buying); utamakan kebutuhan pokok (needs) di atas keinginan (wants), catat arus kas, dan sisihkan tabungan.'
         ],
         formulasOrRules: [
-          'Anggaran Keuangan 50-30-20: 50% Kebutuhan Pokok, 30% Keinginan, dan 20% Tabungan, Dana Darurat, dan Investasi.',
-          'Prinsip 2L OJK: Pastikan lembaga investasi/keuangan bersifat LEGAL (berizin resmi) dan LOGIS (keuntungan masuk akal).'
+          'Anggaran 50-30-20: 50% Kebutuhan Pokok | 30% Keinginan | 20% Tabungan, Dana Darurat, dan Investasi.',
+          'Prinsip 2L OJK: Pastikan lembaga keuangan LEGAL (berizin resmi OJK/BI) dan LOGIS (keuntungan masuk akal).'
         ],
-        thinkingPattern: 'Kata kunci Tema 2: cek hoaks = Educate; jaga NIK & OTP = Protect; kredit jaminan emas = Pegadaian; bayar premi risiko = Asuransi; porsi 20% = Tabungan/Dana Darurat/Investasi.',
+        thinkingPattern: 'Kenali lembaga & layanan: atur kebijakan rupiah & sistem pembayaran = Bank Indonesia; gadai emas = Pegadaian; bayar premi risiko = Asuransi; porsi 20% = Tabungan/Dana Darurat.',
         sources: [
+          {
+            title: 'Kompas Skola — Perbedaan Bank Sentral, Bank Umum, dan BPR',
+            url: 'https://www.kompas.com/skola/read/2025/05/07/220000069/perbedaan-bank-sentral-bank-umum-dan-bpr'
+          },
           {
             title: 'Ruangguru — Literasi Finansial: Pengertian, Manfaat, & Penerapan',
             url: 'https://www.ruangguru.com/blog/literasi-finansial'
-          },
-          {
-            title: 'OJK Sikapi Uangmu — Edukasi Keuangan & Prinsip 2L',
-            url: 'https://sikapiuangmu.ojk.go.id'
-          },
-          {
-            title: 'Bank Indonesia — Edukasi Sistem Pembayaran & QRIS',
-            url: 'https://www.bi.go.id'
           }
         ]
       }
@@ -422,28 +421,26 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'PAI & BP',
     blockColor: 'bg-[#15803d]',
     accentHex: '#15803d',
-    description: 'Bab 1 Semangat Mencari Ilmu & Waqaf, Bab 2 Iman Hari Akhir, Bab 3 Adab Pergaulan, Bab 4 Penyembelihan, Akikah & Kurban',
+    description: 'Bab 1 Ilmu & Waqaf, Bab 2 Iman Hari Akhir, Bab 3 Adab Pergaulan, Bab 4 Sembelih-Akikah-Kurban, Bab 5 Daulah Usmani',
     materiTitle: 'Materi Inti Wajib Paham: PAI & Budi Pekerti Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa PAI dan Budi Pekerti SMP/MTs Kelas IX — Kemendikbudristek (SIBI) & Kementerian Agama RI',
+      title: 'Buku Siswa PAI dan Budi Pekerti SMP/MTs Kelas IX — Kemendikbudristek (SIBI) & Modul MGMP PAI Sidoarjo',
       url: 'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-islam-dan-budi-pekerti-untuk-smpmts-kelas-ix'
     },
     materiSections: [
       {
         title: 'Bab 1 · Meraih Kesuksesan dengan Semangat Mencari Ilmu & Tajwid Waqaf',
-        summary: 'Islam menempatkan orang beriman dan berilmu pada derajat yang mulia. Bab ini membahas dalil Al-Qur\'an dan hadis tentang kewajiban menuntut ilmu, adab seorang pelajar, tokoh ilmuwan muslim masa Daulah Abbasiyah, serta tanda baca berhenti (waqaf) dalam Al-Qur\'an.',
+        summary: 'Islam memuliakan orang beriman dan berilmu. Bab ini membahas dalil Al-Qur\'an dan hadis tentang kewajiban menuntut ilmu, adab pelajar, tokoh ilmuwan muslim, serta panduan lengkap tanda berhenti (waqaf) dalam Al-Qur\'an.',
         keyPoints: [
-          'Dalil Al-Qur\'an tentang Ilmu: Q.S. Al-Mujadilah [58] ayat 11 menegaskan Allah Swt. mengangkat derajat orang beriman dan berilmu beberapa derajat. Q.S. Az-Zumar [39] ayat 9 menyebut orang berakal sehat yang berpikir jernih dan mengambil pelajaran sebagai Ulul Albab.',
-          'Hukum & Adab Menuntut Ilmu: Berdasarkan H.R. Ibnu Abdil Barri, menuntut ilmu hukumnya Fardu Ain (wajib bagi setiap muslim dan muslimah). Penuntut ilmu wajib menghormati guru, bersikap rendah hati (tawadu\'), serta mengamalkan dan mengajarkan ilmunya.',
-          'Cendekiawan Muslim Masa Kejayaan: Di pusat keilmuan Baitul Hikmah lahir Al-Khawarizmi, ilmuwan muslim penemu konsep aljabar (kitab Al-Jabr wal Muqabalah) dan cikal bakal algoritma.'
+          'Dalil & Hukum Ilmu: Q.S. Al-Mujadilah [58]: 11 menegaskan Allah Swt. mengangkat derajat orang beriman dan berilmu beberapa derajat. Q.S. Az-Zumar [39]: 9 menyebut orang berakal sehat yang berpikir jernih sebagai Ulul Albab. Menurut H.R. Ibnu Abdil Barri, menuntut ilmu hukumnya Fardu Ain (wajib bagi setiap muslim dan muslimah).',
+          'Adab Pelajar & Ilmuwan Muslim: Wajib menghormati guru, bersikap tawadu\' (rendah hati), dan mengamalkan ilmu. Di Baitul Hikmah Baghdad lahir Al-Khawarizmi, penemu aljabar (Al-Jabr wal Muqabalah) dan pelopor algoritma.',
+          'Enam Tanda Waqaf Wajib Hafal: (1) Waqaf Lazim (مـ) = WAJIB berhenti; (2) Al-Waslu Aula (صلى) = lebih utama menyambung; (3) Al-Waqfu Aula (قلى) = lebih utama berhenti; (4) Waqaf Jaiz (ج) = boleh berhenti atau lanjut; (5) Waqaf Laa Washal (لا) = DILARANG berhenti di tengah ayat; (6) Waqaf Mu\'anaqah (∴ ... ∴) = berhenti di SALAH SATU dari dua titik tiga saja.'
         ],
         formulasOrRules: [
-          'Tanda Waqaf Lazim (مـ): WAJIB berhenti sejenak pada tanda ini agar makna ayat tidak berubah.',
-          'Tanda Waqaf Al-Waslu Aula (صلى): LEBIH UTAMA menyambung/meneruskan bacaan ayat.',
-          'Tanda Waqaf Al-Waqfu Aula (قلى): LEBIH UTAMA berhenti sejenak lalu melanjutkan bacaan.',
-          'Tanda Waqaf Jaiz (ج): Boleh berhenti dan boleh langsung menyambung bacaan.'
+          'Waqaf Lazim (مـ) = Wajib berhenti | Laa Washal (لا) = Dilarang berhenti | Mu\'anaqah (∴) = Berhenti di salah satu tanda saja.',
+          'Al-Waslu Aula (صلى) = Lebih utama lanjut | Al-Waqfu Aula (قلى) = Lebih utama berhenti | Jaiz (ج) = Boleh berhenti/lanjut.'
         ],
-        thinkingPattern: 'Ingat singkatan tanda waqaf: huruf Mim (مـ) = Waqaf Lazim (wajib berhenti); صلى (shad-lam-ya) = Washal (lebih utama lanjut); قلى (qaf-lam-ya) = Waqaf (lebih utama berhenti).',
+        thinkingPattern: 'Ingat singkatan huruf waqaf: Mim (مـ) = Lazim wajib berhenti; La (لا) = Larangan berhenti; Shad-Lam-Ya (صلى) = Washal lanjut; Qaf-Lam-Ya (قلى) = Waqaf berhenti.',
         sources: [
           {
             title: 'Buku PAI & Budi Pekerti Kelas IX — SIBI Kemendikdasmen',
@@ -457,17 +454,17 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
       },
       {
         title: 'Bab 2 & Bab 3 · Meyakini Hari Akhir & Adab Pergaulan Islami',
-        summary: 'Iman kepada Hari Akhir adalah Rukun Iman ke-5 yang meyakini hancurnya alam semesta beserta kehidupan akhirat yang kekal. Bab 3 melengkapinya dengan tuntunan adab pergaulan Islami terhadap teman sebaya, orang tua, anak yang lebih muda, lawan jenis, dan etika bermedia sosial.',
+        summary: 'Iman kepada Hari Akhir adalah Rukun Iman ke-5 yang menumbuhkan rasa tanggung jawab atas setiap perbuatan. Bab 3 melengkapinya dengan etika pergaulan Islami dan kewajiban tabayyun dalam bermedia sosial.',
         keyPoints: [
-          'Kiamat Sugra vs Kiamat Kubra & Kepastian Waktunya: Kiamat Sugra (kiamat kecil) adalah berakhirnya kehidupan sebagian makhluk seperti kematian seseorang dan bencana alam. Kiamat Kubra (kiamat besar) adalah hancurnya seluruh alam semesta secara serentak sebagaimana digambarkan dalam Q.S. Al-Qari\'ah. Menurut Q.S. Al-A\'raf [7]: 187, waktu pasti kiamat hanya diketahui Allah Swt. semata. Secara sains, ahli astronomi memperkirakan matahari kehabisan bahan bakar hidrogen sekitar 6,5 miliar tahun lagi.',
-          'Enam Tahapan Akhirat Berurutan: (1) Alam Barzakh (alam kubur/penyekat), (2) Yaumul Ba\'ats (hari kebangkitan dari kubur), (3) Yaumul Mahsyar (hari berkumpul di Padang Mahsyar), (4) Yaumul Hisab (perhitungan amal), (5) Yaumul Mizan (penimbangan amal baik dan buruk), dan (6) Yaumul Jaza\' (hari pembalasan surga atau neraka).',
-          'Adab Pergaulan & Tabayyun: Prinsip Q.S. Al-Hujurat [49]: 6 mewajibkan Tabayyun (meneliti kebenaran sumber berita sebelum membagikannya). Terhadap teman sebaya wajib saling menghormati privasi, berempati, dan tidak memutus pembicaraan. Terhadap orang lebih tua bertutur kata lemah lembut dan santun. Terhadap anak lebih muda bersikap menyayangi, tidak merundung, dan memberi keteladanan baik. Terhadap lawan jenis dilarang melakukan Khalwat (berdua-duaan di tempat sepi tersembunyi tanpa mahram).'
+          'Kiamat Sugra vs Kubra: Kiamat Sugra (kecil) adalah berakhirnya kehidupan sebagian makhluk (kematian manusia, gempa/bencana, rusaknya alam sekitar). Kiamat Kubra (besar) adalah hancurnya seluruh alam semesta serentak (Q.S. Al-Qari\'ah) yang didahului tanda besar seperti terbitnya matahari dari barat, munculnya Dajjal, Ya\'juj Ma\'juj, dan turunnya Nabi Isa a.s. Menurut Q.S. Al-A\'raf [7]: 187, waktu kiamat hanya diketahui Allah Swt. (astronomi memprediksi hidrogen matahari habis ~6,5 miliar tahun lagi).',
+          'Enam Tahapan Akhirat Berurutan: (1) Alam Barzakh (alam kubur), (2) Yaumul Ba\'ats (dibangkitkan), (3) Yaumul Mahsyar (dikumpulkan), (4) Yaumul Hisab (dihitung amal), (5) Yaumul Mizan (ditimbang amal), dan (6) Yaumul Jaza\' (pembalasan surga/neraka).',
+          'Adab Pergaulan & Tabayyun: Q.S. Al-Hujurat [49]: 6 mewajibkan Tabayyun (klarifikasi kebenaran berita sebelum menyebarluaskannya). Hormati privasi teman sebaya, bertutur lembut kepada orang tua, menyayangi yang lebih muda, serta jauhi Khalwat (berdua-duaan di tempat sepi tanpa mahram).'
         ],
         formulasOrRules: [
-          'Urutan Tahapan Akhirat: Barzakh -> Ba\'ats -> Mahsyar -> Hisab -> Mizan -> Jaza\'.',
-          'Tabayyun = klarifikasi kebenaran berita (Q.S. Al-Hujurat: 6) | Khalwat = berdua-duaan bukan mahram di tempat sepi.'
+          'Tahapan Akhirat: Barzakh -> Ba\'ats -> Mahsyar -> Hisab -> Mizan -> Jaza\'.',
+          'Tabayyun (Q.S. Al-Hujurat: 6) = Cek kebenaran informasi | Khalwat = Berdua-duaan non-mahram di tempat sunyi.'
         ],
-        thinkingPattern: 'Hafalkan arti istilah akhirat: Barzakh (kubur), Ba\'ats (bangkit), Mahsyar (berkumpul), Hisab (hitung), Mizan (timbang), Jaza\' (balas).',
+        thinkingPattern: 'Hafalkan beda istilah akhirat: Ba\'ats = bangkit; Mahsyar = kumpul; Hisab = hitung; Mizan = timbang; Jaza\' = balas.',
         sources: [
           {
             title: 'Qur\'an Kemenag RI — Q.S. Al-A\'raf: 187, Al-Qari\'ah, & Al-Hujurat: 6',
@@ -477,25 +474,44 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
       },
       {
         title: 'Bab 4 · Penyembelihan Hewan, Ibadah Akikah, & Ibadah Kurban',
-        summary: 'Memahami aturan syariat menyembelih hewan agar daging halal dikonsumsi, beserta ketentuan jumlah hewan, waktu pelaksanaan, pembagian daging, dan dalil ibadah akikah maupun kurban.',
+        summary: 'Memahami syarat syariat penyembelihan hewan agar halal dikonsumsi beserta ketentuan lengkap waktu, jumlah hewan, dan pembagian daging ibadah akikah maupun kurban.',
         keyPoints: [
-          'Tata Cara & Alat Penyembelihan Hewan: Berdasarkan hadis Nabi saw., alat sembelih harus tajam dan DILARANG terbuat dari tulang, kuku, dan gigi. Penyembelih wajib memutus tiga saluran di leher: saluran pernapasan (hulqum), saluran makanan (mari\'), dan dua urat nadi leher (wadajain). Saat menyembelih disunahkan membaca Basmalah, salawat kepada Nabi, dan takbir.',
-          'Ibadah Akikah: Penyembelihan kambing/domba sebagai wujud syukur atas kelahiran bayi. Waktu paling utama adalah hari ke-7 setelah kelahiran (H.R. Ibnu Majah). Ketentuan hewannya: anak laki-laki = 2 ekor kambing, anak perempuan = 1 ekor kambing (jika kembar 1 putra dan 1 putri = 3 ekor kambing). Daging akikah sunah dibagikan dalam keadaan sudah dimasak (MATANG).',
-          'Ibadah Kurban (Q.S. Al-Kautsar [108]: 1-3): Perintah salat dan berkurban dilaksanakan setelah salat Iduladha pada tanggal 10 Zulhijah hingga akhir hari Tasyrik (11, 12, dan 13 Zulhijah). Satu kambing untuk 1 orang, sedangkan 1 ekor sapi/kerbau/unta berlaku patungan maksimal 7 orang. Daging kurban dibagikan dalam keadaan MENTAH.'
+          'Syariat Penyembelihan Hewan: Penyembelih harus beragama Islam, berakal sehat, dan mumayyiz; hewan dalam keadaan halal dan hidup; alat sembelih harus tajam dan HARAM dari tulang, kuku, dan gigi. Wajib memutus tiga saluran leher: napas (hulqum), makan (mari\'), dan dua urat nadi (wadajain) disertai Basmalah, salawat, dan takbir.',
+          'Ibadah Akikah: Syukur atas kelahiran anak, paling utama hari ke-7 (H.R. Ibnu Majah). Ketentuan: anak laki-laki = 2 kambing, anak perempuan = 1 kambing (kembar 1 putra 1 putri = 3 kambing). Daging disunahkan dibagikan dalam keadaan MATANG.',
+          'Ibadah Kurban (Q.S. Al-Kautsar [108]: 1-3): Dilaksanakan 10 Zulhijah setelah salat Id sampai 13 Zulhijah (hari Tasyrik). 1 kambing untuk 1 orang; 1 sapi/kerbau/unta maksimal patungan 7 orang. Daging dibagikan MENTAH dengan anjuran 3 bagian: 1/3 untuk shohibul kurban dan keluarga, 1/3 untuk tetangga/kerabat, dan 1/3 untuk fakir miskin.'
         ],
         formulasOrRules: [
-          'Akikah: Hari ke-7 kelahiran | Laki-laki = 2 kambing, Perempuan = 1 kambing | Daging dibagikan MATANG.',
-          'Kurban: 10-13 Zulhijah (Iduladha & Tasyrik) | 1 Sapi maksimal 7 orang | Daging dibagikan MENTAH.'
+          'Akikah: Hari ke-7 | Putra = 2 kambing, Putri = 1 kambing | Dibagikan MATANG.',
+          'Kurban: 10-13 Zulhijah | 1 Sapi maks. 7 orang | Dibagikan MENTAH (1/3 keluarga, 1/3 tetangga, 1/3 fakir miskin).'
         ],
-        thinkingPattern: 'Perbedaan kunci Akikah vs Kurban: Akikah untuk kelahiran bayi hari ke-7 dan dibagikan MATANG; Kurban tanggal 10-13 Zulhijah (Q.S. Al-Kautsar: 1-3) dan dibagikan MENTAH. Alat sembelih haram: tulang, kuku, gigi.',
+        thinkingPattern: 'Bandingkan Akikah vs Kurban: Akikah = hari ke-7 & daging MATANG; Kurban = 10-13 Zulhijah & daging MENTAH (1/3 masing-masing).',
         sources: [
           {
             title: 'Kompas Skola — Materi PAI Kelas 9: Penyembelihan, Akikah, & Kurban',
             url: 'https://www.kompas.com/skola/read/2026/11/03/200000669/kunci-jawaban-pai-kelas-9-halaman-110--penyembelihan-hewan-akikah-dan?page=all'
+          }
+        ]
+      },
+      {
+        title: 'Bab 5 · Mengapresiasi Peradaban Daulah Usmani (Turki Usmani)',
+        summary: 'Daulah Usmani (Ottoman) adalah kekhalifahan Islam besar yang berdiri sekitar tahun 1299 M di Anatolia dan berjasa menyatukan wilayah Asia Barat, Afrika Utara, hingga Eropa Timur serta mewariskan kemajuan arsitektur dan hukum.',
+        keyPoints: [
+          'Pendiri & Masa Kejayaan Awal: Didirikan oleh Usman I (Usman bin Ertugrul) pada akhir abad ke-13 di Anatolia (Turki). Puncak penaklukan awal dicapai oleh Sultan Muhammad II (Al-Fatih) yang berhasil menaklukkan kota Konstantinopel pada 29 Mei 1453 M lalu menjadikannya ibu kota (Istanbul) serta mengubah Hagia Sophia menjadi masjid.',
+          'Masa Keemasan & Kemajuan Budaya: Puncak kejayaan hukum, militer, dan pemerintahan berlangsung pada masa Sultan Sulaiman I (Al-Qanuni / The Magnificent) yang menyusun kitab undang-undang Qanun Usmani. Di bidang arsitektur, lahir arsitek agung Mimar Sinan yang merancang Masjid Agung Suleymaniye dan Masjid Selimiye.',
+          'Faktor Kemunduran & Ibrah: Memasuki abad ke-18 hingga ke-20, Daulah Usmani mengalami pelemahan akibat krisis kepemimpinan, konflik internal militer Janissari, ketertinggalan penguasaan sains-teknologi modern dari Eropa, serta intervensi kekuatan asing hingga dijuluki "The Sick Man of Europe". Pelajar meneladani semangat keberanian Al-Fatih, kecerdasan ilmu, dan keteguhan persatuan.'
+        ],
+        formulasOrRules: [
+          'Tokoh Kunci Daulah Usmani: Usman I (Pendiri, 1299) | Muhammad Al-Fatih (Penakluk Konstantinopel, 1453) | Sulaiman Al-Qanuni (Puncak hukum/keemasan) | Mimar Sinan (Arsitek masjid agung).'
+        ],
+        thinkingPattern: 'Hafalkan pasangan tokoh Usmani: "Pendiri" = Usman I; "Konstantinopel 1453" = Muhammad Al-Fatih; "Hukum Qanun/Puncak Keemasan" = Sulaiman Al-Qanuni; "Arsitek Suleymaniye" = Mimar Sinan.',
+        sources: [
+          {
+            title: 'Kompas Skola — Sejarah Berdirinya Daulah Turki Usmani',
+            url: 'https://www.kompas.com/skola/read/2020/02/14/160000569/sejarah-berdirinya-turki-usmani?page=all'
           },
           {
-            title: 'Buku Siswa PAI & Budi Pekerti Kelas IX — SIBI Kemendikdasmen',
-            url: 'https://buku.kemendikdasmen.go.id/katalog/pendidikan-agama-islam-dan-budi-pekerti-untuk-smpmts-kelas-ix'
+            title: 'Kompas Skola — Sejarah Penaklukan Konstantinopel 1453 oleh Al-Fatih',
+            url: 'https://www.kompas.com/skola/read/2020/11/24/163320569/sejarah-penaklukan-konstantinopel-1453'
           }
         ]
       }
@@ -507,25 +523,25 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'PJOK',
     blockColor: 'bg-[#b91c1c]',
     accentHex: '#b91c1c',
-    description: 'Unit 1 Permainan Invasi, Unit 2 Permainan Net, Unit 3 Permainan Lapangan, & Unit 4 Beladiri (Pencak Silat, Taekwondo, Karate)',
+    description: 'Unit 1 Permainan Invasi, Unit 2 Net, Unit 3 Lapangan, Unit 4 Beladiri, & Kebugaran Jasmani',
     materiTitle: 'Materi Inti Wajib Paham: PJOK Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa PJOK SMP/MTs Kelas IX PDF — Kemendikbudristek & Modul Ajar PJOK Kurikulum Merdeka',
+      title: 'Buku Siswa PJOK SMP/MTs Kelas IX PDF — Kemendikbudristek & Modul Ajar PJOK Sidoarjo',
       url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/PJOK_BS_KLS_IX.pdf'
     },
     materiSections: [
       {
         title: 'Unit 1 & Unit 2 · Permainan Invasi (Sepak Bola, Basket, Bola Tangan) & Permainan Net',
-        summary: 'Permainan invasi adalah olahraga beregu yang menyerang masuk ke daerah pertahanan lawan untuk mencetak gol/poin. Sedangkan permainan net adalah olahraga yang dipisahkan oleh jaring di tengah lapangan tanpa kontak fisik langsung antarpemain.',
+        summary: 'Permainan invasi adalah olahraga beregu yang menerobos daerah pertahanan lawan untuk mencetak poin, sedangkan permainan net adalah olahraga tanpa kontak fisik yang dipisahkan jaring di tengah lapangan.',
         keyPoints: [
-          'Permainan Invasi (Sepak Bola, Basket, Bola Tangan): Dalam sepak bola, umpan datar jarak pendek paling akurat menggunakan kaki bagian dalam dengan ayunan terkontrol; saat lemparan ke dalam (throw-in), kedua telapak kaki wajib tetap menapak tanah di luar garis samping dan bola dilempar dengan dua tangan dari belakang atas kepala. Dalam bola basket, Pivot adalah gerakan berputar bertumpu satu kaki poros untuk melindungi bola, sedangkan Lay-up shoot diawali dua langkah teratur lalu melompat memasukkan bola dekat ring. Dalam bola tangan (handball), pemain maksimal melangkah 3 langkah saat memegang bola.',
-          'Permainan Net (Voli, Bulu Tangkis, Tenis Meja): Dalam bola voli, urutan gerak Smash adalah (1) Awalan -> (2) Tolakan -> (3) Pukulan saat melayang -> (4) Mendarat; sedangkan Blocking adalah bendungan melompat di depan net. Dalam bulu tangkis, pegangan raket seperti berjabat tangan disebut Forehand grip, dan pukulan melambung tinggi jauh ke belakang lapangan lawan disebut pukulan Lob. Dalam tenis meja (ITTF), servis sah wajib melambungkan bola vertikal minimal 16 cm dari telapak tangan terbuka sebelum dipukul, dan pukulan mengiris bertahan berputar balik (backspin) disebut Chop.'
+          'Permainan Invasi: Dalam sepak bola (11 pemain/regu), umpan datar jarak pendek paling akurat memakai kaki bagian dalam; pada throw-in kedua kaki wajib menapak tanah dan bola dilempar dua tangan dari belakang atas kepala. Dalam bola basket (5 pemain/regu), Pivot adalah berputar bertumpu satu kaki poros melindungi bola, dan Lay-up shoot diawali 2 langkah lalu melompat dekat ring. Dalam bola tangan (handball), pemain maksimal melangkah 3 langkah saat memegang bola.',
+          'Permainan Net: Dalam bola voli (6 pemain/regu, set ke-1 s.d. ke-4 reli 25 poin), urutan Smash adalah Awalan -> Tolakan -> Pukulan Melayang -> Mendarat, dan Blocking adalah membendung bola di atas net. Dalam bulu tangkis, pegangan berjabat tangan disebut Forehand grip, dan pukulan lambung jauh ke belakang adalah Lob. Dalam tenis meja (ITTF), servis sah melambungkan bola vertikal minimal 16 cm, dan pukulan iris bertahan backspin disebut Chop.'
         ],
         formulasOrRules: [
-          'Bola Tangan = maksimal 3 langkah memegang bola | Throw-in Sepak Bola = 2 kaki menapak tanah + lempar 2 tangan atas kepala.',
-          'Urutan Smash Voli = Awalan -> Tolakan -> Pukulan Melayang -> Mendarat | Servis Tenis Meja = lambung vertikal minimal 16 cm.'
+          'Handball = maksimal 3 langkah pegang bola | Throw-in Sepak Bola = 2 kaki menapak tanah + lempar 2 tangan atas kepala.',
+          'Smash Voli = Awalan -> Tolakan -> Pukulan Melayang -> Mendarat | Servis Tenis Meja = lambung vertikal min. 16 cm.'
         ],
-        thinkingPattern: 'Invasi = menerobos area lawan (Pivot basket, maksimal 3 langkah handball); Net = dipisah jaring tanpa kontak fisik (Smash/Blocking voli, Lob/Forehand grip bulu tangkis, Chop & servis 16 cm tenis meja).',
+        thinkingPattern: 'Invasi = tembus area lawan (Pivot basket, maks 3 langkah handball); Net = dibatasi jaring (Smash/Block voli, Lob/Forehand grip bulu tangkis, Chop & lambung 16 cm tenis meja).',
         sources: [
           {
             title: 'Buku Siswa PJOK Kelas IX PDF — Kemendikbudristek',
@@ -534,27 +550,26 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
         ]
       },
       {
-        title: 'Unit 3 & Unit 4 · Permainan Lapangan & Seni Beladiri (Pencak Silat, Taekwondo, Karate)',
-        summary: 'Permainan lapangan (striking and fielding) melatih keterampilan gerak memukul bola, berlari ke tiang/base, melempar, dan menangkap bola. Unit 4 membahas penguasaan gerak dasar, kebugaran jasmani, sportivitas, kerja sama tim, dan organisasi resmi seni beladiri Pencak Silat, Taekwondo, dan Karate.',
+        title: 'Unit 3, Unit 4, & Kebugaran Jasmani · Lapangan, Beladiri, & Komponen Kebugaran',
+        summary: 'Mencakup permainan lapangan (kasti, bola bakar, rounders), seni beladiri resmi (Pencak Silat, Taekwondo, Karate), serta latihan komponen kebugaran jasmani untuk menunjang daya tahan tubuh dan sportivitas.',
         keyPoints: [
-          'Permainan Lapangan (Bola Bakar, Kasti, Rounders): Gerak dasarnya meliputi memukul, berlari, melempar, dan menangkap bola; untuk jarak jauh digunakan lemparan melambung dengan ayunan tangan dari atas. Di Bola Bakar, lari langsung melewati semua tiang kembali ke ruang bebas (home run) bernilai 2 poin. Di Bola Kasti, pelari dimatikan dengan melempar bola mengenai bagian tubuh pelari (kecuali kepala). Di Rounders, satu babak lengkap bergantian menjadi pemukul dan penjaga disebut 1 Inning, dan menyentuhkan bola langsung ke pelari sebelum menginjak base disebut Mengetik (tik).',
-          'Pencak Silat (Induk Nasional: IPSI): Seni beladiri warisan Nusantara. Teknik menghindar tanpa kontak fisik disebut Elakan, sedangkan tendangan melengkung memakai punggung kaki disebut Tendangan Sabit.',
-          'Taekwondo (Korea — Induk: PBTI): Berarti seni kaki (Tae) dan tangan (Kwon). Tendangan lurus ke depan disebut Ap Chagi, sedangkan tangkisan bawah melindungi bagian perut bawah/paha disebut Arae Makki.',
-          'Karate (Jepang — Induk: FORKI): Berarti Tangan Kosong (Kara = kosong, Te = tangan). Nomor pertandingannya terdiri atas Kata (peragaan rangkaian jurus) dan Kumite (pertarungan bebas). Pukulan lurus ke depan sambil melangkah searah tangan dan kaki disebut Oi Tsuki, dan tendangan depan lurus disebut Mae Geri. Pembelajaran seluruh cabang olahraga bertujuan meningkatkan keterampilan gerak, kebugaran jasmani, sportivitas, dan kerja sama tim.'
+          'Permainan Lapangan: Lemparan jarak jauh memakai lemparan melambung ayunan atas. Di Bola Bakar, home run bernilai 2 poin. Di Kasti, pelari dimatikan lewat lemparan ke tubuh (selain kepala). Di Rounders, satu babak bergantian memukul dan menjaga disebut 1 Inning, dan menyentuh pelari dengan bola sebelum menginjak base disebut Mengetik (tik).',
+          'Seni Beladiri & Induk Organisasi: Pencak Silat (IPSI) = Elakan (menghindar tanpa kontak), Tendangan Sabit (melengkung punggung kaki). Taekwondo (PBTI, Korea) = Ap Chagi (tendangan depan lurus), Arae Makki (tangkisan bawah). Karate (FORKI, Jepang) = Kata (rangkaian jurus) vs Kumite (pertarungan bebas), Oi Tsuki (pukulan langkah lurus), Mae Geri (tendangan depan lurus).',
+          'Kebugaran Jasmani (Kesehatan & Keterampilan): Kekuatan otot dilatih lewat push-up (lengan), sit-up (perut), back-up (punggung); daya tahan jantung-paru (VO2max) dilatih lari jarak jauh, lari 12 menit (Cooper), atau bleep test; kelincahan (agility) dilatih lewat shuttle run (lari bolak-balik) dan zig-zag; kelentukan (flexibility) lewat cium lutut; kecepatan (speed) lewat sprint 50-60 m.'
         ],
         formulasOrRules: [
-          'Induk Organisasi Beladiri: Pencak Silat = IPSI | Taekwondo = PBTI | Karate = FORKI.',
-          'Istilah Korea (Taekwondo): Chagi = tendangan (Ap Chagi), Makki = tangkisan (Arae Makki) | Jepang (Karate): Geri = tendangan (Mae Geri), Tsuki = pukulan (Oi Tsuki).'
+          'Induk Beladiri: Pencak Silat = IPSI | Taekwondo = PBTI | Karate = FORKI.',
+          'Tes Kebugaran: Daya Tahan Jantung = Lari 12 Menit/Bleep Test | Kelincahan = Shuttle Run | Kekuatan Lengan = Push-Up.'
         ],
-        thinkingPattern: 'Ingat beda akhiran beladiri: akhiran "Chagi/Makki" pasti Taekwondo (PBTI); "Geri/Tsuki/Kata/Kumite" pasti Karate (FORKI); "Elakan/Sabit" milik Pencak Silat (IPSI).',
+        thinkingPattern: 'Akhiran beladiri: "Chagi/Makki" = Taekwondo (PBTI); "Geri/Tsuki/Kata/Kumite" = Karate (FORKI); "Elakan/Sabit" = Pencak Silat (IPSI). Lari bolak-balik cepat = Shuttle Run (kelincahan).',
         sources: [
+          {
+            title: 'Kompas Skola — Kebugaran Jasmani: Pengertian, Komponen, & Bentuk Latihan',
+            url: 'https://www.kompas.com/skola/read/2020/01/24/060000769/kebugaran-jasmani-pengertian-dan-manfaat?page=all'
+          },
           {
             title: 'Kompas Skola — Pencak Silat: Arti, Sejarah, dan Teknik Dasar',
             url: 'https://www.kompas.com/skola/read/2020/03/06/080000569/pencak-silat-arti-sejarahnya-dan-teknik-dasar?page=all'
-          },
-          {
-            title: 'Buku PJOK Kelas IX PDF — Kemendikbudristek',
-            url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/PJOK_BS_KLS_IX.pdf'
           }
         ]
       }
@@ -566,27 +581,26 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'Prakarya',
     blockColor: 'bg-[#0f766e]',
     accentHex: '#0f766e',
-    description: 'Unit 1 Kerajinan Tekstil Bahan Alam & Kearifan Lokal, Unit 2 Kerajinan Tekstil Bahan Buatan (Sintetis) & Kewirausahaan',
+    description: 'Unit 1 Kerajinan Tekstil Bahan Alam & Kearifan Lokal; Unit 2 Tekstil Bahan Buatan, HPP, & Kewirausahaan',
     materiTitle: 'Materi Inti Wajib Paham: Prakarya Kerajinan Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Panduan Guru & Siswa Prakarya: Kerajinan SMP/MTs Kelas IX — Kemendikbudristek & Modul Kearifan Lokal Sidoarjo',
+      title: 'Buku Panduan Guru & Siswa Prakarya: Kerajinan SMP/MTs Kelas IX — Kemendikbudristek & Modul Sidoarjo',
       url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Prakarya_Kerajinan_BG_KLS_IX.pdf'
     },
     materiSections: [
       {
         title: 'Unit 1 · Kerajinan Tekstil Bahan Alam & Kearifan Lokal Daerah',
-        summary: 'Tekstil adalah bahan fleksibel hasil tenunan, rajutan, atau kempaan benang dari pemintalan serat. Unit 1 membahas pengelompokan serat alam tumbuhan dan hewan, desain permukaan vs desain struktur, penguncian warna alami (mordanting), hingga sentra batik khas Sidoarjo.',
+        summary: 'Tekstil adalah bahan fleksibel dari tenunan, rajutan, atau kempaan benang hasil pemintalan serat. Unit 1 membahas serat alam tumbuhan-hewan, desain permukaan vs struktur, fiksasi pewarna alam, prinsip ergonomis, hingga sentra batik Sidoarjo.',
         keyPoints: [
-          'Klasifikasi & Pengolahan Serat Alam: Serat tumbuhan (selulosa) contohnya kapas, rami, eceng gondok, dan pelepah pisang; serat pelepah pisang atau eceng gondok wajib dijemur hingga kering untuk menurunkan kadar air agar tidak berjamur dan membusuk. Serat hewan (protein) contohnya wol dari bulu domba dan serat sutra halus dari kepompong ulat sutra (Bombyx mori).',
-          'Surface Design vs Structural Design: Surface Design adalah menghias permukaan kain yang sudah jadi tanpa mengubah anyaman (membatik, menyulam, sablon, ecoprint). Structural Design adalah menyusun serat atau benang dari awal menjadi struktur produk utuh (menenun benang lungsin dan pakan memakai Alat Tenun Bukan Mesin / ATBM, merajut, dan makrame).',
-          'Prinsip Ergonomis, Jurnal Visual, & Batik Sidoarjo: Perancangan produk wajib mematuhi prinsip Ergonomis (kegunaan, kenyamanan, keluwesan, keamanan, dan keindahan). Dokumentasi awal sketsa dan sampel potensi bahan/motif daerah disebut Jurnal Visual. Di Kabupaten Sidoarjo, sentra batik tulis bersejarah terletak di Kampung Batik Jetis.',
-          'Pewarnaan Alami & Mordanting (Fiksasi): Pencelupan kain dengan ekstrak tumbuhan (indigofera, kayu secang, kunyit) dikunci dengan bahan mordan/fiksasi agar tidak luntur. Kemasan dari karton kraft atau kain blacu berfungsi melindungi produk sekaligus menambah daya tarik estetika.'
+          'Klasifikasi Serat Alam: Serat tumbuhan (selulosa) terbagi atas serat biji (kapas, kapuk), serat batang (rami, kenaf), serat daun (nanas, pandan, mendong), serta serat buah (sabut kelapa). Serat pelepah pisang/eceng gondok dijemur kering agar tidak berjamur. Serat hewan (protein) mencakup wol bulu domba dan sutra dari kepompong Bombyx mori.',
+          'Surface Design vs Structural Design: Surface Design menghias permukaan kain jadi (membatik, menyulam, bordir, sablon, ecoprint dengan pukulan daun). Structural Design menyusun serat/benang menjadi produk utuh (menenun lungsin-pakan memakai ATBM, merajut, makrame).',
+          'Ergonomis, Jurnal Visual, Kemasan, & Batik Jetis: Desain produk memenuhi syarat ergonomis (kegunaan, kenyamanan, keluwesan, keamanan, keindahan). Sketsa ide dan sampel bahan daerah dicatat dalam Jurnal Visual. Sentra batik khas Sidoarjo berada di Kampung Batik Jetis. Kemasan karton kraft/blacu melindungi produk, memudahkan distribusi, memberi identitas merek, serta menambah nilai jual.'
         ],
         formulasOrRules: [
-          'Hasil Bahan Pengunci Warna (Mordan/Fiksasi): TAWAS -> warna cerah/terang | KAPUR -> warna sedang/kecokelatan | TUNJUNG -> warna tua/gelap.',
-          '4 Tahapan Pembuatan Karya: (1) Perencanaan -> (2) Pelaksanaan -> (3) Penyelesaian Akhir / Finishing (gunting sisa benang, penyetrikaan, & quality control) -> (4) Penyajian / Kemasan.'
+          'Mordanting / Fiksasi Warna Alam: TAWAS -> warna cerah/terang | KAPUR -> warna sedang/kecokelatan | TUNJUNG -> warna tua/gelap.',
+          '4 Tahap Pembuatan Karya: Perencanaan -> Pelaksanaan -> Finishing (quality control) -> Penyajian/Kemasan.'
         ],
-        thinkingPattern: 'Bedakan Surface vs Structural: menghias kain jadi (batik/sulam/sablon) = Surface Design; menyusun benang lungsin & pakan menjadi kain (tenun ATBM, rajut, makrame) = Structural Design. Ingat fiksasi: Tawas = Terang, Tunjung = Tua/Gelap.',
+        thinkingPattern: 'Hias kain jadi (batik, ecoprint, sulam) = Surface Design; susun benang lungsin-pakan jadi kain = Structural Design. Fiksasi: Tawas = Terang, Tunjung = Tua/Gelap.',
         sources: [
           {
             title: 'Buku Prakarya Kerajinan Kelas IX PDF — Kemendikbudristek',
@@ -599,19 +613,18 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
         ]
       },
       {
-        title: 'Unit 2 · Kerajinan Tekstil Bahan Buatan (Sintetis) & Kewirausahaan',
-        summary: 'Serat sintetis dibuat melalui proses polimerisasi kimiawi bahan turunan minyak bumi atau batu bara, sedangkan serat semisintetis berasal dari regenerasi selulosa kayu. Unit 2 mengulas sifat serat buatan, inovasi daur ulang botol PET, teknik kerajinan modern, display pameran, dan RAB.',
+        title: 'Unit 2 · Kerajinan Tekstil Bahan Buatan (Sintetis), Teknik Modern, & Perhitungan HPP/RAB',
+        summary: 'Serat sintetis dibuat dari polimer turunan minyak bumi/batu bara, sedangkan serat semisintetis berasal dari selulosa kayu. Unit 2 mengulas sifat serat buatan, daur ulang botol PET, teknik kerajinan modern, display pameran, serta perhitungan HPP dan harga jual.',
         keyPoints: [
-          'Jenis & Sifat Serat Sintetis/Semisintetis: Poliester, nilon, dan akrilik bersifat sangat kuat, tahan gesekan, tidak mudah kusut, dan cepat kering, tetapi sensitif panas (mudah meleleh jika disetrika bersuhu terlalu tinggi) dan bersifat non-biodegradable (sangat sulit terurai alami di tanah). Spandeks (lycra) sangat elastis untuk pakaian olahraga dan baju renang. Rayon (viskosa) tergolong serat semisintetis berbahan selulosa kayu yang terasa lembut, dingin, dan mampu menyerap keringat.',
-          'Inovasi Daur Ulang Botol Plastik PET: Limbah botol plastik PET didaur ulang oleh industri tekstil modern menjadi serat poliester daur ulang (recycled polyester) yang ramah lingkungan.',
-          'Teknik Kerajinan Tekstil Modern: (1) Sablon Sublimasi Digital mencetak motif penuh warna pada kain poliester memakai tinta khusus dan mesin heat press; (2) Quilting menyatukan dua lapis kain berisi dakron lalu dijahit tindas sehingga timbul dan empuk; (3) Patchwork (menyambung potongan kain perca) & Aplikasi (menempel kain perca); (4) Makrame membuat tas/hiasan dinding lewat seni menyimpul tali nilon/kur; dan (5) Bros/gantungan kunci dari kain flanel (felt sintetis) berfungsi sebagai benda hias/aksesori.',
-          'RAB, Display, & Tujuan Prakarya: Komponen bahan baku langsung dalam Rancangan Anggaran Biaya (RAB) pembuatan tas kanvas meliputi kain kanvas, benang jahit, dan resleting. Menata karya di pameran kelas agar menarik pengunjung disebut Display. Tujuan utama Prakarya kelas IX adalah menumbuhkan kreativitas, jiwa wirausaha, pelestarian kearifan lokal, dan kepedulian produk ramah lingkungan.'
+          'Sifat Serat Sintetis/Semisintetis & Daur Ulang: Poliester, nilon, dan akrilik sangat kuat, awet, cepat kering, tetapi mudah meleleh pada suhu tinggi dan non-biodegradable. Spandeks (lycra) sangat elastis (baju renang/olahraga). Rayon (viskosa) adalah serat semisintetis berbahan selulosa kayu yang lembut, dingin, dan menyerap keringat. Botol plastik PET didaur ulang menjadi recycled polyester.',
+          'Teknik Modern: Sablon Sublimasi Digital memakai tinta khusus dan mesin heat press pada poliester; Quilting menyatukan 2 lapis kain berisi dakron lalu dijahit tindas sehingga empuk timbul; Patchwork menyambung kain perca; Makrame menyimpul tali nilon/kur; Flanel (felt) banyak untuk bros/aksesori.',
+          'RAB, HPP, Display, & Kewirausahaan: Bahan baku langsung pada RAB tas kanvas meliputi kain kanvas, benang jahit, dan resleting. Display menata produk secara menarik saat pameran. Wirausahawan menghitung Harga Pokok Produksi (HPP) sebelum menetapkan harga jual.'
         ],
         formulasOrRules: [
-          'Aturan Setrika Kain Sintetis (Nilon/Poliester/Satin): Gunakan suhu RENDAH karena serat plastiknya mudah meleleh terkena panas tinggi.',
-          'Kata Kunci Teknik: Quilting = 2 kain + dakron timbul | Patchwork = sambung kain perca | Makrame = simpul tali | Sublimasi = tinta heat press pada poliester.'
+          'Aturan Setrika Kain Sintetis (Nilon/Poliester): Pakai suhu RENDAH agar serat plastik tidak meleleh.',
+          'Perhitungan Usaha: HPP per unit = Total Biaya Produksi / Jumlah Produk | Harga Jual = HPP + Laba yang diharapkan.'
         ],
-        thinkingPattern: 'Kenali istilah cepat Unit 2: bahan elastis baju renang = Spandeks/Lycra; semisintetis dingin serap keringat = Rayon/Viskosa; 2 kain + dakron jahit tindas = Quilting; cetak mesin heat press = Sublimasi.',
+        thinkingPattern: 'Jika ada soal RAB/kewirausahaan: jumlahkan seluruh biaya bahan + tenaga kerja lalu bagi jumlah unit untuk mendapat HPP per buah, kemudian tambahkan persentase laba untuk memperoleh harga jual.',
         sources: [
           {
             title: 'Kompas Skola — Jenis dan Karakteristik Kerajinan Tekstil',
@@ -631,26 +644,26 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'Matematika',
     blockColor: 'bg-[#dc2626]',
     accentHex: '#dc2626',
-    description: 'Bab 1 Sistem Persamaan Linear Dua Variabel (SPLDV), Bab 2 Bangun Ruang & Perubahan Proporsional, Bab 3 Transformasi Geometri',
+    description: 'Bab 1 SPLDV, Bab 2 Bangun Ruang Sisi Datar-Lengkung & Perubahan Proporsional, Bab 3 Transformasi Geometri',
     materiTitle: 'Materi Inti Wajib Paham: Matematika SMP/MTs Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa Matematika SMP/MTs Kelas IX Kurikulum Merdeka (Yosep Dwi Kristanto, dkk. — Kemendikbudristek SIBI) & Modul MGMP Matematika Sidoarjo',
+      title: 'Buku Siswa Matematika SMP/MTs Kelas IX Kurikulum Merdeka (Kemendikbudristek SIBI) & Modul MGMP Matematika Sidoarjo',
       url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Matematika_BS_KLS_IX.pdf'
     },
     materiSections: [
       {
         title: 'Bab 1 · Sistem Persamaan Linear Dua Variabel (SPLDV)',
-        summary: 'Sistem Persamaan Linear Dua Variabel (SPLDV) adalah sistem yang terdiri atas dua persamaan linear berpangkat satu dengan dua variabel yang sama (misalnya x dan y), ditulis dalam bentuk umum ax + by = c dan dx + ey = f. Penyelesaian SPLDV mencari pasangan nilai (x, y) yang memenuhi kedua persamaan secara bersamaan.',
+        summary: 'SPLDV terdiri atas dua persamaan linear berpangkat satu dengan dua variabel yang sama (ax + by = c dan dx + ey = f) untuk mencari pasangan nilai (x, y) yang memenuhi keduanya sekaligus.',
         keyPoints: [
-          'Empat Metode Penyelesaian SPLDV: (1) Metode Grafik mencari titik potong dua garis pada bidang Kartesius; (2) Metode Substitusi mengganti satu variabel ke persamaan lain; (3) Metode Eliminasi menyamakan koefisien salah satu variabel lalu mengurangkan/menjumlahkannya; (4) Metode Campuran menggabungkan eliminasi lalu substitusi agar cepat dan akurat.',
-          'Kedudukan Dua Garis SPLDV: Garis berpotongan di 1 titik memiliki TEPAT SATU penyelesaian; garis berimpit (kelipatan persis, contoh 2x+y=6 dan 4x+2y=12) memiliki TAK HINGGA penyelesaian; garis sejajar (koefisien x dan y sebanding, konstanta berbeda, contoh x+2y=5 dan 2x+4y=14) TIDAK MEMILIKI penyelesaian.',
-          'SPLDV Bentuk Pecahan & Soal Cerita Kontekstual: Untuk bentuk pecahan seperti 6/x + 6/y = 5, misalkan a = 1/x dan b = 1/y agar menjadi linear biasa. Untuk soal cerita (harga paket UMKM, tarif parkir motor-mobil, keliling persegi panjang K = 2(p + l), serta soal umur/bilangan), ubah kalimat cerita ke model matematika x dan y terlebih dahulu.'
+          'Empat Metode Penyelesaian: (1) Grafik (titik potong dua garis); (2) Substitusi (mengganti variabel); (3) Eliminasi (menyamakan koefisien lalu menjumlah/mengurangi); (4) Campuran (eliminasi lalu substitusi agar cepat dan tepat).',
+          'Kedudukan Dua Garis SPLDV: Berpotongan = tepat 1 solusi; Berimpit (kelipatan sama, misal 2x+y=6 dan 4x+2y=12) = tak hingga solusi; Sejajar (koefisien x,y sebanding tetapi konstanta beda) = tidak memiliki solusi.',
+          'SPLDV Pecahan & Soal Cerita: Bentuk 6/x + 6/y = 5 diselesaikan dengan memisalkan a = 1/x dan b = 1/y. Soal cerita harga paket belanja, tarif parkir, keliling kebun K = 2(p+l), dan selisih bilangan diubah dahulu menjadi dua persamaan linear.'
         ],
         formulasOrRules: [
-          'Bentuk Umum: ax + by = c | Keliling Persegi Panjang: K = 2(p + l) | Luas: L = p x l.',
-          'Pemisalan SPLDV Pecahan: a = 1/x dan b = 1/y -> cari nilai a dan b dahulu, lalu balik x = 1/a dan y = 1/b.'
+          'Model Umum: ax + by = c | Keliling Persegi Panjang: K = 2(p + l) | Luas: L = p x l.',
+          'SPLDV Pecahan: Misalkan a = 1/x dan b = 1/y, selesaikan linearnya, lalu balik x = 1/a dan y = 1/b.'
         ],
-        thinkingPattern: 'Untuk soal cerita SPLDV (paket belanja, parkir, atau keliling kebun), selalu tuliskan definisi x dan y di kertas buram, susun 2 persamaan, pakai Eliminasi untuk menghapus variabel termudah, lalu substitusi untuk memperoleh variabel kedua.',
+        thinkingPattern: 'Pada soal cerita SPLDV, selalu tulis pemisalan x dan y di awal, bentuk 2 persamaan, eliminasi variabel berkoefisien paling mudah, lalu substitusi.',
         sources: [
           {
             title: 'Buku Siswa Matematika Kelas IX PDF — Kemendikbudristek SIBI',
@@ -664,18 +677,17 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
       },
       {
         title: 'Bab 2 · Bangun Ruang Sisi Datar, Sisi Lengkung, & Perubahan Proporsional',
-        summary: 'Bab ini memadukan perhitungan luas permukaan dan volume Bangun Ruang Sisi Datar (prisma dan limas) serta Bangun Ruang Sisi Lengkung (tabung, kerucut, dan bola), termasuk gabungan dua bangun ruang dan pengaruh perubahan skala ukuran secara proporsional.',
+        summary: 'Membahas luas permukaan dan volume Kubus, Balok, Prisma, Limas, Tabung, Kerucut, dan Bola (termasuk belahan bola padat), bangun ruang gabungan, serta pengaruh perubahan faktor skala ukuran.',
         keyPoints: [
-          'Bangun Ruang Sisi Datar (Prisma & Limas): Volume Prisma = Luas Alas x tinggi prisma; Luas Permukaan Prisma = 2 x Luas Alas + (Keliling Alas x t). Volume Limas = 1/3 x Luas Alas x t; Luas Permukaan Limas = Luas Alas + jumlah luas seluruh segitiga sisi tegak (tinggi segitiga tegak dicari via Pythagoras: s_tegak = akar(t_limas^2 + (1/2 sisi)^2)).',
-          'Tabung, Kerucut, dan Bola: Tabung memiliki 3 sisi, 2 rusuk lengkung, 0 titik sudut. Kerucut memiliki 2 sisi, 1 rusuk lengkung, 1 titik puncak, serta garis pelukis s = akar(r^2 + t^2). Bola memiliki 1 sisi lengkung tanpa rusuk dan titik sudut. Gunakan pi = 22/7 jika r kelipatan 7, atau pi = 3,14 untuk angka lain.',
-          'Gabungan Bangun Ruang & Perubahan Proporsional: Pada luas permukaan tabung tanpa tutup (misal celengan) atau bangun gabungan tabung-kerucut, sisi yang tertutup atau berimpit TIDAK ikut dihitung; hanya hitung sisi yang tampak di permukaan luar! Jika ukuran panjang bangun ruang diperbesar dengan faktor skala k, luas permukaannya berubah menjadi k^2 kali semula dan volumenya berubah menjadi k^3 kali semula.'
+          'Bangun Ruang Sisi Datar: Kubus sisi s memiliki V = s^3, L = 6s^2, diagonal bidang = s akar 2, diagonal ruang = s akar 3. Volume Prisma = L_alas x t; Volume Limas = 1/3 x L_alas x t, dan L_permukaan limas = L_alas + jumlah luas segitiga tegak (tinggi segitiga tegak dicari via Pythagoras).',
+          'Tabung, Kerucut, & Bola: Tabung (3 sisi, 2 rusuk lengkung), Kerucut (2 sisi, 1 titik puncak, garis pelukis s = akar(r^2 + t^2)), Bola (1 sisi lengkung). Perhatikan jebakan Belahan Bola: setengah bola BERONGGA luas permukaannya 2 x pi x r^2, sedangkan belahan bola PADAT (pejal tertutup penampang lingkaran) luasnya = 2 x pi x r^2 + pi x r^2 = 3 x pi x r^2!',
+          'Bangun Gabungan & Perubahan Proporsional: Pada tabung tanpa tutup atau bangun gabungan tabung-kerucut, sisi yang saling berimpit di dalam TIDAK dihitung pada luas permukaan luar. Jika panjang rusuk/jari-jari diperbesar k kali, luas berubah menjadi k^2 kali dan volume berubah menjadi k^3 kali.'
         ],
         formulasOrRules: [
-          'Tabung: V = pi x r^2 x t | L_selimut = 2 x pi x r x t | L_penuh = 2 x pi x r x (r + t) | L_tanpa_tutup = pi x r^2 + 2 x pi x r x t.',
-          'Kerucut: V = (1/3) x pi x r^2 x t | L_selimut = pi x r x s | Bola: V = (4/3) x pi x r^3 | L_bola = 4 x pi x r^2.',
-          'Perubahan Ukuran Skala k: Panjang baru = k x lama | Luas baru = k^2 x lama | Volume baru = k^3 x lama.'
+          'Tabung: V = pi.r^2.t | L_tanpa_tutup = pi.r^2 + 2.pi.r.t | Kerucut: V = 1/3.pi.r^2.t | L_selimut = pi.r.s.',
+          'Bola: V = 4/3.pi.r^3 | L_bola = 4.pi.r^2 | Belahan Bola Padat (pejal): L = 3.pi.r^2 | Skala k: L_baru = k^2.L, V_baru = k^3.V.'
         ],
-        thinkingPattern: 'Jika soal menyebut "tanpa tutup" atau "bangun gabungan", gambar sketsanya dan buang sisi alas/tutup yang saling menempel. Untuk soal pembesaran skala k, ingat cepat: Luas dikali k^2, Volume dikali k^3!',
+        thinkingPattern: 'Hati-hati dua jebakan SAS Matematika: (1) belahan bola PADAT memakai 3.pi.r^2 (karena ada alas lingkaran datar), bukan 2.pi.r^2; (2) bila jari-jari berubah k kali, volume berubah k^3 kali!',
         sources: [
           {
             title: 'Ruangguru — Rumus Luas Permukaan & Volume Bangun Ruang',
@@ -689,18 +701,18 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
       },
       {
         title: 'Bab 3 · Transformasi Geometri (Translasi, Refleksi, Rotasi, & Dilatasi)',
-        summary: 'Transformasi geometri adalah pemindahan atau pengubahan ukuran suatu titik maupun bangun pada bidang koordinat Kartesius. Translasi, refleksi, dan rotasi disebut transformasi kaku (isometri) karena hanya mengubah posisi tanpa mengubah ukuran, sedangkan dilatasi mengubah ukuran bangun secara sebangun.',
+        summary: 'Mempelajari perpindahan posisi (isometri: translasi, refleksi, rotasi) dan pengubahan ukuran (dilatasi) pada bidang koordinat Kartesius, baik berpusat di O(0,0) maupun di titik sembarang P(a, b).',
         keyPoints: [
-          'Translasi (Pergeseran): Memindahkan titik (x, y) oleh vektor translasi T(a, b) menghasilkan bayangan (x + a, y + b). Jika digeser berurutan oleh T1(a, b) dan T2(c, d), cukup jumlahkan komponennya: (x + a + c, y + b + d).',
-          'Refleksi (Pencerminan): Sumbu-X -> (x, -y); Sumbu-Y -> (-x, y); Titik asal O(0,0) -> (-x, -y); Garis y = x -> (y, x); Garis y = -x -> (-y, -x); Garis vertikal x = h -> (2h - x, y); Garis horizontal y = k -> (x, 2k - y).',
-          'Rotasi (Perputaran) Pusat O(0,0): Sudut +90 derajat (berlawanan jarum jam) -> (-y, x); Sudut -90 derajat (searah jarum jam / +270 derajat) -> (y, -x); Sudut 180 derajat -> (-x, -y).',
-          'Dilatasi (Perkalian Skala): Pusat O(0,0) dengan faktor skala k mengubah titik (x, y) menjadi (kx, ky). Nilai k negatif akan memperbesar/memperkecil sekaligus membalik arah. Luas bangun bayangan hasil dilatasi skala k menjadi k^2 x Luas awal.'
+          'Translasi T(a, b): Titik (x, y) bergeser menjadi (x + a, y + b). Jika mencari titik asal sebelum digeser T(a, b), kurangkan bayangan: (x\' - a, y\' - b).',
+          'Refleksi (Pencerminan): sb-X -> (x, -y); sb-Y -> (-x, y); pusat O(0,0) -> (-x, -y); garis y = x -> (y, x); garis y = -x -> (-y, -x); garis x = h -> (2h - x, y); garis y = k -> (x, 2k - y).',
+          'Rotasi Pusat O(0,0) & P(a,b): Sudut +90 derajat -> (-y, x); sudut -90 derajat (+270 derajat) -> (y, -x); sudut 180 derajat -> (-x, -y). Jika pusatnya P(a, b), kurangkan (x-a, y-b) terlebih dahulu, putar, lalu tambahkan kembali (a, b).',
+          'Dilatasi Pusat O(0,0) & Pusat P(a, b): Pusat O(0,0) skala k mengubah (x, y) menjadi (kx, ky). Pusat P(a, b) skala k mengubah (x, y) menjadi (a + k(x - a), b + k(y - b)). Luas bangun bayangan selalu menjadi k^2 x Luas awal.'
         ],
         formulasOrRules: [
-          'Translasi T(a, b): (x, y) -> (x + a, y + b) | Dilatasi [O, k]: (x, y) -> (kx, ky) & L_bayangan = k^2 x L_awal.',
-          'Refleksi: sb-X -> (x, -y) | sb-Y -> (-x, y) | y=x -> (y, x) | x=h -> (2h - x, y) | Rotasi +90 -> (-y, x) | -90 -> (y, -x).'
+          'Dilatasi Pusat P(a, b) faktor skala k: x\' = a + k(x - a), y\' = b + k(y - b) | Luas bayangan = k^2 x Luas awal.',
+          'Refleksi garis x = h -> (2h - x, y) | Rotasi O(0,0): +90 -> (-y, x), -90 -> (y, -x), 180 -> (-x, -y).'
         ],
-        thinkingPattern: 'Hafalkan perbedaan arah rotasi terhadap O(0,0): +90 derajat (berlawanan jarum jam) membalik koordinat dan menegatifkan y menjadi (-y, x), sedangkan -90 derajat (searah jarum jam) menjadi (y, -x). Untuk garis x = h, cukup ganti x dengan (2h - x).',
+        thinkingPattern: 'Jika pusat dilatasi atau rotasi BUKAN (0,0) melainkan P(a, b), ingat pola "geser ke nol, transformasikan, kembalikan ke P(a, b)": x\' = a + k(x - a).',
         sources: [
           {
             title: 'Ruangguru — Pengertian, Jenis, dan Rumus Transformasi Geometri',
@@ -720,30 +732,34 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
     shortName: 'PKN',
     blockColor: 'bg-[#be123c]',
     accentHex: '#be123c',
-    description: 'Bab 1 Pancasila, UUD 1945, Bhinneka Tunggal Ika & NKRI; Bab 2 Hak & Kewajiban Warga Negara; Bab 3 Kemerdekaan Berpendapat',
+    description: 'Bab 1 Pancasila, Dinamika Penerapan, Ideologi Terbuka & Hierarki UU; Bab 2 Hak & Kewajiban; Bab 3 Kemerdekaan Berpendapat',
     materiTitle: 'Materi Inti Wajib Paham: Pendidikan Pancasila SMP/MTs Kelas IX (Kurikulum Merdeka)',
     textbookReference: {
-      title: 'Buku Siswa Pendidikan Pancasila SMP/MTs Kelas IX Kurikulum Merdeka (Yudha Dana Prahara, dkk. — Kemendikbudristek SIBI) & Modul MGMP PPKn Sidoarjo',
+      title: 'Buku Siswa Pendidikan Pancasila SMP/MTs Kelas IX Kurikulum Merdeka (Kemendikbudristek SIBI) & Modul MGMP PPKn Sidoarjo',
       url: 'https://buku.kemendikdasmen.go.id/hasil-penilaian/99e4e7a1-5fff-4b63-8563-9ac5eb3ed78d?type=btpcatalogue'
     },
     materiSections: [
       {
-        title: 'Bab 1 · Hubungan Pancasila dengan UUD NRI 1945, Bhinneka Tunggal Ika, & NKRI',
-        summary: 'Pancasila, UUD NRI Tahun 1945, Bhinneka Tunggal Ika, dan NKRI merupakan empat pilar kebangsaan yang saling menjiwai dalam satu kesatuan sistem ketatanegaraan Indonesia. Pancasila menjadi sumber nilai dan dasar filsafat negara, UUD 1945 menjadi landasan konstitusional tertulis, Bhinneka Tunggal Ika menjadi perekat keberagaman, dan NKRI menjadi wadah kedaulatan bangsa.',
+        title: 'Bab 1 · Pancasila, UUD 1945, Dinamika Sejarah, Ideologi Terbuka, & Hierarki Peraturan',
+        summary: 'Memahami kedudukan Pancasila, UUD NRI 1945, Bhinneka Tunggal Ika, dan NKRI sebagai satu kesatuan pilar kebangsaan, dinamika penerapan Pancasila dari masa ke masa, sifat ideologi terbuka, serta tata urutan perundang-undangan nasional.',
         keyPoints: [
-          'Hubungan Formal dan Material Pancasila dengan UUD 1945: Secara formal, Pancasila tercantum sah dalam Alinea IV Pembukaan UUD NRI Tahun 1945 dan berkedudukan sebagai kaidah dasar negara yang fundamental (tidak boleh diubah siapa pun karena mengubah Pembukaan berarti membubarkan NKRI hasil Proklamasi 17 Agustus 1945). Secara material, seluruh pasal UUD 1945 dan aturan di bawahnya (UU No. 12 Tahun 2011) harus bersumber pada nilai Pancasila.',
-          'Empat Pokok Pikiran Pembukaan UUD 1945: (1) Pokok Pikiran Persatuan = penjelmaan Sila ke-3; (2) Pokok Pikiran Keadilan Sosial = penjelmaan Sila ke-5; (3) Pokok Pikiran Kedaulatan Rakyat = penjelmaan Sila ke-4; dan (4) Pokok Pikiran Ketuhanan Yang Maha Esa menurut dasar kemanusiaan yang adil dan beradab = penjelmaan Sila ke-1 dan Sila ke-2.',
-          'Bhinneka Tunggal Ika & Keutuhan NKRI: Semboyan Bhinneka Tunggal Ika (diambil dari Kitab Sutasoma karya Mpu Tantular) berarti "berbeda-beda tetapi tetap satu jua", yang sejalan dengan Sila ke-3 untuk mencegah perundungan atau konflik SARA. Pasal 1 ayat (1) menetapkan negara Indonesia adalah Negara Kesatuan yang berbentuk Republik, dan Pasal 37 ayat (5) menegaskan bentuk NKRI tidak dapat diubah.'
+          'Hubungan Formal-Material & Pokok Pikiran Pembukaan UUD 1945: Secara formal Pancasila termuat pada Alinea IV Pembukaan UUD 1945 sebagai kaidah fundamental negara (tidak boleh diubah). Secara material, aturan dalam UU No. 12 Tahun 2011 bersumber pada Pancasila (Hierarki: UUD 1945 -> Tap MPR -> UU/Perppu -> PP -> Perpres -> Perda Provinsi -> Perda Kab/Kota). Pokok Pikiran: I Persatuan (Sila 3), II Keadilan Sosial (Sila 5), III Kedaulatan Rakyat (Sila 4), IV Ketuhanan-Kemanusiaan (Sila 1 & 2).',
+          'Dinamika Pancasila dari Masa ke Masa: (1) Awal Kemerdekaan (1945-1959) diwarnai pemberontakan PKI Madiun 1948, DI/TII, RMS; (2) Orde Lama (1959-1966) muncul penyimpangan Demokrasi Terpimpin & Dekrit Presiden 5 Juli 1959 serta G30S/PKI; (3) Orde Baru bertekad melaksanakan Pancasila secara murni dan konsekuen meski praktik kebebasan terbatas; (4) Era Reformasi menghadapi tantangan globalisasi dan penyalahgunaan kebebasan.',
+          'Pancasila Ideologi Terbuka & Bhinneka Tunggal Ika: Ideologi terbuka memiliki 3 dimensi nilai: Nilai Dasar (tetap/abadi 5 sila), Nilai Instrumental (penjabaran pasal UUD/UU yang dinamis), dan Nilai Praksis (perwujudan nyata sehari-hari). Semboyan Bhinneka Tunggal Ika dari Kitab Sutasoma (Mpu Tantular) menjaga persatuan NKRI (Pasal 1(1) & 37(5) UUD 1945).'
         ],
         formulasOrRules: [
-          '4 Pilar: Pancasila = Roh/Sumber Nilai | UUD 1945 = Konstitusi Tertulis | Bhinneka Tunggal Ika = Perekat Sosial | NKRI = Wadah Negara.',
-          'Pokok Pikiran Pembukaan UUD 1945: I Persatuan (Sila 3) | II Keadilan Sosial (Sila 5) | III Kedaulatan Rakyat (Sila 4) | IV Ketuhanan & Kemanusiaan (Sila 1 & 2).'
+          'Hierarki UU No. 12/2011: 1. UUD 1945 -> 2. Tap MPR -> 3. UU/Perppu -> 4. PP -> 5. Perpres -> 6. Perda Prov -> 7. Perda Kab/Kota.',
+          '3 Nilai Ideologi Terbuka: Nilai Dasar (5 Sila tetap) | Nilai Instrumental (UU/PP penjabaran) | Nilai Praksis (praktik keseharian).'
         ],
-        thinkingPattern: 'Jika ditanya hubungan Pancasila dengan Pembukaan UUD 1945: fokus pada Alinea IV (letak rumusan Pancasila) dan status Pancasila sebagai sumber dari segala sumber hukum nasional yang menyebabkan Pembukaan UUD 1945 tidak boleh diubah.',
+        thinkingPattern: 'Jika ditanya contoh pemberontakan pengganti ideologi 1945-1959 = PKI Madiun/DI-TII; jika ditanya penjabaran Pancasila dalam bentuk UU atau peraturan pemerintah = Nilai Instrumental; praktik tolong-menolong nyata = Nilai Praksis.',
         sources: [
           {
             title: 'Katalog Resmi Buku Pendidikan Pancasila Kelas IX — SIBI Kemendikdasmen',
             url: 'https://buku.kemendikdasmen.go.id/hasil-penilaian/99e4e7a1-5fff-4b63-8563-9ac5eb3ed78d?type=btpcatalogue'
+          },
+          {
+            title: 'Kompas Skola — Penerapan Pancasila dari Masa ke Masa',
+            url: 'https://www.kompas.com/skola/read/2021/04/14/152113969/penerapan-pancasila-dari-masa-ke-masa'
           },
           {
             title: 'Kompas Skola — Hubungan Pancasila dengan Pembukaan UUD 1945',
@@ -753,16 +769,16 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
       },
       {
         title: 'Bab 2 · Hak dan Kewajiban Warga Negara Secara Seimbang',
-        summary: 'Hak warga negara adalah segala sesuatu yang seharusnya diterima atau diperoleh seseorang secara sah dari negara, sedangkan kewajiban warga negara adalah segala sesuatu yang harus dilaksanakan dengan penuh tanggung jawab sesuai hukum. Pelaksanaan hak dan kewajiban harus berjalan harmonis dan seimbang.',
+        summary: 'Hak adalah sesuatu yang semestinya diperoleh warga negara secara sah, sedangkan kewajiban adalah sesuatu yang wajib ditunaikan penuh tanggung jawab. Keduanya harus berjalan harmonis dan seimbang.',
         keyPoints: [
-          'Prinsip Harmonisasi Hak dan Kewajiban: Seseorang tidak boleh menuntut hak secara berlebihan sambil mengabaikan kewajiban (misalnya siswa menuntut fasilitas Wi-Fi gratis tetapi merusak meja kelas atau melanggar tata tertib). Kewajiban harus dilaksanakan dengan tanggung jawab agar hak orang lain tidak terganggu.',
-          'Pasal-Pasal Penting Hak & Kewajiban dalam UUD NRI Tahun 1945: Pasal 27 ayat (1) = persamaan kedudukan di dalam hukum & pemerintahan; Pasal 27 ayat (2) = hak atas pekerjaan & penghidupan layak; Pasal 27 ayat (3) = hak dan kewajiban ikut serta upaya pembelaan negara; Pasal 23A = kewajiban membayar pajak untuk pembangunan; Pasal 30 ayat (1) = hak & kewajiban usaha pertahanan dan keamanan negara (Sishankamrata); Pasal 31 ayat (1)-(2) = hak mendapat pendidikan & kewajiban mengikuti pendidikan dasar.',
-          'Pembatasan HAM & Kasus Pengingkaran Kewajiban: Pasal 28J ayat (1)-(2) menegaskan setiap orang wajib menghormati hak asasi orang lain dan tunduk pada pembatasan undang-undang demi moral, nilai agama, keamanan, dan ketertiban umum. Contoh pengingkaran kewajiban: membuang sampah ke sungai, menerobos rambu lalu lintas, dan mangkir pajak.'
+          'Harmonisasi Hak & Kewajiban: Menuntut hak tanpa menjalankan kewajiban menimbulkan ketimpangan (misal menuntut fasilitas bersih namun merusak sarana kelas).',
+          'Pasal UUD NRI 1945 Wajib Hafal: Pasal 27(1) persamaan hukum & pemerintahan; 27(2) pekerjaan & penghidupan layak; 27(3) bela negara; 23A pajak untuk negara; 30(1) pertahanan dan keamanan negara (Sishankamrata); 31(1)-(2) hak & kewajiban pendidikan dasar.',
+          'Pembatasan HAM & Pengingkaran Kewajiban: Pasal 28J(1)-(2) mewajibkan penghormatan HAM orang lain serta tunduk pada pembatasan undang-undang demi ketertiban umum. Contoh pengingkaran kewajiban: buang sampah sembarangan, melanggar lalu lintas, dan mangkir pajak.'
         ],
         formulasOrRules: [
-          'Pasal 27(1): Hukum & Pemerintahan | 27(2): Pekerjaan Layak | 27(3): Bela Negara | 23A: Pajak | 30(1): Hankam | 31: Pendidikan | 28J: Hormati HAM Orang Lain.'
+          'Pasal Kunci: 27(1) Hukum | 27(2) Pekerjaan Layak | 27(3) Bela Negara | 23A Pajak | 30(1) Hankam | 31 Pendidikan | 28J Batasan HAM.'
         ],
-        thinkingPattern: 'Cocokkan kata kunci soal dengan pasal UUD 1945: "persamaan hukum" = 27(1); "pekerjaan layak" = 27(2); "bela negara" = 27(3); "pendidikan dasar" = 31; "membatasi hak demi ketertiban umum" = 28J ayat (2).',
+        thinkingPattern: 'Cocokkan kata kunci pasal: "persamaan hukum" = 27(1); "bela negara" = 27(3); "pendidikan dasar" = 31; "patuh aturan demi ketertiban umum" = 28J ayat (2).',
         sources: [
           {
             title: 'Kompas Skola — Hak Warga Negara Indonesia dalam UUD 1945',
@@ -776,17 +792,17 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
       },
       {
         title: 'Bab 3 · Kemerdekaan Berpendapat pada Era Keterbukaan Informasi',
-        summary: 'Kemerdekaan berpendapat adalah hak konstitusional setiap warga negara untuk menyampaikan pikiran, kritik, dan gagasan secara lisan maupun tulisan secara bebas namun bertanggung jawab. Di era keterbukaan informasi digital, kebebasan ini wajib disertai etika, data faktual, dan kepatuhan pada hukum.',
+        summary: 'Kemerdekaan berpendapat merupakan hak konstitusional warga negara untuk menyampaikan pikiran dan kritik secara bebas namun bertanggung jawab berlandaskan data, etika, dan hukum.',
         keyPoints: [
-          'Jaminan Konstitusi & UU No. 9 Tahun 1998: Kebebasan berserikat, berkumpul, dan berpendapat dijamin Pasal 28 serta Pasal 28E ayat (3) UUD 1945, sementara hak memperoleh informasi dijamin Pasal 28F. Penyampaian pendapat di muka umum (unjuk rasa, pawai, rapat umum, mimbar bebas) diatur dalam UU No. 9 Tahun 1998 dengan 5 asas: keseimbangan hak-kewajiban, musyawarah mufakat, kepastian hukum-keadilan, proporsionalitas, dan manfaat.',
-          'Tata Cara & Batasan Penyampaian Aspirasi: Penyelenggara unjuk rasa di muka umum wajib menyampaikan pemberitahuan tertulis kepada Polri paling lambat 3 x 24 jam sebelum kegiatan, serta dilarang dilakukan di istana presiden, tempat ibadah, instalasi militer, rumah sakit, atau objek vital nasional tanpa aturan khusus.',
-          'Keterbukaan Informasi Publik (UU No. 14/2008) & Kanal Resmi: Masyarakat berhak meminta informasi publik melalui PPID atau menyampaikan pengaduan layanan lewat SP4N-LAPOR! dan musyawarah OSIS/DPRD. Namun ada informasi dikecualikan (rahasia pertahanan negara, rekam medis/data pribadi). Di media sosial, kritik wajib berbasis data, menghindari hoaks, ujaran kebencian, dan doxing, serta meneladani Sila ke-3 dan ke-4.'
+          'Konstitusi & UU No. 9/1998: Kebebasan berpendapat dijamin Pasal 28 dan 28E ayat (3), hak memperoleh informasi pada Pasal 28F. Penyampaian pendapat di muka umum (unjuk rasa, pawai, rapat umum, mimbar bebas) diatur UU No. 9 Tahun 1998 dengan 5 asas (keseimbangan hak-kewajiban, musyawarah mufakat, kepastian hukum-keadilan, proporsionalitas, dan manfaat).',
+          'Tata Cara Unjuk Rasa: Pemberitahuan tertulis kepada Polri wajib dikirim paling lambat 3 x 24 jam sebelumnya, serta dilarang di istana presiden, tempat ibadah, rumah sakit, instalasi militer, atau objek vital nasional.',
+          'UU KIP No. 14/2008 & Etika Digital: Akses informasi publik diajukan lewat PPID dan aduan warga lewat SP4N-LAPOR! atau musyawarah resmi (kecuali rahasia negara dan data privasi). Kritik medsos wajib faktual tanpa hoaks, ujaran kebencian, maupun doxing.'
         ],
         formulasOrRules: [
-          'UUD 1945 Pasal 28E(3): Kebebasan Berpendapat | Pasal 28F: Memperoleh Informasi | UU No. 9/1998: Pendapat di Muka Umum (pemberitahuan Polri maks. 3x24 jam).',
-          'UU No. 14/2008 (KIP): Transparansi informasi publik via PPID, kecuali rahasia pertahanan negara dan privasi data pribadi.'
+          'Pasal 28E(3): Berpendapat | Pasal 28F: Informasi | Pemberitahuan Unjuk Rasa ke Polri: maks. 3 x 24 jam sebelum acara.',
+          'Kanal Aspirasi Resmi: SP4N-LAPOR!, PPID (UU No. 14/2008), musyawarah OSIS/DPRD.'
         ],
-        thinkingPattern: 'Ingat batasan penting Bab 3: kebebasan berpendapat di Indonesia TIDAK bersifat mutlak, melainkan dibatasi hak orang lain dan ketertiban umum. Salurkan keluhan layanan publik lewat jalur resmi seperti SP4N-LAPOR!, musyawarah, atau PPID, bukan lewat fitnah atau doxing.',
+        thinkingPattern: 'Kebebasan berpendapat BUKAN kebebasan mutlak tanpa batas. Sampaikan kritik layanan publik via SP4N-LAPOR! atau PPID, bukan dengan menyebar data pribadi (doxing) atau fitnah.',
         sources: [
           {
             title: 'Kompas Skola — Kebebasan Menyampaikan Pendapat & UU No. 9/1998',
@@ -799,10 +815,192 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
         ]
       }
     ]
+  },
+  ipa: {
+    id: 'ipa',
+    name: 'Ilmu Pengetahuan Alam (IPA)',
+    shortName: 'IPA',
+    blockColor: 'bg-[#0f766e]',
+    accentHex: '#0f766e',
+    description: 'Bab 1 Pertumbuhan & Perkembangan; Bab 2 Koordinasi, Reproduksi, Zat Adiktif & Homeostasis; Bab 3 Tekanan; Bab 4 Listrik, Magnet, & Energi Alternatif',
+    materiTitle: 'Materi Inti Wajib Paham: IPA SMP/MTs Kelas IX (Kurikulum Merdeka)',
+    textbookReference: {
+      title: 'Buku Siswa IPA SMP/MTs Kelas IX Kurikulum Merdeka (Kemendikbudristek) & Modul MGMP IPA Sidoarjo',
+      url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/IPA_BS_KLS_IX_Rev.pdf'
+    },
+    materiSections: [
+      {
+        title: 'Bab 1 · Pertumbuhan dan Perkembangan Makhluk Hidup',
+        summary: 'Pertumbuhan adalah pertambahan ukuran, massa, dan jumlah sel yang kuantitatif dan irreversible (tak dapat kembali), sedangkan perkembangan adalah pematangan fungsi organ secara kualitatif menuju kedewasaan.',
+        keyPoints: [
+          'Manusia & Hewan: Fase zigot -> embrio -> janin -> bayi -> remaja (pubertas) -> dewasa. Metamorfosis sempurna (telur-larva-pupa-imago: kupu-kupu/nyamuk) vs tidak sempurna (telur-nimfa-imago: belalang/kecoa); reproduksi ovipar, vivipar, ovovivipar.',
+          'Perkecambahan & Meristem: Epigeal (kotiledon terangkat karena hipokotil memanjang: kacang hijau) vs Hipogeal (kotiledon tetap di tanah karena epikotil memanjang: jagung). Pertumbuhan primer memanjang (ujung akar/batang) vs sekunder melebar (kambium).',
+          'Fitohormon & Faktor Luar: Auksin (pemanjangan sel, dominansi apikal, memicu etiolasi di tempat gelap); Giberelin (perkecambahan); Sitokinin (pembelahan sel); Gas Etilen (pematangan buah); Asam Absisat (dormansi & gugur daun). Faktor luar: air, cahaya, suhu, pH, nutrisi.'
+        ],
+        formulasOrRules: [
+          'Epigeal (kacang hijau) = kotiledon naik | Hipogeal (jagung) = kotiledon di dalam tanah.',
+          'Etiolasi = batang kecambah di tempat gelap tumbuh cepat memanjang tetapi pucat dan lemah karena kerja auksin tak terurai cahaya.'
+        ],
+        thinkingPattern: 'Jika ada tabel kecambah gelap vs terang: tempat gelap selalu lebih tinggi tetapi pucat/lemah (etiolasi) akibat auksin aktif; pemangkasan pucuk memicu tumbuh tunas samping.',
+        sources: [
+          {
+            title: 'Buku Paket IPA Kelas IX — Kemendikbudristek',
+            url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/IPA_BS_KLS_IX_Rev.pdf'
+          },
+          {
+            title: 'Kompas Skola — Hormon-Hormon Pertumbuhan Tumbuhan',
+            url: 'https://www.kompas.com/skola/read/2020/11/26/211904369/soal-uas-biologi-hormon-hormon-pertumbuhan-tumbuhan'
+          }
+        ]
+      },
+      {
+        title: 'Bab 2 · Sistem Koordinasi, Reproduksi, Zat Adiktif, & Homeostasis Manusia',
+        summary: 'Mengulas sistem saraf, hormon endokrin, alat indra, dampak zat adiktif/psikotropika, organ reproduksi, serta mekanisme homeostasis untuk menjaga suhu, cairan, dan gula darah tubuh.',
+        keyPoints: [
+          'Saraf, Biolistrik, & Hormon Endokrin: Neuron terdiri atas dendrit, badan sel, dan akson bermielin. Biolistrik saraf terjadi akibat aliran ion Na+, K+, dan Cl- dengan ATP (berbeda dari kabel listrik elektron). Serebrum = berpikir; serebelum = keseimbangan; medula oblongata = jantung/napas; sumsum tulang belakang = gerak refleks. Hormon penting: insulin & glukagon (pankreas atur gula darah), tiroksin (metabolisme), adrenalin (pacu denyut jantung).',
+          'Indra, Zat Adiktif-Psikotropika, & Reproduksi: Miopi dibantu lensa cekung (-), hipermetropi lensa cembung (+). Zat Adiktif memicu kecanduan: Narkotika (ganja, morfin, heroin), Psikotropika memengaruhi saraf pusat (amfetamin, diazepam), dan Zat Adiktif lainnya (nikotin rokok, kafein, alkohol) — berbeda dari zat aditif makanan. Reproduksi pria: testis (sperma), epididimis (pematangan), vas deferens; wanita: ovarium, tuba fallopi (fertilisasi), uterus (janin & menstruasi).',
+          'Homeostasis: Termoregulasi menjaga suhu ~37 C via keringat & pelebaran pembuluh darah; osmoregulasi ginjal & hormon ADH (banyak minum -> urine banyak encer; kurang minum -> urine sedikit pekat).'
+        ],
+        formulasOrRules: [
+          'Gerak Refleks = Reseptor -> Sensorik -> Sumsum Tulang Belakang -> Motorik -> Efektor.',
+          'Fertilisasi = Tuba Fallopi | Pematangan Sperma = Epididimis | Gula Darah = Insulin (turunkan) vs Glukagon (naikkan).'
+        ],
+        thinkingPattern: 'Bedakan Zat Adiktif (narkotika, psikotropika, nikotin/alkohol pemicu adiksi) vs Zat Aditif (pewarna/pengawet makanan). Ingat pula peran ion Na+/K+ pada saraf dan ADH pada urine.',
+        sources: [
+          {
+            title: 'Ruangguru — Biolistrik pada Sistem Saraf Manusia Kelas 9',
+            url: 'https://www.ruangguru.com/blog/ipa-kelas-9-bisakah-kita-memiliki-energi-listrik-seperti-electro'
+          },
+          {
+            title: 'Ruangguru — Zat Adiktif dan Psikotropika: Jenis & Dampaknya',
+            url: 'https://www.ruangguru.com/blog/apa-saja-yang-termasuk-zat-adiktif'
+          }
+        ]
+      },
+      {
+        title: 'Bab 3 · Tekanan Zat dan Aplikasinya dalam Kehidupan',
+        summary: 'Tekanan menyatakan gaya per satuan luas bidang tekan (P = F/A) yang berlaku pada zat padat, zat cair (hidrostatis, Pascal, Archimedes), tekanan udara terhadap ketinggian serta Hukum Boyle, dan pengangkutan air tumbuhan.',
+        keyPoints: [
+          'Tekanan Padat & Hidrostatis: P = F/A (luas A kecil -> tekanan P besar). Tekanan hidrostatis P_h = ρ . g . h makin dalam makin besar (dinding bendungan bawah tebal, pancaran air lubang terbawah terjauh).',
+          'Hukum Pascal & Archimedes: Pascal (F1/A1 = F2/A2 pada dongkrak hidrolik & tensimeter). Archimedes (F_A = ρ_f . g . V_celup): Terapung jika ρ_b < ρ_f; Melayang jika ρ_b = ρ_f; Tenggelam jika ρ_b > ρ_f (tangki balast kapal selam).',
+          'Tekanan Gas & Biologi: Setiap naik ketinggian 100 m dari permukaan laut, tekanan udara turun 1 cmHg dari 76 cmHg (h = (76 - P) x 100 m). Pernapasan paru memakai Hukum Boyle (P1.V1 = P2.V2); pengangkutan air tumbuhan lewat kapilaritas xilem, tekanan akar, dan daya isap daun.'
+        ],
+        formulasOrRules: [
+          'P = F/A | P_h = ρ.g.h | Pascal: F1/A1 = F2/A2 | Archimedes: F_A = ρ_f.g.V_celup = w_udara - w_air.',
+          'Tekanan Udara & Ketinggian: h (meter) = (76 - P_cmHg) x 100 | Hukum Boyle: P1 x V1 = P2 x V2.'
+        ],
+        thinkingPattern: 'Untuk Archimedes bandingkan massa jenis (ρ_b vs ρ_f). Untuk ketinggian gunung dari tekanan barometer (cmHg): kurangkan dari 76 lalu kalikan 100 meter!',
+        sources: [
+          {
+            title: 'Ruangguru — Rumus dan Penerapan Hukum Pascal',
+            url: 'https://www.ruangguru.com/blog/hukum-pascal'
+          },
+          {
+            title: 'Ruangguru — Konsep dan Penerapan Hukum Archimedes',
+            url: 'https://www.ruangguru.com/blog/penerapan-hukum-archimedes'
+          }
+        ]
+      },
+      {
+        title: 'Bab 4 · Listrik, Magnet, dan Sumber Energi Alternatif',
+        summary: 'Bab ini membahas muatan listrik statis (Hukum Coulomb), rangkaian listrik dinamis (Hukum Ohm, seri-paralel, daya & biaya rekening listrik kWh), kemagnetan (Gaya Lorentz & Transformator), serta pemanfaatan energi terbarukan.',
+        keyPoints: [
+          'Listrik Statis & Hukum Coulomb: Penggaris plastik digosok rambut kering menarik elektron sehingga bermuatan NEGATIF (kaca digosok sutra bermuatan POSITIF karena melepas elektron). Muatan sejenis tolak-menolak, berlawanan tarik-menarik dengan gaya Coulomb F = k . (q1 . q2) / r^2.',
+          'Listrik Dinamis & Biaya Listrik: Hukum Ohm V = I . R. Rangkaian SERI arus I sama besar dan R_s = R1 + R2; Rangkaian PARALEL tegangan V sama besar dan 1/R_p = 1/R1 + 1/R2 (lampu rumah dipasang paralel agar jika 1 mati, lainnya tetap menyala). Energi W = P . t.',
+          'Kemagnetan, Gaya Lorentz, Transformator, & Energi Alternatif: Kawat berarus dalam medan magnet mengalami Gaya Lorentz F = B . I . L (motor listrik). Transformator menaikkan/menurunkan tegangan AC (Vp/Vs = Np/Ns): Step-Up menaikkan tegangan (Ns > Np); Step-Down menurunkan tegangan (Ns < Np). Sumber energi alternatif ramah lingkungan meliputi panel surya (fotovoltaik), PLTB angin, mikrohidro, panas bumi, dan bioenergi.'
+        ],
+        formulasOrRules: [
+          'Coulomb: F = k.q1.q2 / r^2 | Ohm: V = I x R | Daya: P = V x I | Energi: W(kWh) = (P_watt x t_jam) / 1000.',
+          'Gaya Lorentz: F = B x I x L | Transformator Ideal: Vp / Vs = Np / Ns = Is / Ip (Step-Up: Vs > Vp; Step-Down: Vs < Vp).'
+        ],
+        thinkingPattern: 'Hitung rekening listrik: ubah Daya (Watt) x waktu (jam) x hari menjadi kWh (dibagi 1.000), lalu kalikan tarif Rp/kWh. Untuk Trafo: jumlah lilitan berbanding lurus dengan tegangan (Ns > Np berarti Step-Up).',
+        sources: [
+          {
+            title: 'Kompas Skola — Listrik Statis & Hukum Coulomb: Rumus dan Contohnya',
+            url: 'https://www.kompas.com/skola/read/2023/06/06/053000769/listrik-statis--pengertian-sumber-dan-cara-menghilangkan-'
+          },
+          {
+            title: 'Kompas Skola — Hukum Ohm, Pengertian, dan Rangkaian Listrik',
+            url: 'https://www.kompas.com/skola/read/2022/11/23/093000569/hukum-ohm--pengertian-bunyi-dan-hambatannya-?page=all'
+          },
+          {
+            title: 'Kompas Skola — Transformator & Gaya Lorentz',
+            url: 'https://www.kompas.com/skola/read/2022/02/07/144348069/transformator-pengertian-fungsi-dan-prinsip-kerjanya'
+          }
+        ]
+      }
+    ]
+  },
+  seni: {
+    id: 'seni',
+    name: 'Seni Budaya (Rupa & Musik)',
+    shortName: 'Seni Budaya',
+    blockColor: 'bg-[#7e22ce]',
+    accentHex: '#7e22ce',
+    description: 'Seni Rupa: Unsur-Prinsip, Perspektif, Grafis, Poster, Lukis-Patung & Pameran; Seni Musik: Vokal, Tangga Nada, Birama, Ansambel, & Ulasan',
+    materiTitle: 'Materi Inti Wajib Paham: Seni Budaya SMP/MTs Kelas IX (Kurikulum Merdeka)',
+    textbookReference: {
+      title: 'Buku Panduan Guru Seni Rupa & Seni Musik SMP/MTs Kelas IX Kurikulum Merdeka (Kemendikbudristek) & Modul MGMP Sidoarjo',
+      url: 'https://buku.kemendikdasmen.go.id/katalog/buku-panduan-guru-seni-rupa-untuk-smpmts-kelas-ix'
+    },
+    materiSections: [
+      {
+        title: 'Bagian 1 · Seni Rupa: Unsur-Prinsip, Perspektif, Seni Grafis, Poster, Lukis-Patung, & Pameran',
+        summary: 'Seni rupa kelas IX Kurikulum Merdeka memadukan pemahaman unsur-prinsip seni rupa, gambar perspektif tiga dimensi, desain poster kampanye, ragam seni lukis-patung-grafis, jurnal visual, serta penyelenggaraan pameran karya.',
+        keyPoints: [
+          'Unsur, Warna, Perspektif, & Poster: Unsur rupa meliputi titik, garis, bidang, bentuk, ruang, warna (Primer: merah-kuning-biru; Sekunder: jingga-hijau-ungu; Tersier), tekstur, dan gelap-terang. Perspektif memakai garis horizon dan titik lenyap (1 titik untuk lorong; 2 titik untuk sudut bangunan). Poster efektif memadukan keseimbangan, focal point, kontras, dan hierarki tipografi.',
+          'Seni Lukis, Patung 3D, & Seni Grafis: Aliran lukis meliputi representatif (naturalisme, realisme, romantisme), deformatif (ekspresionisme, kubisme, impresionisme), dan abstrak dengan teknik aquarel (tipis-transparan) atau plakat (tebal-menutup). Patung dibuat lewat teknik pahat, butsir (tanah liat lunak), cor/cetak, atau merakit. Seni Grafis adalah karya cetak 2D dengan 4 teknik: Cetak Tinggi (stempel/cukil kayu), Cetak Dalam (gores plat logam), Cetak Datar (litografi tolak-menolak tinta-air), dan Cetak Saring (sablon/screen).',
+          'Jurnal Visual, Apresiasi, & Pameran: Jurnal Visual mendokumentasikan sketsa dan proses ide. Apresiasi memakai alur See-Think-Wonder dan Tangga Umpan Balik (Klarifikasi -> Penilaian Positif -> Perhatian -> Saran). Pameran dibedakan menurut peserta (tunggal vs kelompok), ragam karya (homogen vs heterogen), dan lokasi (indoor vs outdoor).'
+        ],
+        formulasOrRules: [
+          '4 Teknik Seni Grafis: Cetak Tinggi (permukaan menonjol) | Cetak Dalam (goresan dalam) | Cetak Datar (litografi) | Cetak Saring (sablon).',
+          'Tangga Umpan Balik: 1. Klarifikasi -> 2. Penilaian Positif -> 3. Perhatian -> 4. Saran Perbaikan | Homogen (1 jenis) vs Heterogen (beragam).'
+        ],
+        thinkingPattern: 'Kenali ciri cetak Seni Grafis: stempel/ukir lino = Cetak Tinggi; memakai screen berpori & rakel = Cetak Saring (Sablon); aquarel = cat air transparan; butsir = membentuk bahan lunak.',
+        sources: [
+          {
+            title: 'Buku Panduan Seni Rupa Kelas IX — SIBI Kemendikdasmen',
+            url: 'https://buku.kemendikdasmen.go.id/katalog/buku-panduan-guru-seni-rupa-untuk-smpmts-kelas-ix'
+          },
+          {
+            title: 'Kompas Skola — Mengenal 4 Jenis Teknik Seni Grafis',
+            url: 'https://www.kompas.com/skola/read/2024/04/25/170000169/mengenal-4-jenis-seni-grafis'
+          },
+          {
+            title: 'Kompas Skola — Perencanaan Pameran Seni Rupa Sekolah',
+            url: 'https://www.kompas.com/skola/read/2024/05/27/110000769/6-perencanaan-pameran-seni-rupa-yang-perlu-diketahui?page=all'
+          }
+        ]
+      },
+      {
+        title: 'Bagian 2 · Seni Musik: Vokal, Tangga Nada, Sumber Bunyi, Ansambel, & Apresiasi Pertunjukan',
+        summary: 'Membekali siswa teknik vokal solo dan grup, tangga nada diatonis dan pentatonis, tanda birama, klasifikasi sumber bunyi alat musik, aransemen ansambel, hingga penyusunan ulasan kritis pertunjukan musik.',
+        keyPoints: [
+          'Teknik Vokal & Wilayah Suara: Pernapasan diafragma paling stabil. Unsur teknik meliputi artikulasi (kejelasan ucapan), intonasi (ketepatan nada/pitch), phrasering (pemenggalan kalimat lagu), dan resonansi (dada, mulut, kepala). Wilayah suara wanita = Sopran-Mezosopran-Alto; pria = Tenor-Bariton-Bas.',
+          'Tangga Nada, Birama, & Klasifikasi Alat Musik: Tangga nada Diatonis memiliki 7 nada pokok (Mayor: gembira, interval 1-1-1/2-1-1-1-1/2; Minor: syahdu/sedih); Pentatonis Nusantara memiliki 5 nada (Pelog & Slendro). Tanda birama 2/4, 3/4, 4/4, 6/8 menunjukkan jumlah ketukan per birama. Sumber bunyi instrumen: Idiofon (badan alat bergetar: angklung, saron), Membranofon (selaput kulit: kendang, drum), Kordofon (senar: gitar, sasando, biola), Aerofon (tiupan udara: suling, rekorder), dan Elektrofon.',
+          'Ansambel, Struktur Lagu, & Ulasan Kritis: Vokal grup memakai kanon (sahut-sahutan) atau akapela (tanpa iringan). Ansambel Sejenis (1 jenis instrumen) vs Campuran (gabungan alat melodis, harmonis, ritmis). Lagu modern tersusun atas Intro-Verse-Chorus/Reff-Bridge-Coda. Tempo: Largo (lambat) < Moderato (sedang) < Allegro (cepat); Dinamika: p (lembut), f (keras), crescendo (makin keras), decrescendo (makin lembut).'
+        ],
+        formulasOrRules: [
+          'Sumber Bunyi: Idiofon (angklung, kolintang) | Membranofon (kendang, rebana) | Kordofon (gitar, sasando) | Aerofon (rekorder, seruling).',
+          'Fungsi Ansambel: Melodis (melodi utama) | Harmonis (pengiring akor) | Ritmis (penjaga ketukan) | Birama 3/4 = 3 ketuk per birama.'
+        ],
+        thinkingPattern: 'Bedakan fungsi vs sumber bunyi: jika ditanya fungsi alat = Melodis/Harmonis/Ritmis; jika ditanya asal getaran bunyinya = Idiofon (badan alat), Membranofon (membran kulit), Kordofon (dawai), Aerofon (udara tiup).',
+        sources: [
+          {
+            title: 'Buku Panduan Seni Musik Kelas IX — Kemendikbudristek',
+            url: 'https://static-sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Seni_Musik_BG_KLS_IX_Rev.pdf'
+          },
+          {
+            title: 'Roboguru Ruangguru — Bank Soal & Pembahasan Seni SMP',
+            url: 'https://roboguru.ruangguru.com/smp/seni'
+          }
+        ]
+      }
+    ]
   }
 };
 
-// 300 Total Questions (30 per subject x 10 subjects)
+// 360 Total Questions (30 per subject x 12 subjects)
 export const ALL_QUESTIONS: Question[] = [
   {
     "id": 1,
@@ -1009,17 +1207,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 12,
     "subjectId": "indonesia",
     "bab": "Bab 2 · Buku-Buku Berbicara",
-    "topic": "Teks Prosedur, Kata Serapan, & Esai",
+    "topic": "Penyuntingan EYD V & Kata Baku KBBI",
     "difficulty": "Mudah",
-    "text": "Perhatikan kalimat dalam teks prosedur berikut: \"Catatlah judul setiap buku yang disumbangkan warga dengan rapi ke dalam buku induk inventaris!\" Unsur kebahasaan yang tampak pada kalimat tersebut adalah ....",
+    "text": "Saat menyunting naskah esai bertema perpustakaan sekolah sesuai kaidah EYD V dan KBBI, kelompok siswa menemukan kalimat: \"Para pelajar membeli buku diapotek dekat sekolah sebelum mempraktekan cara mencatat katalog.\" Penulisan bentuk kata baku dan kata depan yang tepat adalah ....",
     "options": {
-      "A": "Kalimat deklaratif dan keterangan tempat",
-      "B": "Kalimat imperatif dan keterangan cara",
-      "C": "Kalimat interogatif dan keterangan waktu",
-      "D": "Kalimat majemuk dan keterangan sebab"
+      "A": "diapotek dan mempraktekan sesuai ejaan",
+      "B": "di apotek dan mempraktikkan sesuai KBBI",
+      "C": "di apotik dan mempraktekan sesuai lisan",
+      "D": "diapotik dan mempraktikan sesuai kamus"
     },
     "correctAnswer": "B",
-    "explanation": "\"Catatlah\" adalah kalimat imperatif, sedangkan \"dengan rapi\" adalah keterangan cara."
+    "explanation": "Menurut EYD V, kata depan penunjuk tempat \"di\" ditulis terpisah (\"di apotek\"), sedangkan bentuk baku KBBI untuk apotik dan praktek adalah \"apotek\" serta \"praktik\" (mempraktikkan)."
   },
   {
     "id": 13,
@@ -1314,18 +1512,18 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 28,
     "subjectId": "indonesia",
-    "bab": "Bab 3 · Komunikasi Ujung Jari",
-    "topic": "Teks Rekon, Fakta-Opini, & Netiket",
+    "bab": "Bab 3 · Komunikasi Ujung Jari & Pengayaan",
+    "topic": "Teks Eksplanasi Fenomena Alam & Sosial",
     "difficulty": "HOTS",
-    "text": "Warga mengirimkan tulisan singkat ke rubrik surat pembaca surat kabar daring untuk memberikan saran perbaikan layanan jaringan internet publik dengan bahasa baku, santun, dan mencantumkan nama pengirim. Ciri utama surat pembaca yang baik adalah ....",
+    "text": "Sebuah artikel ilmiah populer menjelaskan secara berurutan mengenai mengapa dan bagaimana proses terjadinya banjir rob di wilayah pesisir timur Sidoarjo akibat pasang air laut dan penyempitan saluran air. Susunan struktur teks eksplanasi yang tepat dalam artikel tersebut adalah ....",
     "options": {
-      "A": "Panjang bertele-tele tanpa identitas pengirim",
-      "B": "Lugas, santun, dan beridentitas jelas",
-      "C": "Menggunakan bahasa gaul dan emosi",
-      "D": "Berisi iklan jual beli barang"
+      "A": "Identifikasi awal, deskripsi bagian, simpulan",
+      "B": "Pernyataan umum, deretan penjelas, interpretasi",
+      "C": "Orientasi tokoh, komplikasi konflik, resolusi",
+      "D": "Tujuan kerja, bahan utama, langkah urut"
     },
     "correctAnswer": "B",
-    "explanation": "Surat pembaca harus ditulis dengan bahasa baku, lugas, santun, serta mencantumkan identitas pengirim yang jelas."
+    "explanation": "Teks eksplanasi menjelaskan proses sebab-akibat fenomena alam/sosial secara faktual dengan struktur: (1) Pernyataan Umum, (2) Deretan Penjelas, dan (3) Interpretasi."
   },
   {
     "id": 29,
@@ -1346,18 +1544,18 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 30,
     "subjectId": "indonesia",
-    "bab": "Bab 3 · Komunikasi Ujung Jari",
-    "topic": "Teks Rekon, Fakta-Opini, & Netiket",
+    "bab": "Bab 3 · Komunikasi Ujung Jari & Pengayaan",
+    "topic": "Struktur Teks Diskusi Pro dan Kontra",
     "difficulty": "HOTS",
-    "text": "Dalam teks rekon, bagian akhir yang memuat kesan pribadi, rangkuman nilai, atau komentar penulis setelah seluruh rangkaian peristiwa selesai diceritakan disebut reorientasi yang sifatnya ....",
+    "text": "Forum OSIS menyusun teks diskusi bertema \"Bolehkah Siswa Membawa Ponsel ke Sekolah?\" yang memaparkan manfaat akses literasi digital sekaligus risiko gangguan konsentrasi belajar secara berimbang. Bagian teks diskusi yang memuat pendapat mendukung isu disebut ....",
     "options": {
-      "A": "Memuat alamat lengkap kantor redaksi",
-      "B": "Wajib ada sebelum bagian orientasi",
-      "C": "Berisi daftar alat dan bahan",
-      "D": "Opsional atau boleh tidak dicantumkan"
+      "A": "Isu pengenalan topik perdebatan utama",
+      "B": "Simpulan jalan tengah rekomendasi akhir",
+      "C": "Argumen menentang atau sudut kontra",
+      "D": "Argumen mendukung atau sudut pro"
     },
     "correctAnswer": "D",
-    "explanation": "Bagian reorientasi (komentar/kesan penutup) dalam teks rekon bersifat opsional."
+    "explanation": "Struktur teks diskusi terdiri atas Isu, Argumen Mendukung (Pro), Argumen Menentang (Kontra), dan Simpulan/Saran."
   },
   {
     "id": 31,
@@ -1500,33 +1698,33 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 37,
     "subjectId": "english",
     "bab": "Chapter 1 · Exploring Fauna & Legends",
-    "topic": "Narrative Text & Simple Past",
+    "topic": "Report Text vs Descriptive Text (Bekantan)",
     "difficulty": "Sedang",
-    "text": "Which group of words consists entirely of saying and thinking verbs commonly used in narrative texts?",
+    "text": "Read this excerpt from English for Nusantara: \"Bekantan is a reddish-brown monkey with a long and big nose. Its scientific name is Nasalis larvatus, and it lives in the mangrove forests of Kalimantan.\" Based on its general scientific focus, the generic structure of this Report Text consists of ....",
     "options": {
-      "A": "Beautiful, wise, greedy, brave, and cruel",
-      "B": "Walked, jumped, ran, climbed, and swam",
-      "C": "Said, told, asked, thought, and promised",
-      "D": "Yesterday, suddenly, finally, meanwhile, and there"
+      "A": "Orientation, Complication, Resolution, and Coda",
+      "B": "Goal, Materials, Equipment, and Steps",
+      "C": "General Classification and Detailed Description",
+      "D": "Identification of one specific local pet"
     },
     "correctAnswer": "C",
-    "explanation": "Said, told, asked, thought, dan promised merupakan saying and thinking verbs."
+    "explanation": "Report Text mendeskripsikan spesies/objek secara umum dan ilmiah dengan struktur General Classification (klasifikasi umum) dan Description (deskripsi ciri/habitat)."
   },
   {
     "id": 38,
     "subjectId": "english",
     "bab": "Chapter 1 · Exploring Fauna & Legends",
-    "topic": "Narrative Text & Simple Past",
+    "topic": "Noun Groups & Has/Have in Report Text",
     "difficulty": "HOTS",
-    "text": "During a literature discussion about Ken Arok, Rina asks: \"What is your opinion of Mpu Gandring's decision to make the keris?\" Budi replies: \"From my point of view, he tried to keep his promise even though he knew the danger.\" What is Budi doing?",
+    "text": "Which sentence accurately uses a descriptive noun group and the correct Simple Present verb ('has' or 'have') to describe Indonesian endangered fauna?",
     "options": {
-      "A": "Giving a command to close book",
-      "B": "Asking for help to finish homework",
-      "C": "Expressing strong disagreement with his friend",
-      "D": "Giving his personal opinion about character"
+      "A": "Bekantan have a monkey reddish-brown long-nosed",
+      "B": "Orangutans has arms long strong reddish",
+      "C": "Cendrawasih birds has a tail bright yellow",
+      "D": "Bekantan has a reddish-brown long-nosed appearance"
     },
     "correctAnswer": "D",
-    "explanation": "Frasa \"From my point of view...\" digunakan untuk menyampaikan pendapat (giving opinion)."
+    "explanation": "Subjek tunggal (Bekantan) memakai 'has', dan urutan Noun Group yang tepat menempatkan kata sifat (reddish-brown, long-nosed) sebelum kata benda inti (appearance)."
   },
   {
     "id": 39,
@@ -1548,33 +1746,33 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 40,
     "subjectId": "english",
     "bab": "Chapter 1 · Exploring Fauna & Legends",
-    "topic": "Narrative Text & Simple Past",
+    "topic": "Passive Voice (Simple Present)",
     "difficulty": "HOTS",
-    "text": "When a classmate says, \"I believe the villain in the story acted fairly,\" and you politely disagree, which expression is most appropriate to use?",
+    "text": "Change this active sentence from a fauna conservation report into the correct Passive Voice: \"Indonesian laws strictly protect Bekantan and their mangrove habitats.\"",
     "options": {
-      "A": "That's a really great point indeed",
-      "B": "I'm afraid I have to disagree",
-      "C": "I totally agree with your statement",
-      "D": "You are completely right about that"
+      "A": "Bekantan and habitats are protecting Indonesian laws",
+      "B": "Bekantan and habitats are protected by laws",
+      "C": "Bekantan and habitats is protected by laws",
+      "D": "Bekantan and habitats were protect by laws"
     },
     "correctAnswer": "B",
-    "explanation": "\"I'm afraid I have to disagree\" adalah ungkapan ketidaksetujuan secara sopan."
+    "explanation": "Passive Voice Simple Present berpola S + is/am/are + V3. Karena subjeknya jamak (Bekantan and habitats), digunakan \"are protected\"."
   },
   {
     "id": 41,
     "subjectId": "english",
     "bab": "Chapter 2 · Taking Trips",
-    "topic": "Reported Speech & Imperatives",
+    "topic": "Recount Text & Sequence Connectors",
     "difficulty": "Sedang",
-    "text": "Dika asks: \"Do you think the prince will return to the kingdom?\" Tari answers: \"It's hard to say. Maybe he will, but I'm still uncertain.\" Tari's response expresses ....",
+    "text": "Raka wrote an essay retelling his school study tour to Mount Bromo last month: \"First, our bus left Sidoarjo at midnight. After that, we watched the sunrise from Penanjakan Hill. Finally, we returned home happily.\" What type of text and generic structure did Raka write?",
     "options": {
-      "A": "Clear instruction on how to read",
-      "B": "Strong agreement with Dika's prediction today",
-      "C": "Doubt or uncertainty about the situation",
-      "D": "Anger toward the prince in story"
+      "A": "Report Text: Classification and Detailed Description",
+      "B": "Procedure Text: Goal, Materials, and Steps",
+      "C": "Recount Text: Orientation, Events, and Re-orientation",
+      "D": "Narrative Text: Orientation, Complication, and Resolution"
     },
     "correctAnswer": "C",
-    "explanation": "\"It's hard to say. Maybe...\" menyatakan keraguan (doubt)."
+    "explanation": "Recount Text menceritakan pengalaman perjalanan masa lalu secara kronologis memakai sequence connectors (first, after that, finally) dengan struktur Orientation, Events, dan Re-orientation."
   },
   {
     "id": 42,
@@ -1644,9 +1842,9 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 46,
     "subjectId": "english",
     "bab": "Chapter 2 · Taking Trips",
-    "topic": "Reported Speech & Imperatives",
+    "topic": "Reported Speech & Time Shifts",
     "difficulty": "Mudah",
-    "text": "Read this text: \"Lusi Island, short for Lumpur Sidoarjo Island, is an artificial island located in Tlocor, Jabon District, Sidoarjo. It was formed from mudflow sediments and has now been transformed into a lush mangrove conservation area.\" What is the social function of this text?",
+    "text": "Study the Direct to Indirect Speech shift table below. If Santi said, \"I will visit my grandmother tomorrow,\" how do you report her statement correctly?",
     "table": {
       "title": "Direct to Indirect (Reported) Speech Shift Rules",
       "headers": [
@@ -1678,53 +1876,53 @@ export const ALL_QUESTIONS: Question[] = [
       ]
     },
     "options": {
-      "A": "To persuade people to buy boats",
-      "B": "To tell an amusing fictional fable",
-      "C": "To explain steps of planting mangrove",
-      "D": "To describe Lusi Island specifically clearly"
+      "A": "Santi said she will visit tomorrow",
+      "B": "Santi said I would visit tomorrow",
+      "C": "Santi said she visits next day",
+      "D": "Santi said she would visit next"
     },
     "correctAnswer": "D",
-    "explanation": "Tujuan teks deskripsi adalah menggambarkan tempat tertentu secara spesifik (to describe Lusi Island specifically)."
+    "explanation": "Sesuai tabel aturan shift, \"I\" menjadi \"she\", \"will\" mundur menjadi \"would\", dan \"tomorrow\" menjadi \"the next day\"."
   },
   {
     "id": 47,
     "subjectId": "english",
     "bab": "Chapter 2 · Taking Trips",
-    "topic": "Reported Speech & Imperatives",
+    "topic": "Past Continuous Tense (While / When)",
     "difficulty": "Sedang",
-    "text": "In a descriptive text about Lusi Island, the paragraph that explains the lush green mangrove trees, flocks of white egrets, wooden tracking paths, and exciting boat rides belongs to ....",
+    "text": "Complete this Recount Text sentence using the correct Past Continuous Tense: \"While we ... photos of the mangrove forest, a friendly fisherman waved at our boat.\"",
     "options": {
-      "A": "Description detailing parts, features, and attractions",
-      "B": "Identification introducing the name and location",
-      "C": "Complication describing problems with river boats",
-      "D": "Resolution explaining how island was cleaned"
+      "A": "were taking photos of the forest",
+      "B": "was taking photos of the forest",
+      "C": "are taking photos of the forest",
+      "D": "were took photos of the forest"
     },
     "correctAnswer": "A",
-    "explanation": "Perincian bagian, flora/fauna, fasilitas, dan aktivitas wisata termasuk struktur Description."
+    "explanation": "Setelah \"while\" digunakan Past Continuous Tense (was/were + V-ing) untuk aktivitas yang sedang berlangsung; subjek jamak \"we\" memakai \"were taking\"."
   },
   {
     "id": 48,
     "subjectId": "english",
     "bab": "Chapter 2 · Taking Trips",
-    "topic": "Reported Speech & Imperatives",
+    "topic": "Past Continuous + Simple Past (When)",
     "difficulty": "HOTS",
-    "text": "Complete this Simple Present Tense sentence in a descriptive text: \"Lusi Island ... many local tourists on weekends, and the mangrove trees ... as a habitat for coastal birds.\"",
+    "text": "Combine the ongoing trip activity and the sudden interruption correctly: \"The students ... across the sea toward Lusi Island when a sudden rain ... down.\"",
     "options": {
-      "A": "Attract many tourists and serves habitat",
-      "B": "Attracts many tourists and serve habitat",
-      "C": "Attracted many tourists and served habitat",
-      "D": "Attracting many tourists and serving habitat"
+      "A": "sailed across the sea when poured",
+      "B": "were sailing across when rain poured",
+      "C": "was sailing across when rain pouring",
+      "D": "are sailing across when rain pours"
     },
     "correctAnswer": "B",
-    "explanation": "Simple Present Tense: subjek tunggal (Lusi Island) memakai V1+s (\"attracts\"); subjek jamak (the mangrove trees) memakai V1 (\"serve\")."
+    "explanation": "Aktivitas panjang yang sedang berlangsung memakai Past Continuous (were sailing), sedangkan kejadian singkat penyela setelah \"when\" memakai Simple Past V2 (poured)."
   },
   {
     "id": 49,
     "subjectId": "english",
-    "bab": "Chapter 2 · Taking Trips",
-    "topic": "Reported Speech & Imperatives",
+    "bab": "Chapter 3 · Journey to Fantasy & Specific Wonders",
+    "topic": "Descriptive Text & Linking Verbs (Lusi Island)",
     "difficulty": "HOTS",
-    "text": "Which sentence from a descriptive text uses relating/linking verbs and adjectives correctly to describe a tourist spot?",
+    "text": "Which sentence from a descriptive text uses relating/linking verbs and adjectives correctly to describe a specific tourist wonder like Lusi Island?",
     "options": {
       "A": "The boat ride were very exciting",
       "B": "The visitors walks along wooden bridge",
@@ -1737,10 +1935,10 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 50,
     "subjectId": "english",
-    "bab": "Chapter 2 · Taking Trips",
-    "topic": "Reported Speech & Imperatives",
+    "bab": "Chapter 3 · Journey to Fantasy & Specific Wonders",
+    "topic": "Descriptive Text & Present Short Answer",
     "difficulty": "HOTS",
-    "text": "Look at the sentence: \"Does the boat trip from Tlocor Pier to Lusi Island take twenty minutes?\" Which short answer is grammatically correct?",
+    "text": "Look at the sentence in a descriptive guide: \"Does the boat trip from Tlocor Pier to Lusi Island take twenty minutes?\" Which short answer is grammatically correct?",
     "options": {
       "A": "Yes, it did took twenty minutes",
       "B": "Yes, it do take twenty minutes",
@@ -1748,7 +1946,7 @@ export const ALL_QUESTIONS: Question[] = [
       "D": "Yes, it does take twenty minutes"
     },
     "correctAnswer": "D",
-    "explanation": "Pertanyaan dengan auxiliary \"Does... it\" dijawab dengan \"Yes, it does\"."
+    "explanation": "Pertanyaan Simple Present dengan auxiliary \"Does... it\" dijawab dengan \"Yes, it does\"."
   },
   {
     "id": 51,
@@ -2078,8 +2276,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 68,
     "subjectId": "jawa",
-    "bab": "Wulangan 1 · Upacara Adat Penganten Jawa",
-    "topic": "Prosesi Mantu & Ubarampe Tarub",
+    "bab": "Wulangan 2 · Tembang Dhandhanggula & Tripama",
+    "topic": "Paugeran Macapat Dhandhanggula",
     "difficulty": "HOTS",
     "text": "Tembang macapat Dhandhanggula nduweni watak luwes, resep, manis, lan ngresepake ati. Cacahing gatra saben sapada ing tembang macapat Dhandhanggula yaiku ....",
     "options": {
@@ -2094,8 +2292,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 69,
     "subjectId": "jawa",
-    "bab": "Wulangan 1 · Upacara Adat Penganten Jawa",
-    "topic": "Prosesi Mantu & Ubarampe Tarub",
+    "bab": "Wulangan 2 · Tembang Dhandhanggula & Tripama",
+    "topic": "Paugeran Macapat Dhandhanggula",
     "difficulty": "HOTS",
     "text": "Paugeran guru wilangan lan guru lagu tembang macapat Dhandhanggula saka gatra kapisan nganti gatra kaping sepuluh kang bener yaiku ....",
     "options": {
@@ -2110,8 +2308,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 70,
     "subjectId": "jawa",
-    "bab": "Wulangan 1 · Upacara Adat Penganten Jawa",
-    "topic": "Prosesi Mantu & Ubarampe Tarub",
+    "bab": "Wulangan 2 · Tembang Dhandhanggula & Tripama",
+    "topic": "Serat Tripama & Tri Prakara",
     "difficulty": "HOTS",
     "text": "Ing Serat Tripama pupuh Dhandhanggula anggitan KGPAA Mangkunegara IV, Patih Suwanda saka negara Maespati dicritakake nduweni telung watak utama (Tri Prakara) sing patut dituladhani dening para prajurit, yaiku ....",
     "options": {
@@ -2127,17 +2325,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 71,
     "subjectId": "jawa",
     "bab": "Wulangan 2 · Tembang Dhandhanggula & Tripama",
-    "topic": "Paugeran Macapat & Cangkriman",
+    "topic": "Basa Rinengga (Saroja, Entar, Pepindhan)",
     "difficulty": "Sedang",
-    "text": "Tegese tembung \"guna\" ing piwulang Tri Prakara Patih Suwanda sajrone tembang Dhandhanggula Serat Tripama yaiku ....",
+    "text": "Gatekna tembung basa rinengga ing ukara iki: (1) \"Bocah kuwi dawa tangane mula kanca-kancane padha waspada.\" (2) \"Kita kudu tansah andhap asor marang wong tuwa.\" Jinis basa rinengga nomer (1) lan (2) kanthi urut yaiku ....",
     "options": {
-      "A": "Pinter lan mumpuni olah kaprajuritan",
-      "B": "Sugih bandha donya lan emas",
-      "C": "Wani maju perang nganti gugur",
-      "D": "Setya marang garwa lan anak"
+      "A": "Tembung entar lan tembung saroja",
+      "B": "Tembung saroja lan tembung pepindhan",
+      "C": "Tembung paribasan lan purwakanthi swara",
+      "D": "Tembung pepindhan lan cangkriman wancahan"
     },
     "correctAnswer": "A",
-    "explanation": "Guna tegese pinter/mumpuni ing babagan ilmu lan kaprajuritan."
+    "explanation": "\"Dawa tangane\" (seneng nyolong) iku tembung entar (makna kiasan), dene \"andhap asor\" (rendah hati, rong tembung padha tegese) iku tembung saroja."
   },
   {
     "id": 72,
@@ -2190,8 +2388,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 75,
     "subjectId": "jawa",
-    "bab": "Wulangan 2 · Tembang Dhandhanggula & Tripama",
-    "topic": "Paugeran Macapat & Cangkriman",
+    "bab": "Wulangan 3 · Aksara Jawa Lanjutan & Ramayana",
+    "topic": "Aksara Swara, Rekan, Murda, & Sandhangan",
     "difficulty": "Mudah",
     "text": "Aksara swara ing aksara Jawa cacahe ana lima (A, I, U, E, O) sing gunane kanggo nulis tembung manca utawa jeneng kutha/wong supaya cetha pangucapane. Aturan panulisan aksara swara kang trep yaiku ....",
     "options": {
@@ -2206,8 +2404,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 76,
     "subjectId": "jawa",
-    "bab": "Wulangan 2 · Tembang Dhandhanggula & Tripama",
-    "topic": "Paugeran Macapat & Cangkriman",
+    "bab": "Wulangan 3 · Aksara Jawa Lanjutan & Ramayana",
+    "topic": "Aksara Swara, Rekan, Murda, & Sandhangan",
     "difficulty": "Mudah",
     "text": "Tembung \"Agustus\" lan \"Oktober\" yen ditulis nganggo aksara Jawa nggunakake aksara swara kang bener yaiku ....",
     "table": {
@@ -2257,24 +2455,24 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 77,
     "subjectId": "jawa",
-    "bab": "Wulangan 2 · Tembang Dhandhanggula & Tripama",
-    "topic": "Paugeran Macapat & Cangkriman",
+    "bab": "Wulangan 3 · Aksara Jawa Lanjutan & Ramayana",
+    "topic": "Sandhangan Panyigeg Wanda Aksara Jawa",
     "difficulty": "Sedang",
-    "text": "Aksara tambahan sing diwenehi tanda cecak telu ing dhuwure kanggo nulis tembung serapan saka basa Arab utawa manca kaya \"zakat\", \"fitrah\", lan \"khatib\" diarani ....",
+    "text": "Ing panulisan aksara Jawa, yen kepengin nulis suku kata mati ing pungkasan wanda kanthi swara \"-h\", \"-r\", lan \"-ng\" (tuladhane tembung \"gajah\", \"pasar\", lan \"kacang\"), sandhangan panyigeg wanda sing digunakake kanthi urut yaiku ....",
     "options": {
-      "A": "Aksara swara cacahe ana lima",
-      "B": "Aksara murda cacahe ana wolu",
-      "C": "Aksara rekan cacahe ana lima",
-      "D": "Aksara nglegena cacahe rong puluh"
+      "A": "Wulu, suku, lan taling tarung",
+      "B": "Pepet, layar, lan pangkon akhir",
+      "C": "Wignyan, layar, lan cecak panyigeg",
+      "D": "Cecak, wignyan, lan taling biasa"
     },
     "correctAnswer": "C",
-    "explanation": "Aksara rekan (5 aksara) nduweni tanda cecak telu ing dhuwure kanggo tembung serapan."
+    "explanation": "Sandhangan panyigeg wanda: wignyan (-h, kaya ing gajah), layar (-r, kaya ing pasar), lan cecak (-ng, kaya ing kacang)."
   },
   {
     "id": 78,
     "subjectId": "jawa",
-    "bab": "Wulangan 2 · Tembang Dhandhanggula & Tripama",
-    "topic": "Paugeran Macapat & Cangkriman",
+    "bab": "Wulangan 3 · Aksara Jawa Lanjutan & Ramayana",
+    "topic": "Aksara Swara, Rekan, Murda, & Sandhangan",
     "difficulty": "HOTS",
     "text": "Wujud panulisan tembung serapan \"zakat\" lan \"fitrah\" nganggo aksara rekan kang bener yaiku ....",
     "options": {
@@ -2289,8 +2487,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 79,
     "subjectId": "jawa",
-    "bab": "Wulangan 2 · Tembang Dhandhanggula & Tripama",
-    "topic": "Paugeran Macapat & Cangkriman",
+    "bab": "Wulangan 3 · Aksara Jawa Lanjutan & Ramayana",
+    "topic": "Aksara Swara, Rekan, Murda, & Sandhangan",
     "difficulty": "HOTS",
     "text": "Aksara murda cacahe ana wolu (Na, Ka, Ta, Sa, Pa, Nya, Ga, Ba) sing gunane minangka pakurmatan kanggo nulis jeneng gelar, papan panggonan, utawa wong luhur. Paugeran panulisan aksara murda kang bener yaiku ....",
     "options": {
@@ -2305,8 +2503,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 80,
     "subjectId": "jawa",
-    "bab": "Wulangan 2 · Tembang Dhandhanggula & Tripama",
-    "topic": "Paugeran Macapat & Cangkriman",
+    "bab": "Wulangan 3 · Aksara Jawa Lanjutan & Ramayana",
+    "topic": "Aksara Swara, Rekan, Murda, & Sandhangan",
     "difficulty": "HOTS",
     "text": "Jeneng kutha \"Surabaya\" lan \"Sidoarjo\" yen ditulis nganggo aksara murda ing wiwitaning tembung kang trep yaiku ....",
     "options": {
@@ -2528,17 +2726,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 92,
     "subjectId": "informatics",
     "bab": "Bab 1 & 2 · Bangunan Informatika & Berpikir Komputasional",
-    "topic": "Struktur Data Tree, Graph, & Boolean",
+    "topic": "4 Pilar Berpikir Komputasional & Modularitas",
     "difficulty": "Mudah",
-    "text": "Pembelajaran Informatika pada Fase D (kelas VII, VIII, dan IX) memiliki benang merah yang berjenjang. Fokus utama pembelajaran Informatika di kelas IX dibandingkan kelas VII dan VIII adalah ....",
+    "text": "Saat membuat peta rute perjalanan pulang-pergi sekolah di Sidoarjo menggunakan Berpikir Komputasional, siswa hanya menggambar jalan raya utama serta titik persimpangan dan membuang detail pohon, pagar rumah, maupun warna genting. Pilar Berpikir Komputasional yang diterapkan siswa adalah ....",
     "options": {
-      "A": "Mengenal tombol dasar papan ketik",
-      "B": "Memadukan seluruh elemen menyelesaikan masalah",
-      "C": "Menghafal sejarah penemuan mesin hitung",
-      "D": "Menggambar bebas menggunakan aplikasi cat"
+      "A": "Dekomposisi memecah tugas menjadi subprogram",
+      "B": "Abstraksi menyaring inti membuang detail",
+      "C": "Pengenalan pola mencari kesamaan urutan",
+      "D": "Algoritma menyusun langkah instruksi terurut"
     },
     "correctAnswer": "B",
-    "explanation": "Di kelas IX, siswa memadukan/mengintegrasikan seluruh elemen Informatika untuk menyelesaikan masalah kompleks."
+    "explanation": "Abstraksi berfokus pada penyaringan informasi penting dan membuang detail yang tidak relevan; Dekomposisi memecah masalah besar; Pola mencari kesamaan; Algoritma menyusun langkah urut."
   },
   {
     "id": 93,
@@ -2679,8 +2877,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 99,
     "subjectId": "informatics",
-    "bab": "Bab 1 & 2 · Bangunan Informatika & Berpikir Komputasional",
-    "topic": "Struktur Data Tree, Graph, & Boolean",
+    "bab": "Bab 3 & 4 · Integrasi Office & Analisis Data",
+    "topic": "Spreadsheet & Integrasi Office",
     "difficulty": "HOTS",
     "text": "Seorang siswa ingin menganalisis data nilai ulangan harian seluruh siswa kelas IX, menghitung nilai rata-rata, mencari nilai tertinggi, serta menampilkannya dalam bentuk diagram batang otomatis. Jenis perangkat lunak perkantoran yang paling tepat digunakan adalah ....",
     "options": {
@@ -2695,8 +2893,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 100,
     "subjectId": "informatics",
-    "bab": "Bab 1 & 2 · Bangunan Informatika & Berpikir Komputasional",
-    "topic": "Struktur Data Tree, Graph, & Boolean",
+    "bab": "Bab 3 & 4 · Integrasi Office & Analisis Data",
+    "topic": "Integrasi Word & Excel (Paste Special Link)",
     "difficulty": "HOTS",
     "text": "Rina menyusun laporan kegiatan karya wisata di Microsoft Word yang di dalamnya memuat grafik pengeluaran anggaran yang dibuat di Microsoft Excel. Rina ingin setiap kali angka pengeluaran di file Excel diubah, grafik di dokumen Word ikut diperbarui secara otomatis. Teknik integrasi yang harus dipilih Rina adalah ....",
     "options": {
@@ -2837,40 +3035,40 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 107,
     "subjectId": "informatics",
-    "bab": "Bab 3 & 4 · Integrasi Office & Analisis Data",
-    "topic": "Mail Merge, Rumus Excel, & Blog/Vlog",
+    "bab": "Bab 5, 6, & 8 · Sistem Komputer & Keamanan Siber",
+    "topic": "Jaringan MAN, WAN, & IP Address",
     "difficulty": "Sedang",
-    "text": "Di laboratorium komputer sekolah, guru mengingatkan siswa agar tidak meletakkan botol air minum maupun makanan ringan di dekat papan ketik dan unit komputer. Tujuan utama praktik baik merawat sistem komputer tersebut adalah ....",
+    "text": "Pemerintah Kabupaten Sidoarjo menghubungkan server Dinas Pendidikan dengan seluruh jaringan komputer sekolah menengah negeri se-kabupaten lintas kecamatan menggunakan fiber optik dan alamat pengenal IP Address. Jaringan berskala antarkota atau wilayah metropolitan ini dikategorikan sebagai ....",
     "options": {
-      "A": "Mencegah korsleting listrik dan kerusakan",
-      "B": "Mempercepat kecepatan koneksi jaringan internet",
-      "C": "Menambah kapasitas penyimpanan memori RAM",
-      "D": "Memperbarui versi sistem operasi otomatis"
+      "A": "Metropolitan Area Network atau MAN",
+      "B": "Personal Area Network atau PAN",
+      "C": "Local Area Network atau LAN",
+      "D": "Universal Serial Bus atau USB"
     },
     "correctAnswer": "A",
-    "explanation": "Menjauhkan cairan dan makanan dari komputer mencegah korsleting listrik serta kerusakan papan ketik/komponen."
+    "explanation": "MAN (Metropolitan Area Network) menjangkau area antarkota/kabupaten atau antargedung lintas kecamatan, lebih luas dari LAN (satu gedung) namun lebih kecil dari WAN (antarnegara/benua)."
   },
   {
     "id": 108,
     "subjectId": "informatics",
-    "bab": "Bab 3 & 4 · Integrasi Office & Analisis Data",
-    "topic": "Mail Merge, Rumus Excel, & Blog/Vlog",
+    "bab": "Bab 5, 6, & 8 · Sistem Komputer & Keamanan Siber",
+    "topic": "Perbedaan Memori RAM vs ROM",
     "difficulty": "HOTS",
-    "text": "Setelah selesai menggunakan komputer di laboratorium, Raka langsung mencabut kabel listrik dari stopkontak tanpa melakukan prosedur Shut Down pada sistem operasi. Dampak buruk kebiasaan tersebut terhadap sistem komputer adalah ....",
+    "text": "Ketika siswa sedang mengetik tugas laporan di komputer sekolah lalu tiba-tiba listrik padam tanpa UPS, naskah yang belum disimpan ke SSD langsung hilang, sedangkan program booting BIOS tetap tersimpan utuh di motherboard. Perbedaan kedua jenis memori tersebut adalah ....",
     "options": {
-      "A": "Memperpanjang umur baterai perangkat laptop",
-      "B": "Merusak sistem operasi dan berkas",
-      "C": "Membersihkan virus dari dalam harddisk",
-      "D": "Meningkatkan kecepatan prosesor CPU komputer"
+      "A": "RAM bersifat permanen, ROM hanya sementara",
+      "B": "RAM bersifat sementara, ROM bersifat permanen",
+      "C": "RAM menyimpan BIOS, ROM menyimpan game",
+      "D": "RAM tidak butuh listrik, ROM butuh"
     },
     "correctAnswer": "B",
-    "explanation": "Mematikan komputer tanpa Shut Down berisiko merusak sistem file pada sistem operasi dan perangkat penyimpanan."
+    "explanation": "RAM bersifat volatile (sementara, data hilang saat listrik padam) untuk menjalankan aplikasi aktif, sedangkan ROM bersifat non-volatile (permanen) penyimpan firmware BIOS."
   },
   {
     "id": 109,
     "subjectId": "informatics",
-    "bab": "Bab 3 & 4 · Integrasi Office & Analisis Data",
-    "topic": "Mail Merge, Rumus Excel, & Blog/Vlog",
+    "bab": "Bab 5, 6, & 8 · Sistem Komputer & Keamanan Siber",
+    "topic": "Perawatan Perangkat Komputer",
     "difficulty": "HOTS",
     "text": "Sebelum mencabut flashdisk dari port USB komputer setelah menyalin tugas, langkah yang benar sesuai praktik baik sistem komputer adalah mengeklik ikon Safely Remove Hardware / Eject terlebih dahulu agar ....",
     "options": {
@@ -2885,8 +3083,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 110,
     "subjectId": "informatics",
-    "bab": "Bab 3 & 4 · Integrasi Office & Analisis Data",
-    "topic": "Mail Merge, Rumus Excel, & Blog/Vlog",
+    "bab": "Bab 5, 6, & 8 · Sistem Komputer & Keamanan Siber",
+    "topic": "Keamanan Siber & Phishing",
     "difficulty": "HOTS",
     "text": "Seorang pengguna media sosial menerima pesan berantai berisi tautan hadiah undian pulsa gratis yang memintanya mengisi Nomor Induk Kependudukan (NIK), nama ibu kandung, dan kode OTP perbankan. Upaya kejahatan siber dengan menyamar sebagai pihak resmi untuk mencuri data sensitif tersebut dikenal sebagai ....",
     "options": {
@@ -2933,8 +3131,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 113,
     "subjectId": "informatics",
-    "bab": "Bab 5, 6, & 8 · Sistem Komputer & Keamanan Siber",
-    "topic": "CPU, LAN, Phishing, & 2FA",
+    "bab": "Bab 3 & 4 · Integrasi Office & Analisis Data",
+    "topic": "Data vs Informasi",
     "difficulty": "Mudah",
     "text": "Perhatikan dua hal berikut: (1) Daftar harga satuan 15 jenis buku tulis di koperasi sekolah yang belum diolah. (2) Grafik perbandingan rata-rata penjualan buku tulis tertinggi dan terendah selama satu semester yang digunakan pengurus untuk menentukan stok barang. Perbedaan yang tepat antara (1) dan (2) dalam konsep analisis data adalah ....",
     "options": {
@@ -2949,8 +3147,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 114,
     "subjectId": "informatics",
-    "bab": "Bab 5, 6, & 8 · Sistem Komputer & Keamanan Siber",
-    "topic": "CPU, LAN, Phishing, & 2FA",
+    "bab": "Bab 3 & 4 · Integrasi Office & Analisis Data",
+    "topic": "Tahapan Analisis Data",
     "difficulty": "Sedang",
     "text": "Dalam proses analisis data sehari-hari, langkah pertama yang harus dilakukan sebelum mengumpulkan angka-angka dari berbagai sumber adalah ....",
     "options": {
@@ -2965,8 +3163,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 115,
     "subjectId": "informatics",
-    "bab": "Bab 5, 6, & 8 · Sistem Komputer & Keamanan Siber",
-    "topic": "CPU, LAN, Phishing, & 2FA",
+    "bab": "Bab 3 & 4 · Integrasi Office & Analisis Data",
+    "topic": "Visualisasi Pie Chart",
     "difficulty": "Mudah",
     "text": "Seorang bendahara kelas ingin menyajikan persentase pembagian alokasi dana kas kelas (konsumsi 40%, perlengkapan 35%, sosial 15%, cadangan 10%) agar proporsi setiap bagian terhadap keseluruhan mudah terlihat secara visual. Jenis diagram yang paling tepat dipilih adalah ....",
     "options": {
@@ -2981,8 +3179,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 116,
     "subjectId": "informatics",
-    "bab": "Bab 5, 6, & 8 · Sistem Komputer & Keamanan Siber",
-    "topic": "CPU, LAN, Phishing, & 2FA",
+    "bab": "Bab 3 & 4 · Integrasi Office & Analisis Data",
+    "topic": "Fungsi Spreadsheet & Keamanan",
     "difficulty": "Mudah",
     "text": "Dalam aplikasi pengolah lembar kerja (spreadsheet), rumus atau fungsi yang digunakan untuk menghitung nilai rata-rata dari sekumpulan data numerik pada rentang sel B2 sampai B20 adalah ....",
     "table": {
@@ -3027,8 +3225,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 117,
     "subjectId": "informatics",
-    "bab": "Bab 5, 6, & 8 · Sistem Komputer & Keamanan Siber",
-    "topic": "CPU, LAN, Phishing, & 2FA",
+    "bab": "Bab 3 & 4 · Integrasi Office & Analisis Data",
+    "topic": "Fungsi Logika IF Spreadsheet",
     "difficulty": "Sedang",
     "text": "Fungsi logika pada spreadsheet =IF(C2>=75;\"Tuntas\";\"Remedial\") akan menghasilkan keluaran teks \"Tuntas\" apabila kondisi yang terpenuhi adalah ....",
     "options": {
@@ -3044,17 +3242,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 118,
     "subjectId": "informatics",
     "bab": "Bab 5, 6, & 8 · Sistem Komputer & Keamanan Siber",
-    "topic": "CPU, LAN, Phishing, & 2FA",
+    "topic": "Konversi Sistem Bilangan Biner ke Desimal",
     "difficulty": "HOTS",
-    "text": "Dalam sistem komputer, perangkat yang bertugas menerjemahkan instruksi program dan mengendalikan seluruh operasi pengolahan data sehingga sering disebut sebagai otak komputer adalah ....",
+    "text": "Komputer memproses seluruh instruksi dalam sistem bilangan biner berbasis 2 (angka 0 dan 1). Apabila sebuah sandi digital terbaca sebagai bilangan biner 10110, maka nilai bilangan desimal (basis 10) yang setara dengan kode biner tersebut adalah ....",
     "options": {
-      "A": "Uninterruptible Power Supply atau UPS",
-      "B": "Random Access Memory atau RAM",
-      "C": "Solid State Drive atau SSD",
-      "D": "Central Processing Unit atau CPU"
+      "A": "Bilangan desimal bernilai delapan belas",
+      "B": "Bilangan desimal bernilai empat belas",
+      "C": "Bilangan desimal bernilai dua puluh",
+      "D": "Bilangan desimal bernilai dua dua"
     },
     "correctAnswer": "D",
-    "explanation": "CPU (Central Processing Unit) adalah pusat pemroses dan pengendali instruksi komputer."
+    "explanation": "Nilai posisi biner 5 digit dari kiri adalah 16-8-4-2-1. Untuk 10110 = (1x16) + (0x8) + (1x4) + (1x2) + (0x1) = 16 + 0 + 4 + 2 + 0 = 22."
   },
   {
     "id": 119,
@@ -3281,8 +3479,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 131,
     "subjectId": "ips",
-    "bab": "Tema 1 · Manusia dan Perubahan",
-    "topic": "Perubahan Sosial, Globalisasi, & Kearifan Lokal",
+    "bab": "Tema 2 · Perkembangan Ekonomi Digital",
+    "topic": "Sejarah Uang & Sistem Barter",
     "difficulty": "Sedang",
     "text": "Pada masa sebelum mengenal uang, masyarakat melakukan pertukaran barang dengan barang secara langsung (barter). Kesulitan utama yang sering menghambat sistem barter adalah ....",
     "options": {
@@ -3297,8 +3495,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 132,
     "subjectId": "ips",
-    "bab": "Tema 1 · Manusia dan Perubahan",
-    "topic": "Perubahan Sosial, Globalisasi, & Kearifan Lokal",
+    "bab": "Tema 2 · Perkembangan Ekonomi Digital",
+    "topic": "Syarat & Fungsi Uang",
     "difficulty": "Mudah",
     "text": "Agar dapat berfungsi secara efektif sebagai alat tukar dalam kegiatan ekonomi modern, uang harus memenuhi beberapa syarat teknis. Syarat uang yang mengharuskan uang memiliki berbagai pecahan nominal (seperti Rp1.000, Rp5.000, Rp50.000) tanpa mengurangi nilai keseluruhannya disebut ....",
     "options": {
@@ -3313,8 +3511,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 133,
     "subjectId": "ips",
-    "bab": "Tema 1 · Manusia dan Perubahan",
-    "topic": "Perubahan Sosial, Globalisasi, & Kearifan Lokal",
+    "bab": "Tema 2 · Perkembangan Ekonomi Digital",
+    "topic": "Syarat & Fungsi Uang",
     "difficulty": "Mudah",
     "text": "Rani melihat label harga sepasang sepatu olahraga di toko tertulis Rp350.000,00 sehingga ia dapat membandingkan nilainya dengan harga tas sekolah sebesar Rp175.000,00. Fungsi asli uang yang tampak pada peristiwa tersebut adalah ....",
     "options": {
@@ -3329,8 +3527,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 134,
     "subjectId": "ips",
-    "bab": "Tema 1 · Manusia dan Perubahan",
-    "topic": "Perubahan Sosial, Globalisasi, & Kearifan Lokal",
+    "bab": "Tema 2 · Perkembangan Ekonomi Digital",
+    "topic": "Bank Sentral Indonesia",
     "difficulty": "Sedang",
     "text": "Lembaga negara independen di Indonesia yang bertindak sebagai Bank Sentral dengan tugas utama mencapai dan memelihara kestabilan nilai rupiah, mengatur kelancaran sistem pembayaran (seperti QRIS dan BI-FAST), serta mengedarkan uang rupiah adalah ....",
     "options": {
@@ -3345,8 +3543,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 135,
     "subjectId": "ips",
-    "bab": "Tema 1 · Manusia dan Perubahan",
-    "topic": "Perubahan Sosial, Globalisasi, & Kearifan Lokal",
+    "bab": "Tema 2 · Perkembangan Ekonomi Digital",
+    "topic": "Lembaga Keuangan Bukan Bank",
     "difficulty": "Mudah",
     "text": "Pak Rahmat membutuhkan tambahan modal usaha dalam waktu cepat dengan menjaminkan perhiasan emas miliknya tanpa harus menjualnya, serta dapat menebusnya kembali setelah usahanya lancar. Lembaga Keuangan Bukan Bank (LKBB) yang paling tepat didatangi Pak Rahmat adalah ....",
     "options": {
@@ -3520,17 +3718,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 144,
     "subjectId": "ips",
     "bab": "Tema 2 · Perkembangan Ekonomi Digital",
-    "topic": "Fungsi Uang, Bank/LKBB, & Literasi Finansial",
+    "topic": "Perbedaan Bank Umum vs BPR",
     "difficulty": "Sedang",
-    "text": "Dalam literasi finansial, Dika menerima uang saku bulanan dari orang tuanya. Prioritas pertama yang harus didahulukan Dika sebelum membeli barang-barang keinginan adalah memenuhi ....",
+    "text": "Ibu Ratna pemilik toko sembako di Sidoarjo hendak membuka layanan rekening cek dan bilyet giro untuk pembayaran grosir barang dagangan, namun pegawai bank kecamatan menjelaskan bahwa BPR tidak dapat memberikannya. Perbedaan mendasar antara Bank Umum dan BPR adalah ....",
     "options": {
-      "A": "Keinginan membeli aksesori gim daring",
-      "B": "Kebutuhan pokok dan perlengkapan sekolah",
-      "C": "Traktiran mewah bersama seluruh teman",
-      "D": "Koleksi barang bermerek mahal terbaru"
+      "A": "BPR mencetak uang kertas, Bank Umum tidak",
+      "B": "Bank Umum layani giro, BPR tidak boleh",
+      "C": "Bank Umum khusus desa, BPR berskala global",
+      "D": "BPR diawasi BI, Bank Umum bebas izin"
     },
     "correctAnswer": "B",
-    "explanation": "Kebutuhan pokok (needs) wajib diprioritaskan sebelum keinginan (wants)."
+    "explanation": "Bank Umum dapat menghimpun simpanan giro serta memberikan jasa lalu lintas pembayaran lengkap, sedangkan BPR hanya melayani tabungan, deposito, dan kredit usaha kecil tanpa jasa lalu lintas giro."
   },
   {
     "id": 145,
@@ -3598,23 +3796,23 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 147,
     "subjectId": "ips",
     "bab": "Tema 2 · Perkembangan Ekonomi Digital",
-    "topic": "Fungsi Uang, Bank/LKBB, & Literasi Finansial",
+    "topic": "Jenis Uang (Kartal, Giral, Elektronik)",
     "difficulty": "Sedang",
-    "text": "Berikut ini yang termasuk wujud perilaku literasi finansial yang bijak bagi seorang pelajar SMP adalah ....",
+    "text": "Pengusaha pabrik sandal di Wedoro Sidoarjo menerima pembayaran dari pelanggan melalui tiga cara: uang kertas Rp100.000, lembar cek bank, dan saldo dompet digital QRIS. Berdasarkan lembaga penerbit serta wujudnya, uang kertas dan uang logam yang diedarkan sah oleh Bank Indonesia tergolong sebagai ....",
     "options": {
-      "A": "Mencatat pemasukan pengeluaran dan menabung",
-      "B": "Menghabiskan seluruh uang saku seketika",
-      "C": "Meminjam uang melalui aplikasi ilegal",
-      "D": "Membeli barang karena ikut-ikutan tren"
+      "A": "Uang kartal sah sebagai alat bayar",
+      "B": "Uang giral berwujud cek atau giro",
+      "C": "Uang barang berupa komoditas hasil bumi",
+      "D": "Uang elektronik berbasis cip atau server"
     },
     "correctAnswer": "A",
-    "explanation": "Mencatat arus kas (pemasukan-pengeluaran) dan rutin menabung mencerminkan literasi finansial yang baik."
+    "explanation": "Uang kertas dan uang logam yang diterbitkan oleh Bank Indonesia sebagai alat bayar sah sehari-hari disebut Uang Kartal, sedangkan cek/bilyet giro tergolong Uang Giral."
   },
   {
     "id": 148,
     "subjectId": "ips",
-    "bab": "Tema 2 · Perkembangan Ekonomi Digital",
-    "topic": "Fungsi Uang, Bank/LKBB, & Literasi Finansial",
+    "bab": "Tema 1 · Manusia dan Perubahan",
+    "topic": "Faktor Internal Perubahan Sosial",
     "difficulty": "HOTS",
     "text": "Faktor internal yang berasal dari dalam masyarakat sendiri dan dapat mendorong terjadinya perubahan sosial adalah ....",
     "options": {
@@ -3629,8 +3827,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 149,
     "subjectId": "ips",
-    "bab": "Tema 2 · Perkembangan Ekonomi Digital",
-    "topic": "Fungsi Uang, Bank/LKBB, & Literasi Finansial",
+    "bab": "Tema 1 · Manusia dan Perubahan",
+    "topic": "Faktor Penghambat Perubahan Sosial",
     "difficulty": "HOTS",
     "text": "Sikap masyarakat yang terlalu mengagungkan tradisi lama secara kaku dan berprasangka buruk terhadap setiap hal baru yang datang dari luar dapat menjadi faktor ....",
     "options": {
@@ -3645,8 +3843,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 150,
     "subjectId": "ips",
-    "bab": "Tema 2 · Perkembangan Ekonomi Digital",
-    "topic": "Fungsi Uang, Bank/LKBB, & Literasi Finansial",
+    "bab": "Tema 1 · Manusia dan Perubahan",
+    "topic": "Akulturasi Kebudayaan Nusantara",
     "difficulty": "HOTS",
     "text": "Perpaduan dua kebudayaan berbeda yang menghasilkan unsur kebudayaan baru tanpa menghilangkan kepribadian atau ciri khas kebudayaan asli setempat (seperti seni musik campursari atau arsitektur masjid kuno Jawa) disebut ....",
     "options": {
@@ -3726,17 +3924,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 155,
     "subjectId": "pai",
     "bab": "Bab 1 · Meraih Kesuksesan dengan Semangat Mencari Ilmu",
-    "topic": "Keutamaan Menuntut Ilmu & Tanda Waqaf",
+    "topic": "Tanda Waqaf Laa Washal & Mu'anaqah",
     "difficulty": "Mudah",
-    "text": "Perbedaan cara membaca tanda waqaf \"صلى\" (Al-Waslu Aula) dengan tanda waqaf \"قلى\" (Al-Waqfu Aula) saat tilawah Al-Qur'an adalah ....",
+    "text": "Ketika membaca Al-Qur'an, siswa menemukan tanda waqaf Laa Washal (لا) di tengah ayat dan tanda titik tiga berpasangan Waqaf Mu'anaqah (∴ ... ∴) pada ayat lain. Hukum cara membaca kedua tanda waqaf tersebut secara berturut-turut adalah ....",
     "options": {
-      "A": "Lebih utama lanjut dan lebih berhenti",
-      "B": "Wajib berhenti dan dilarang keras berhenti",
-      "C": "Berhenti sejenak tanpa mengambil napas baru",
-      "D": "Wajib mengulang ayat dari awal surah"
+      "A": "Dilarang berhenti dan berhenti salah satu",
+      "B": "Wajib berhenti dan wajib terus lanjut",
+      "C": "Lebih utama berhenti dan wajib mengulang",
+      "D": "Boleh berhenti bebas dan berhenti keduanya"
     },
     "correctAnswer": "A",
-    "explanation": "Al-Waslu Aula (صلى) berarti lebih utama menyambung bacaan, sedangkan Al-Waqfu Aula (قلى) lebih utama berhenti."
+    "explanation": "Waqaf Laa Washal (لا) berarti dilarang berhenti (harus disambung) di tengah ayat, sedangkan Waqaf Mu'anaqah (∴ ... ∴) berarti wajib berhenti di salah satu dari dua tanda titik tiga tersebut saja."
   },
   {
     "id": 156,
@@ -3803,8 +4001,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 158,
     "subjectId": "pai",
-    "bab": "Bab 1 · Meraih Kesuksesan dengan Semangat Mencari Ilmu",
-    "topic": "Keutamaan Menuntut Ilmu & Tanda Waqaf",
+    "bab": "Bab 2 & 3 · Iman Hari Akhir & Adab Pergaulan",
+    "topic": "Iman kepada Hari Akhir",
     "difficulty": "HOTS",
     "text": "Meyakini dengan sepenuh hati bahwa seluruh alam semesta ini suatu saat pasti akan hancur binasa dan seluruh manusia akan dibangkitkan kembali untuk mempertanggungjawabkan amalnya merupakan rukun iman yang ke ....",
     "options": {
@@ -3819,8 +4017,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 159,
     "subjectId": "pai",
-    "bab": "Bab 1 · Meraih Kesuksesan dengan Semangat Mencari Ilmu",
-    "topic": "Keutamaan Menuntut Ilmu & Tanda Waqaf",
+    "bab": "Bab 2 & 3 · Iman Hari Akhir & Adab Pergaulan",
+    "topic": "Kiamat Sugra vs Kiamat Kubra",
     "difficulty": "HOTS",
     "text": "Terjadinya peristiwa wafatnya seseorang, gempa bumi dahsyat, tsunami, maupun banjir bandang yang membinasakan sebagian makhluk di bumi termasuk ke dalam kategori ....",
     "options": {
@@ -3835,8 +4033,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 160,
     "subjectId": "pai",
-    "bab": "Bab 1 · Meraih Kesuksesan dengan Semangat Mencari Ilmu",
-    "topic": "Keutamaan Menuntut Ilmu & Tanda Waqaf",
+    "bab": "Bab 2 & 3 · Iman Hari Akhir & Adab Pergaulan",
+    "topic": "Kiamat Kubra & Q.S. Al-Qari'ah",
     "difficulty": "HOTS",
     "text": "Peristiwa hancurnya seluruh alam semesta secara serentak setelah Malaikat Israfil meniup sangkakala pertama sehingga langit terbelah, gunung-gunung beterbangan seperti bulu yang dihambur-hamburkan, dan bintang-bintang berjatuhan digambarkan di dalam ....",
     "options": {
@@ -4078,34 +4276,34 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 173,
     "subjectId": "pai",
-    "bab": "Bab 4 · Penyembelihan Hewan, Akikah, & Kurban",
-    "topic": "Syariat Sembelih, Akikah, & Kurban",
+    "bab": "Bab 5 · Mengapresiasi Peradaban Daulah Usmani",
+    "topic": "Berdirinya Kekhalifahan Daulah Usmani",
     "difficulty": "Mudah",
-    "text": "Sebelum menyembelih hewan ternak, penyembelih disunahkan menghadapkan hewan ke arah kiblat pada lambung kirinya, menajamkan pisau di luar pandangan hewan, serta membaca ....",
+    "text": "Daulah Usmani (Kesultanan Turki Usmani) merupakan kekhalifahan Islam besar yang tumbuh di wilayah Anatolia (Turki sekarang) pada tahun 1299 M dan berhasil menyatukan Asia Barat, Afrika Utara, hingga Eropa Timur. Pendiri sekaligus sultan pertama Daulah Usmani tersebut adalah ....",
     "options": {
-      "A": "Surah al-Fatihah dan doa qunut subuh",
-      "B": "Doa berbuka puasa dan doa tidur",
-      "C": "Basmalah, salawat nabi, dan takbir",
-      "D": "Istigfar dan doa masuk kamar mandi"
+      "A": "Muawiyah bin Abi Sufyan di Damaskus",
+      "B": "Abu Abbas As-Saffah di Kufah",
+      "C": "Usman bin Ertugrul atau Usman I",
+      "D": "Salahuddin Al-Ayyubi di wilayah Mesir"
     },
     "correctAnswer": "C",
-    "explanation": "Saat menyembelih disunahkan membaca Basmalah, salawat kepada Nabi, dan takbir."
+    "explanation": "Daulah Usmani didirikan sekitar tahun 1299 M oleh Usman I (Usman bin Ertugrul) di wilayah Anatolia."
   },
   {
     "id": 174,
     "subjectId": "pai",
-    "bab": "Bab 4 · Penyembelihan Hewan, Akikah, & Kurban",
-    "topic": "Syariat Sembelih, Akikah, & Kurban",
+    "bab": "Bab 5 · Mengapresiasi Peradaban Daulah Usmani",
+    "topic": "Penaklukan Konstantinopel 1453 M",
     "difficulty": "Sedang",
-    "text": "Ibadah penyembelihan hewan kambing atau domba sebagai wujud rasa syukur orang tua kepada Allah Swt. atas kelahiran seorang anak yang disertai pencukuran rambut dan pemberian nama disebut ....",
+    "text": "Pada tahun 1453 M terjadi peristiwa bersejarah yang membuktikan bisyarah (kabar gembira) Rasulullah saw., yakni penaklukan benteng kokoh Konstantinopel dan pengalihan namanya menjadi Istanbul. Sultan Daulah Usmani yang dijuluki Al-Fatih atas keberhasilan tersebut adalah ....",
     "options": {
-      "A": "Ibadah dam denda pelanggaran ihram",
-      "B": "Ibadah kurban pada bulan Zulhijah",
-      "C": "Ibadah fidyah pengganti puasa Ramadan",
-      "D": "Ibadah akikah atas kelahiran anak"
+      "A": "Sultan Murad I pemimpin perang Kosovo",
+      "B": "Sultan Bayezid I pemimpin pasukan cepat",
+      "C": "Sultan Abdul Hamid II penguasa akhir",
+      "D": "Sultan Muhammad II sang penakluk kota"
     },
     "correctAnswer": "D",
-    "explanation": "Akikah adalah penyembelihan kambing/domba sebagai rasa syukur atas kelahiran anak."
+    "explanation": "Sultan Muhammad II (Mehmed II) bergelar Al-Fatih karena berhasil menaklukkan Konstantinopel pada tahun 1453 M di usia 21 tahun."
   },
   {
     "id": 175,
@@ -4173,65 +4371,95 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 177,
     "subjectId": "pai",
     "bab": "Bab 4 · Penyembelihan Hewan, Akikah, & Kurban",
-    "topic": "Syariat Sembelih, Akikah, & Kurban",
+    "topic": "Ketentuan Waktu & Pembagian Daging Kurban",
     "difficulty": "Sedang",
-    "text": "Ibadah kurban (udhiyah) dilaksanakan untuk mendekatkan diri kepada Allah Swt. serta meneladani ketaatan Nabi Ibrahim a.s. dan Nabi Ismail a.s. Rentang waktu sah penyembelihan hewan kurban adalah ....",
+    "text": "Sesuai Q.S. Al-Kautsar [108]: 1-3, panitia masjid di Sidoarjo melaksanakan penyembelihan hewan kurban pada tanggal 10 hingga 13 Zulhijah dengan ketentuan satu ekor sapi maksimal untuk 7 orang. Pembagian daging kurban mentah yang dianjurkan menurut syariat Islam adalah ....",
     "options": {
-      "A": "Pada hari ketujuh kelahiran seorang anak",
-      "B": "Mulai tanggal satu sampai sembilan Zulhijah",
-      "C": "Setelah salat Iduladha hingga hari Tasyrik",
-      "D": "Sepanjang bulan suci Ramadan hingga syawal"
+      "A": "Seluruh daging kurban wajib dijual panitia",
+      "B": "Dibagikan matang hanya kepada keluarga kaya",
+      "C": "Sepertiga shohibul kurban, sepertiga kerabat, fakir",
+      "D": "Dimasak gulai habis di dalam masjid"
     },
     "correctAnswer": "C",
-    "explanation": "Waktu kurban dimulai setelah salat Iduladha (10 Zulhijah) hingga terbenam matahari akhir hari Tasyrik (13 Zulhijah)."
+    "explanation": "Daging kurban dibagikan dalam keadaan mentah dengan pembagian 1/3 untuk shohibul kurban dan keluarganya, 1/3 untuk tetangga/kerabat, serta 1/3 untuk fakir miskin."
   },
   {
     "id": 178,
     "subjectId": "pai",
-    "bab": "Bab 4 · Penyembelihan Hewan, Akikah, & Kurban",
-    "topic": "Syariat Sembelih, Akikah, & Kurban",
+    "bab": "Bab 5 · Mengapresiasi Peradaban Daulah Usmani",
+    "topic": "Tokoh & Puncak Kejayaan Daulah Usmani",
     "difficulty": "HOTS",
-    "text": "Dalam ketentuan ibadah kurban, satu ekor sapi atau kerbau yang sehat, tidak cacat, dan telah berumur minimal dua tahun dapat digunakan untuk berkurban secara patungan maksimal sebanyak ....",
+    "text": "Perhatikan tabel tokoh penting peradaban Daulah Usmani berikut ini! Sultan yang dijuluki Al-Qanuni (Pembuat Undang-Undang) atau The Magnificent karena membawa Daulah Usmani ke puncak keemasan bidang hukum, militer, serta arsitektur ditunjukkan oleh nomor ....",
+    "table": {
+      "title": "Tokoh Utama Peradaban & Kejayaan Daulah Usmani",
+      "headers": [
+        "No.",
+        "Nama Tokoh / Sultan",
+        "Peran & Jasa Utama bagi Peradaban"
+      ],
+      "rows": [
+        [
+          "1",
+          "Usman I (1299 M)",
+          "Pendiri Dinasti Usmani pertama di Anatolia"
+        ],
+        [
+          "2",
+          "Muhammad II Al-Fatih (1453 M)",
+          "Penakluk Konstantinopel dan pengubah Hagia Sophia jadi masjid"
+        ],
+        [
+          "3",
+          "Mimar Sinan",
+          "Kepala arsitek agung perancang Masjid Sulaimaniyah & Selimiye"
+        ],
+        [
+          "4",
+          "Sulaiman I (1520-1566 M)",
+          "Penyusun hukum Kanun, puncak keemasan wilayah dan ilmu"
+        ]
+      ]
+    },
     "options": {
-      "A": "Dua belas orang peserta kurban",
-      "B": "Satu orang peserta kurban saja",
-      "C": "Sepuluh orang peserta kurban sekaligus",
-      "D": "Tujuh orang peserta kurban sekaligus"
+      "A": "Nomor satu sebagai pendiri awal dinasti",
+      "B": "Nomor dua sebagai penakluk kota Konstantinopel",
+      "C": "Nomor tiga sebagai kepala arsitek masjid",
+      "D": "Nomor empat sebagai penyusun hukum Kanun"
     },
     "correctAnswer": "D",
-    "explanation": "Satu ekor sapi/kerbau atau unta berlaku untuk patungan maksimal 7 orang."
+    "explanation": "Sultan Sulaiman I (nomor 4) memerintah pada 1520-1566 M dan digelari Al-Qanuni (penyusun hukum Kanun) atau Sulaiman The Magnificent sebagai puncak kejayaan Daulah Usmani."
   },
   {
     "id": 179,
     "subjectId": "pai",
-    "bab": "Bab 4 · Penyembelihan Hewan, Akikah, & Kurban",
-    "topic": "Syariat Sembelih, Akikah, & Kurban",
+    "bab": "Bab 5 · Mengapresiasi Peradaban Daulah Usmani",
+    "topic": "Kemajuan Arsitektur & Budaya Islam Usmani",
     "difficulty": "HOTS",
-    "text": "Perbedaan utama dalam cara pendistribusian daging hewan akikah dengan daging hewan kurban kepada masyarakat dan fakir miskin adalah ....",
+    "text": "Pada masa keemasan Daulah Usmani, bidang seni arsitektur masjid berkubah besar, seni kaligrafi Khat Diwani, keramik Iznik, serta perpustakaan istana berkembang sangat pesat. Kepala arsitek jenius yang merancang Masjid Sulaimaniyah di Istanbul dan Masjid Selimiye di Edirne adalah ....",
     "options": {
-      "A": "Akikah dibagikan matang, kurban dibagikan mentah",
-      "B": "Akikah dibagikan mentah, kurban dibagikan matang",
-      "C": "Akikah khusus orang kaya, kurban keluarga",
-      "D": "Akikah wajib dijual, kurban disimpan sendiri"
+      "A": "Mimar Sinan arsitek agung Daulah Usmani",
+      "B": "Ibnu Khaldun penulis kitab sejarah Muqaddimah",
+      "C": "Al-Khawarizmi penemu ilmu aljabar di Baghdad",
+      "D": "Tariq bin Ziyad panglima pembuka Andalusia"
     },
     "correctAnswer": "A",
-    "explanation": "Daging akikah sunah dibagikan dalam keadaan sudah dimasak (matang), sedangkan daging kurban dibagikan mentah."
+    "explanation": "Mimar Sinan adalah kepala arsitek agung Daulah Usmani yang merancang mahakarya Masjid Sulaimaniyah (Istanbul) dan Masjid Selimiye (Edirne)."
   },
   {
     "id": 180,
     "subjectId": "pai",
-    "bab": "Bab 4 · Penyembelihan Hewan, Akikah, & Kurban",
-    "topic": "Syariat Sembelih, Akikah, & Kurban",
+    "bab": "Bab 5 · Mengapresiasi Peradaban Daulah Usmani",
+    "topic": "Faktor Kemunduran Daulah Usmani",
     "difficulty": "HOTS",
-    "text": "Dalil Al-Qur'an yang secara tegas memerintahkan umat Islam untuk mendirikan salat dan menyembelih hewan kurban semata-mata karena Allah Swt. adalah ....",
+    "text": "Memasuki abad ke-19 hingga awal abad ke-20 sebelum berakhir pada tahun 1924, kekuasaan Daulah Usmani melemah hingga mendapat julukan \"The Sick Man of Europe\". Pelajaran berharga dari faktor internal penyebab kemunduran tersebut adalah ....",
     "options": {
-      "A": "Surah Al-Mujadilah ayat sebelas tentang ilmu",
-      "B": "Surah Al-Kautsar ayat satu sampai tiga",
-      "C": "Surah Al-Hajj ayat tujuh tentang kiamat",
-      "D": "Surah Al-Hujurat ayat tiga belas persaudaraan"
+      "A": "Meningkatnya semangat musyawarah dan literasi sains",
+      "B": "Korupsi birokrasi, gaya hidup mewah, tertinggal IPTEK",
+      "C": "Pemberlakuan hukum adil dan disiplin militer",
+      "D": "Pembangunan pesat perguruan tinggi dan industri"
     },
     "correctAnswer": "B",
-    "explanation": "Perintah salat dan berkurban terdapat dalam Q.S. Al-Kautsar [108]: 1–3."
+    "explanation": "Kemunduran Daulah Usmani disebabkan oleh melemahnya kepemimpinan sultan, korupsi birokrasi, perebutan kekuasaan, kemewahan istana, serta ketertinggalan penguasaan IPTEK dibandingkan Eropa."
   },
   {
     "id": 181,
@@ -4357,8 +4585,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 187,
     "subjectId": "pjok",
-    "bab": "Unit 1 · Permainan Invasi",
-    "topic": "Sepak Bola, Bola Basket, & Bola Tangan",
+    "bab": "Unit 2 & 3 · Permainan Net & Lapangan",
+    "topic": "Karakteristik Permainan Net",
     "difficulty": "Sedang",
     "text": "Permainan bola voli, bulu tangkis, dan tenis meja memiliki kesamaan karakteristik sehingga dikelompokkan dalam kategori permainan net, yaitu ....",
     "options": {
@@ -4373,8 +4601,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 188,
     "subjectId": "pjok",
-    "bab": "Unit 1 · Permainan Invasi",
-    "topic": "Sepak Bola, Bola Basket, & Bola Tangan",
+    "bab": "Unit 2 & 3 · Permainan Net & Lapangan",
+    "topic": "Teknik Smash Bola Voli",
     "difficulty": "HOTS",
     "text": "Dalam pertandingan bola voli, kombinasi gerak menyerang paling mematikan dilakukan dengan cara melompat tinggi di depan net dan memukul bola keras menukik tajam ke area kosong lapangan lawan. Urutan empat tahapan teknik smash (spike) yang benar adalah ....",
     "options": {
@@ -4389,8 +4617,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 189,
     "subjectId": "pjok",
-    "bab": "Unit 1 · Permainan Invasi",
-    "topic": "Sepak Bola, Bola Basket, & Bola Tangan",
+    "bab": "Unit 2 & 3 · Permainan Net & Lapangan",
+    "topic": "Teknik Blocking Bola Voli",
     "difficulty": "HOTS",
     "text": "Teknik bertahan dalam permainan bola voli yang dilakukan oleh satu atau dua pemain baris depan dengan cara melompat tegak lurus di dekat net sambil menjulurkan kedua tangan lurus ke atas untuk membendung serangan smash lawan disebut ....",
     "options": {
@@ -4405,8 +4633,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 190,
     "subjectId": "pjok",
-    "bab": "Unit 1 · Permainan Invasi",
-    "topic": "Sepak Bola, Bola Basket, & Bola Tangan",
+    "bab": "Unit 2 & 3 · Permainan Net & Lapangan",
+    "topic": "Pegangan Raket Bulu Tangkis",
     "difficulty": "HOTS",
     "text": "Dalam permainan bulu tangkis, pegangan raket yang dilakukan seperti posisi orang berjabat tangan dengan ibu jari dan jari telunjuk membentuk huruf \"V\" pada sisi pegangan raket disebut ....",
     "options": {
@@ -4594,8 +4822,8 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 200,
     "subjectId": "pjok",
-    "bab": "Unit 2 & 3 · Permainan Net & Lapangan",
-    "topic": "Bola Voli, Bulu Tangkis, Tenis Meja, & Kasti",
+    "bab": "Unit 4 · Seni Beladiri",
+    "topic": "Pencak Silat & Induk Organisasi IPSI",
     "difficulty": "HOTS",
     "text": "Cabang olahraga beladiri asli budaya rumpun Melayu Nusantara yang memadukan unsur mental spiritual, seni budaya, beladiri, dan olahraga dengan induk organisasi nasional IPSI adalah ....",
     "options": {
@@ -4783,18 +5011,18 @@ export const ALL_QUESTIONS: Question[] = [
   {
     "id": 210,
     "subjectId": "pjok",
-    "bab": "Unit 4 · Seni Beladiri",
-    "topic": "Pencak Silat, Taekwondo, & Karate",
+    "bab": "Unit 4 · Seni Beladiri & Kebugaran Jasmani",
+    "topic": "Komponen & Tes Kebugaran Jasmani",
     "difficulty": "HOTS",
-    "text": "Manfaat utama mempelajari variasi dan kombinasi gerak spesifik dalam berbagai cabang olahraga permainan dan beladiri bagi peserta didik kelas IX adalah ....",
+    "text": "Untuk mengukur kebugaran jasmani siswa kelas IX pada ujian praktik di SMP Sidoarjo, guru meminta siswa berlari bolak-balik secepat mungkin melewati dua garis berjarak 5 meter (shuttle run) serta mengikuti tes lari multitahap (bleep test). Kedua bentuk tes tersebut secara berurutan melatih dan mengukur komponen ....",
     "options": {
-      "A": "Menggantikan waktu belajar mata pelajaran",
-      "B": "Menguasai teknik untuk menyakiti teman",
-      "C": "Menghindari seluruh kegiatan kerja sama",
-      "D": "Meningkatkan keterampilan gerak, kebugaran, sportivitas"
+      "A": "Kelentukan otot dan keseimbangan berdiri satu kaki",
+      "B": "Kekuatan otot perut dan kecepatan reaksi tangan",
+      "C": "Kecepatan melempar bola dan ketepatan menendang jauh",
+      "D": "Kelincahan gerak arah dan daya tahan jantung-paru"
     },
     "correctAnswer": "D",
-    "explanation": "Pembelajaran olahraga melatih keterampilan gerak, kebugaran jasmani, sportivitas, dan kerja sama tim."
+    "explanation": "Lari bolak-balik (shuttle run) mengukur kelincahan (agility) mengubah arah dengan cepat, sedangkan bleep test / lari 12 menit mengukur daya tahan kardiorespirasi (VO2max)."
   },
   {
     "id": 211,
@@ -5309,17 +5537,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 238,
     "subjectId": "prakarya",
     "bab": "Unit 2 · Kerajinan Tekstil Bahan Buatan & Wirausaha",
-    "topic": "Serat Sintetis, Quilting/Patchwork, & RAB",
+    "topic": "Perhitungan HPP & Harga Jual Wirausaha",
     "difficulty": "HOTS",
-    "text": "Dalam menyusun Rancangan Anggaran Biaya (RAB) produksi kerajinan tekstil di kelas IX, komponen biaya yang termasuk ke dalam biaya bahan baku utama pembuatan tas kain kanvas adalah ....",
+    "text": "Kelompok wirausaha kelas IX memproduksi 24 buah tas totebag kanvas dengan rincian biaya bahan baku Rp260.000,00, biaya benang serta kemasan Rp64.000,00, dan biaya listrik mesin jahit Rp36.000,00. Jika mereka menargetkan laba bersih sebesar Rp5.000,00 per buah, harga jual tiap tas totebag tersebut adalah ....",
     "options": {
-      "A": "Biaya transportasi pengiriman paket kurir",
-      "B": "Biaya sewa stan pameran sekolah",
-      "C": "Biaya cetak brosur promosi daring",
-      "D": "Kain kanvas, benang jahit, resleting"
+      "A": "Harga jual Rp15.000,00 per tas",
+      "B": "Harga jual Rp18.000,00 per tas",
+      "C": "Harga jual Rp22.000,00 per tas",
+      "D": "Harga jual Rp20.000,00 per tas"
     },
     "correctAnswer": "D",
-    "explanation": "Kain kanvas, benang jahit, dan resleting merupakan bahan baku langsung pembuatan tas."
+    "explanation": "Total biaya produksi = 260.000 + 64.000 + 36.000 = Rp360.000,00. HPP per tas = 360.000 / 24 = Rp15.000,00. Harga Jual = HPP + Laba = Rp15.000 + Rp5.000 = Rp20.000,00 per tas."
   },
   {
     "id": 239,
@@ -5698,17 +5926,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 257,
     "subjectId": "matematika",
     "bab": "Bab 2 · Bangun Ruang & Perubahan Proporsional",
-    "topic": "Luas Permukaan Bola",
-    "difficulty": "Mudah",
-    "text": "Sebuah bola basket standar latihan memiliki panjang jari-jari 21 cm dengan pi = 22/7. Luas seluruh permukaan bahan kulit pembungkus luar bola basket tersebut adalah ....",
+    "topic": "Luas Permukaan Belahan Bola Padat",
+    "difficulty": "Sedang",
+    "text": "Sebuah benda dekorasi taman berbentuk setengah bola padat (pejal) memiliki panjang jari-jari 14 cm (pi = 22/7). Total luas seluruh permukaan benda belahan bola padat tersebut termasuk bidang lingkaran penampangnya adalah ....",
     "options": {
-      "A": "Luas kulit bola 5.444 cm²",
-      "B": "Luas kulit bola 5.544 cm²",
-      "C": "Luas kulit bola 5.644 cm²",
-      "D": "Luas kulit bola 5.744 cm²"
+      "A": "Luas permukaan 1.232 cm²",
+      "B": "Luas permukaan 1.848 cm²",
+      "C": "Luas permukaan 2.464 cm²",
+      "D": "Luas permukaan 1.540 cm²"
     },
     "correctAnswer": "B",
-    "explanation": "Luas permukaan bola = 4 x pi x r^2 = 4 x (22/7) x 21 x 21 = 4 x 22 x 3 x 21 = 5.544 cm^2."
+    "explanation": "Luas permukaan setengah bola padat = luas kulit lengkung (2 x pi x r^2) + luas alas lingkaran (pi x r^2) = 3 x pi x r^2 = 3 x (22/7) x 14 x 14 = 3 x 616 = 1.848 cm^2."
   },
   {
     "id": 258,
@@ -5934,17 +6162,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 268,
     "subjectId": "matematika",
     "bab": "Bab 3 · Transformasi Geometri",
-    "topic": "Dilatasi Skala Pecahan Negatif",
+    "topic": "Dilatasi Pusat P(a, b) Bukan Titik Asal",
     "difficulty": "Sedang",
-    "text": "Sebuah titik koordinat B(-6, 9) didilatasikan dengan titik pusat O(0, 0) dan faktor skala k = -2/3. Koordinat bayangan titik B' yang dihasilkan dari dilatasi tersebut adalah ....",
+    "text": "Sebuah titik koordinat B(5, -1) pada desain batik digital didilatasikan dengan titik pusat P(2, 3) dan faktor skala k = 3. Koordinat bayangan titik B' hasil dilatasi terhadap pusat P(2, 3) tersebut adalah ....",
     "options": {
-      "A": "Koordinat bayangan (-4, 6)",
-      "B": "Koordinat bayangan (4, -6)",
-      "C": "Koordinat bayangan (-4, -6)",
-      "D": "Koordinat bayangan (6, -4)"
+      "A": "Koordinat bayangan (15, -3)",
+      "B": "Koordinat bayangan (11, -9)",
+      "C": "Koordinat bayangan (9, -12)",
+      "D": "Koordinat bayangan (11, 15)"
     },
     "correctAnswer": "B",
-    "explanation": "Kalikan masing-masing koordinat dengan k = -2/3: x' = (-2/3)(-6) = 4 dan y' = (-2/3)(9) = -6. Bayangan B'(4, -6)."
+    "explanation": "Rumus dilatasi pusat P(a, b): x' = a + k(x - a) = 2 + 3(5 - 2) = 11, dan y' = b + k(y - b) = 3 + 3(-1 - 3) = 3 - 12 = -9. Bayangan B'(11, -9)."
   },
   {
     "id": 269,
@@ -5998,17 +6226,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 272,
     "subjectId": "pkn",
     "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
-    "topic": "Hubungan Formal dan Material Pancasila",
+    "topic": "Hierarki Peraturan Perundang-undangan UU 12/2011",
     "difficulty": "Sedang",
-    "text": "Undang-Undang Nomor 12 Tahun 2011 menegaskan bahwa seluruh peraturan daerah maupun undang-undang tidak boleh bertentangan dengan nilai-nilai Pancasila. Makna hubungan material antara Pancasila dan UUD 1945 berdasarkan ketentuan tersebut adalah ....",
+    "text": "Undang-Undang Nomor 12 Tahun 2011 mengatur hierarki tata urutan peraturan perundang-undangan di Indonesia di mana peraturan lebih rendah tidak boleh bertentangan dengan aturan di atasnya. Urutan tata hukum dari tingkat tertinggi ke tingkat lebih rendah yang benar adalah ....",
     "options": {
-      "A": "Seluruh pasal bersumber dari Pancasila",
-      "B": "Peraturan daerah berlaku melebihi konstitusi",
-      "C": "Pancasila hanya dibaca saat upacara",
-      "D": "UUD boleh menyimpangi nilai kemanusiaan"
+      "A": "UUD 1945, Tap MPR, UU, PP",
+      "B": "UUD 1945, UU, Tap MPR, Perpres",
+      "C": "Tap MPR, UUD 1945, PP, Perda",
+      "D": "Pancasila, Perpres, Perda, UUD 1945"
     },
     "correctAnswer": "A",
-    "explanation": "Hubungan material bermakna seluruh isi pasal UUD 1945 dan aturan hukum di bawahnya harus bersumber dan dijiwai oleh nilai-nilai Pancasila."
+    "explanation": "Berdasarkan Pasal 7 UU No. 12 Tahun 2011, tata urutan peraturan perundang-undangan RI secara berjenjang adalah: UUD NRI Tahun 1945 -> Ketetapan MPR -> UU/Perppu -> Peraturan Pemerintah (PP) -> Perpres -> Perda Provinsi -> Perda Kab/Kota."
   },
   {
     "id": 273,
@@ -6108,17 +6336,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 277,
     "subjectId": "pkn",
     "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
-    "topic": "Ketentuan Bentuk Negara NKRI",
+    "topic": "Dinamika Penerapan Pancasila dari Masa ke Masa",
     "difficulty": "Sedang",
-    "text": "Komitmen bangsa Indonesia mempertahankan bentuk Negara Kesatuan Republik Indonesia bersifat final dan mengikat secara konstitusional, sebagaimana ditegaskan khusus di dalam batang tubuh UUD NRI Tahun 1945 pada ....",
+    "text": "Dalam sejarah dinamika penerapan Pancasila pada awal kemerdekaan periode 1945-1959, pernah terjadi berbagai pemberontakan bersenjata yang berupaya mengganti dasar negara Pancasila dengan ideologi lain, antara lain peristiwa ....",
     "options": {
-      "A": "Pasal 23 ayat (1) anggaran",
-      "B": "Pasal 37 ayat (5) UUD",
-      "C": "Pasal 32 ayat (1) budaya",
-      "D": "Pasal 33 ayat (3) bumi"
+      "A": "Penetapan asas tunggal pada Orde Baru",
+      "B": "Pemberontakan PKI Madiun 1948 dan DI/TII",
+      "C": "Pelaksanaan pemilu langsung di Era Reformasi",
+      "D": "Amendemen empat kali oleh MPR tahun 1999"
     },
     "correctAnswer": "B",
-    "explanation": "Pasal 37 ayat (5) UUD NRI 1945 menegaskan bahwa khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan."
+    "explanation": "Pada periode 1945-1959, Pancasila menghadapi tantangan pemberontakan PKI Madiun 1948 (ingin mengganti Pancasila dengan paham komunis) dan gerakan DI/TII."
   },
   {
     "id": 278,
@@ -6140,17 +6368,17 @@ export const ALL_QUESTIONS: Question[] = [
     "id": 279,
     "subjectId": "pkn",
     "bab": "Bab 1 · Pancasila, UUD 1945, Bhinneka Tunggal Ika, & NKRI",
-    "topic": "Penerapan Pokok Pikiran Kemanusiaan & Ketuhanan",
+    "topic": "Pancasila sebagai Ideologi Terbuka",
     "difficulty": "Sedang",
-    "text": "Negara menjamin kemerdekaan tiap-tiap penduduk memeluk agamanya serta mendidik warga negara memiliki budi pekerti kemanusiaan yang luhur. Ketentuan tersebut merupakan perwujudan Pokok Pikiran Keempat Pembukaan UUD 1945 yang menjiwai ....",
+    "text": "Sebagai ideologi terbuka, Pancasila memiliki tiga tingkatan dimensi nilai yang memungkinkannya menyesuaikan diri dengan perkembangan zaman tanpa mengubah nilai luhur kelima silanya. Nilai yang berupa penjabaran ke dalam pasal UUD, undang-undang, dan peraturan operasional pemerintah disebut ....",
     "options": {
-      "A": "Sila ketiga dan sila kelima",
-      "B": "Sila kedua dan sila keempat",
-      "C": "Sila ketiga dan sila keempat",
-      "D": "Sila pertama dan sila kedua"
+      "A": "Nilai dasar yang bersifat tetap abadi",
+      "B": "Nilai praksis dalam tindakan warga harian",
+      "C": "Nilai radikal yang mengganti dasar negara",
+      "D": "Nilai instrumental berupa peraturan perundang-undangan"
     },
     "correctAnswer": "D",
-    "explanation": "Pokok Pikiran Keempat berbunyi negara berdasarkan Ketuhanan Yang Maha Esa menurut dasar kemanusiaan yang adil dan beradab (Sila ke-1 dan Sila ke-2)."
+    "explanation": "Ideologi terbuka Pancasila memiliki: (1) Nilai Dasar (hakikat kelima sila), (2) Nilai Instrumental (penjabaran lewat UUD 1945, UU, peraturan), dan (3) Nilai Praksis (realisasi sehari-hari)."
   },
   {
     "id": 280,
@@ -6622,5 +6850,1078 @@ export const ALL_QUESTIONS: Question[] = [
     },
     "correctAnswer": "D",
     "explanation": "Prinsip saring sebelum sharing mewajibkan verifikasi kebenaran berita melalui media tepercaya atau kanal resmi pemerintah agar tidak ikut menyebarkan hoaks yang merugikan publik."
+  },
+  {
+    "id": 301,
+    "subjectId": "ipa",
+    "bab": "Bab 1 · Pertumbuhan dan Perkembangan",
+    "topic": "Konsep Pertumbuhan vs Perkembangan",
+    "difficulty": "Mudah",
+    "text": "Seorang siswa kelas IX mencatat bahwa tinggi badannya bertambah 14 cm selama dua tahun terakhir, disertai suara yang mulai berubah menjadi lebih berat saat memasuki masa pubertas. Pernyataan yang tepat mengenai kedua fenomena biologis tersebut adalah ....",
+    "options": {
+      "A": "Bertambahnya tinggi bersifat kuantitatif, sedangkan perubahan suara merupakan perkembangan",
+      "B": "Bertambahnya tinggi bersifat kualitatif, sedangkan perubahan suara bersifat sementara",
+      "C": "Kedua perubahan tubuh tersebut tergolong pertumbuhan karena mudah diukur",
+      "D": "Bertambahnya tinggi termasuk perkembangan, sedangkan perubahan suara merupakan pertumbuhan"
+    },
+    "correctAnswer": "A",
+    "explanation": "Pertambahan tinggi badan dapat diukur dengan angka (kuantitatif) dan tidak kembali seperti semula (irreversible), sedangkan suara membesar menandai pematangan fungsi organ tubuh (perkembangan)."
+  },
+  {
+    "id": 302,
+    "subjectId": "ipa",
+    "bab": "Bab 1 · Pertumbuhan dan Perkembangan",
+    "topic": "Metamorfosis Hewan",
+    "difficulty": "Mudah",
+    "text": "Di kebun sekolah SMP di Sidoarjo, siswa mengamati daur hidup dua serangga berbeda: kupu-kupu melewati fase ulat dan kepompong, sedangkan belalang langsung menetas menjadi bentuk kecil yang mirip induknya tanpa sayap. Perbedaan tahapan daur hidup keduanya adalah ....",
+    "options": {
+      "A": "Belalang mengalami fase pupa sebelum menjadi serangga dewasa bersayap",
+      "B": "Kupu-kupu melewati metamorfosis sempurna karena memiliki tahap larva dan pupa",
+      "C": "Kupu-kupu melewati metamorfosis tidak sempurna tanpa mengalami pergantian kulit",
+      "D": "Belalang dan kupu-kupu sama-sama melewati tahap kepompong sebelum bertelur"
+    },
+    "correctAnswer": "B",
+    "explanation": "Metamorfosis sempurna ditandai adanya fase larva (ulat) dan pupa (kepompong) yang bentuknya berbeda jauh dari dewasa, sedangkan belalang bermetamorfosis tidak sempurna (telur-nimfa-imago)."
+  },
+  {
+    "id": 303,
+    "subjectId": "ipa",
+    "bab": "Bab 1 · Pertumbuhan dan Perkembangan",
+    "topic": "Perkembangan Embrio Ovovivipar",
+    "difficulty": "Sedang",
+    "text": "Beberapa jenis ular boa, bunglon, dan ikan hiu menyimpan telurnya di dalam tubuh induk hingga menetas, lalu anak tersebut keluar seolah-olah dilahirkan tanpa memperoleh nutrisi melalui plasenta induk. Pola perkembangbiakan embrio pada hewan tersebut tergolong ....",
+    "options": {
+      "A": "Ovipar karena telur langsung dierami di sarang luar",
+      "B": "Vivipar karena janin memperoleh sari makanan melalui plasenta",
+      "C": "Ovovivipar karena embrio tumbuh dalam telur di tubuh induk",
+      "D": "Partenogenesis karena sel telur berkembang tanpa proses pembuahan"
+    },
+    "correctAnswer": "C",
+    "explanation": "Pada ovovivipar, embrio berkembang di dalam telur yang mendapat cadangan makanan dari kuning telur sambil tetap berada dalam tubuh induk hingga menetas dan keluar."
+  },
+  {
+    "id": 304,
+    "subjectId": "ipa",
+    "bab": "Bab 1 · Pertumbuhan dan Perkembangan",
+    "topic": "Perkecambahan Epigeal vs Hipogeal",
+    "difficulty": "Sedang",
+    "text": "Dalam praktik laboratorium Buku Paket IPA Kelas IX, Rina menanam biji kacang hijau dan biji jagung pada gelas kapas basah. Setelah lima hari, kotiledon kacang hijau terangkat ke permukaan kapas, sedangkan kotiledon jagung tetap berada di bawah permukaan. Peristiwa pada kacang hijau disebut ....",
+    "options": {
+      "A": "Perkecambahan hipogeal akibat pemanjangan cepat bagian epikotil tanaman",
+      "B": "Perkecambahan epigeal akibat pertumbuhan memanjang pada bagian akar serabut",
+      "C": "Perkecambahan hipogeal karena kotiledon tertarik ke bawah oleh akar",
+      "D": "Perkecambahan epigeal akibat pemanjangan cepat bagian hipokotil biji"
+    },
+    "correctAnswer": "D",
+    "explanation": "Perkecambahan epigeal terjadi ketika ruas batang di bawah kotiledon (hipokotil) tumbuh memanjang sehingga mengangkat kotiledon ke atas permukaan tanah, seperti pada kacang hijau."
+  },
+  {
+    "id": 305,
+    "subjectId": "ipa",
+    "bab": "Bab 1 · Pertumbuhan dan Perkembangan",
+    "topic": "Fitohormon Tumbuhan",
+    "difficulty": "HOTS",
+    "text": "Seorang pedagang buah di Pasar Larangan Sidoarjo menyimpan pisang yang masih hijau di dalam peti tertutup bersama beberapa buah apel matang agar pisang tersebut cepat menguning serempak. Berdasarkan tabel hormon tumbuhan berikut, gas pemicu pematangan tersebut adalah ....",
+    "table": {
+      "title": "Daftar Hormon Tumbuhan dan Fungsi Utamanya",
+      "headers": ["Kode", "Jenis Hormon", "Peran Fisiologis pada Tumbuhan"],
+      "rows": [
+        ["H1", "Auksin", "Memacu pemanjangan sel pucuk & menghambat tunas samping"],
+        ["H2", "Giberelin", "Mengakhiri dormansi biji & memacu batang cepat memanjang"],
+        ["H3", "Gas Etilen", "Mengubah pati menjadi gula & mempercepat pematangan buah"],
+        ["H4", "Asam Absisat", "Menghambat pertumbuhan saat kekeringan & menggugurkan daun"]
+      ]
+    },
+    "options": {
+      "A": "Gas Etilen (H3) yang dilepaskan oleh apel matang",
+      "B": "Hormon Auksin (H1) yang dihasilkan ujung akar apel",
+      "C": "Asam Absisat (H4) yang menyerap kelembapan peti buah",
+      "D": "Hormon Giberelin (H2) yang mengubah kulit menjadi hijau"
+    },
+    "correctAnswer": "A",
+    "explanation": "Buah yang sudah matang melepaskan hormon berbentuk gas yaitu gas etilen (H3) yang merangsang buah lain di ruang tertutup untuk memecah pati menjadi gula dan cepat matang."
+  },
+  {
+    "id": 306,
+    "subjectId": "ipa",
+    "bab": "Bab 1 · Pertumbuhan dan Perkembangan",
+    "topic": "Meristem Primer & Sekunder",
+    "difficulty": "Mudah",
+    "text": "Batang pohon mangga di halaman sekolah terus bertambah besar lingkar diameternya setiap tahun dan membentuk lingkaran tahun pada penampang kayunya, sementara batang jagung tidak mengalami pembesaran kayu serupa. Jaringan tumbuhan yang menyebabkan batang mangga melebar adalah ....",
+    "options": {
+      "A": "Meristem apikal yang terletak di ujung pucuk batang",
+      "B": "Jaringan kambium sebagai meristem sekunder pada tumbuhan dikotil",
+      "C": "Epidermis batang yang terus membelah membentuk sel rambut",
+      "D": "Meristem interkalar yang berada di antara ruas batang"
+    },
+    "correctAnswer": "B",
+    "explanation": "Pertumbuhan sekunder (pelebaran diameter batang) terjadi berkat aktivitas pembelahan meristem lateral yaitu kambium yang dimiliki oleh tumbuhan dikotil seperti mangga."
+  },
+  {
+    "id": 307,
+    "subjectId": "ipa",
+    "bab": "Bab 1 · Pertumbuhan dan Perkembangan",
+    "topic": "Pengaruh Cahaya & Etiolasi",
+    "difficulty": "HOTS",
+    "text": "Siswa membandingkan dua pot kecambah kacang tanah: Pot A diletakkan di lemari gelap dan Pot B diletakkan di teras kelas yang terkena cahaya matahari pagi. Setelah tujuh hari, kecambah Pot A lebih tinggi tetapi batangnya lemah dan berdaun kuning pucat karena ....",
+    "options": {
+      "A": "Cahaya matahari mempercepat pembentukan klorofil serta mengaktifkan akar serabut",
+      "B": "Ketiadaan cahaya membuat akar menyerap mineral lebih lambat sehingga layu",
+      "C": "Hormon auksin tidak terurai di tempat gelap sehingga memicu etiolasi",
+      "D": "Suhu di tempat gelap menaikkan laju penguapan air dari permukaan daun"
+    },
+    "correctAnswer": "C",
+    "explanation": "Cahaya matahari menguraikan aktivitas auksin; di tempat gelap auksin bekerja sangat aktif memanjangkan sel batang dengan cepat namun klorofil gagal terbentuk (gejala etiolasi)."
+  },
+  {
+    "id": 308,
+    "subjectId": "ipa",
+    "bab": "Bab 1 · Pertumbuhan dan Perkembangan",
+    "topic": "Faktor Eksternal Perkecambahan",
+    "difficulty": "HOTS",
+    "text": "Kelompok belajar IPA melakukan penyelidikan pengaruh kondisi lingkungan terhadap pertumbuhan panjang batang kecambah kedelai selama 6 hari seperti tercatat pada tabel di bawah. Kesimpulan paling tepat mengenai faktor penunjang pertumbuhan batang sehat adalah ....",
+    "table": {
+      "title": "Data Rata-Rata Tinggi & Kondisi Kecambah Hari ke-6",
+      "headers": ["Perlakuan Pot", "Media & Kondisi Lingkungan", "Tinggi (cm)", "Keadaan Batang & Daun"],
+      "rows": [
+        ["Pot K", "Kapas kering, cahaya terang", "0,0", "Biji tidak berkecambah"],
+        ["Pot L", "Kapas lembap, cahaya terang", "9,4", "Batang kokoh, daun hijau segar"],
+        ["Pot M", "Kapas terendam penuh air, terang", "1,8", "Biji cepat membusuk"],
+        ["Pot N", "Kapas lembap + pupuk cair, terang", "11,6", "Batang sangat kokoh, daun hijau lebat"]
+      ]
+    },
+    "options": {
+      "A": "Biji berkecambah paling cepat apabila terendam penuh air",
+      "B": "Cahaya terang saja cukup menumbuhkan biji pada kapas kering",
+      "C": "Pupuk cair menghambat penyerapan air sehingga batang menjadi pendek",
+      "D": "Kelembapan cukup, nutrisi, dan cahaya menghasilkan tanaman sehat"
+    },
+    "correctAnswer": "D",
+    "explanation": "Pot K gagal karena tanpa air enzim tidak aktif, Pot M terendam menyebabkan kekurangan oksigen sehingga busuk, sedangkan Pot N dengan air cukup, nutrisi pupuk, dan cahaya tumbuh paling optimal dan sehat."
+  },
+  {
+    "id": 309,
+    "subjectId": "ipa",
+    "bab": "Bab 2 · Sistem Koordinasi, Reproduksi, dan Homeostasis",
+    "topic": "Kelenjar & Hormon Endokrin Manusia",
+    "difficulty": "Sedang",
+    "text": "Selain kelenjar adrenalin, sistem endokrin manusia juga mengatur metabolisme sel tubuh serta keseimbangan kadar gula dalam darah. Hormon pengatur kecepatan metabolisme yang memerlukan asupan mineral iodium agar tidak memicu pembengkakan gondok, serta hormon penurun kadar glukosa darah setelah makan berturut-turut adalah ....",
+    "options": {
+      "A": "Hormon tiroksin dari tiroid dan insulin dari pankreas",
+      "B": "Hormon glukagon dari pankreas dan estrogen dari ovarium",
+      "C": "Hormon testosteron dari testis dan antidiuretik dari ginjal",
+      "D": "Hormon melatonin dari pineal dan progesteron dari rahim"
+    },
+    "correctAnswer": "A",
+    "explanation": "Kelenjar tiroid menghasilkan hormon tiroksin (membutuhkan iodium) untuk mengatur laju metabolisme, sedangkan pankreas mensekresikan hormon insulin untuk menurunkan kadar gula darah (dan glukagon untuk menaikkannya)."
+  },
+  {
+    "id": 310,
+    "subjectId": "ipa",
+    "bab": "Bab 2 · Sistem Koordinasi, Reproduksi, dan Homeostasis",
+    "topic": "Zat Adiktif & Psikotropika vs Zat Aditif",
+    "difficulty": "Sedang",
+    "text": "Petugas BNN dan Dinas Kesehatan Sidoarjo memberikan penyuluhan bahaya penyalahgunaan zat adiktif bagi pelajar SMP. Berbeda dengan zat aditif makanan (seperti pewarna dan pengawet kue), penggunaan rokok (nikotin) dan minuman berkafein tinggi termasuk zat adiktif bukan narkotika karena ....",
+    "options": {
+      "A": "Berfungsi menambah rasa manis dan warna cerah pada kue",
+      "B": "Menimbulkan efek ketagihan dan ketergantungan pada sistem saraf",
+      "C": "Menyembuhkan seluruh gangguan penyakit pada sistem peredaran darah",
+      "D": "Membantu mempercepat pembentukan sel otot saat masa pertumbuhan"
+    },
+    "correctAnswer": "B",
+    "explanation": "Zat adiktif (nikotin, kafein, alkohol, narkotika, psikotropika) bekerja memengaruhi kerja saraf pusat dan memicu ketergantungan (adiksi), berbeda dengan zat aditif yang merupakan bahan tambahan pangan."
+  },
+  {
+    "id": 311,
+    "subjectId": "ipa",
+    "bab": "Bab 2 · Sistem Koordinasi, Reproduksi, dan Homeostasis",
+    "topic": "Struktur dan Fungsi Sel Saraf",
+    "difficulty": "Mudah",
+    "text": "Setiap neuron tersusun atas bagian-bagian khusus yang bekerja menghantarkan impuls listrik secara berurutan dari reseptor menuju neuron berikutnya. Bagian sel saraf yang berfungsi menerima impuls dari ujung saraf lain serta bagian berlemak yang mempercepat hantaran impuls berturut-turut adalah ....",
+    "options": {
+      "A": "Akson sebagai penerima rangsang dan dendrit sebagai pelindung sel",
+      "B": "Badan sel sebagai penerima rangsang dan sinapsis sebagai isolator",
+      "C": "Dendrit sebagai penerima impuls dan selubung mielin sebagai pemercepat",
+      "D": "Nodus Ranvier sebagai penerima impuls dan inti sel sebagai pemercepat"
+    },
+    "correctAnswer": "C",
+    "explanation": "Dendrit menjulur pendek untuk menerima rangsangan dari luar atau neuron lain ke badan sel, sedangkan selubung mielin membungkus akson sebagai isolator agar impuls meloncat cepat lewat nodus Ranvier."
+  },
+  {
+    "id": 312,
+    "subjectId": "ipa",
+    "bab": "Bab 2 · Sistem Koordinasi, Reproduksi, dan Homeostasis",
+    "topic": "Biolistrik pada Saraf vs Kabel",
+    "difficulty": "HOTS",
+    "text": "Meskipun sel saraf manusia mampu menghantarkan sinyal listrik berkecepatan tinggi, mekanisme kelistrikan pada tubuh manusia (biolistrik) berbeda mendasar dibandingkan kabel tembaga di rumah karena penghantaran impuls saraf terjadi melalui ....",
+    "options": {
+      "A": "Aliran elektron bebas logam tembaga di dalam pembuluh darah",
+      "B": "Gesekan muatan statis antara selubung mielin dengan jaringan otot",
+      "C": "Gelombang elektromagnetik yang dipancarkan oleh otak besar manusia",
+      "D": "Perpindahan ion natrium dan kalium bermuatan dengan energi ATP"
+    },
+    "correctAnswer": "D",
+    "explanation": "Berbeda dengan kabel listrik yang menghantarkan aliran elektron, sel saraf menghantarkan impuls melalui keluar-masuknya ion bermuatan (Na+, K+, Cl-) melintasi membran sel dengan energi ATP dari mitokondria."
+  },
+  {
+    "id": 313,
+    "subjectId": "ipa",
+    "bab": "Bab 2 · Sistem Koordinasi, Reproduksi, dan Homeostasis",
+    "topic": "Fungsi Bagian Otak Manusia",
+    "difficulty": "Mudah",
+    "text": "Ketika seorang pesenam berjalan menjaga keseimbangan tubuh di atas balok titian sempit tanpa terjatuh, koordinasi gerakan otot halus dan keseimbangan posisi tubuhnya terutama dikendalikan oleh pusat saraf yang disebut ....",
+    "options": {
+      "A": "Otak kecil (serebelum) sebagai pusat keseimbangan tubuh",
+      "B": "Otak besar (serebrum) sebagai pusat ingatan hafalan",
+      "C": "Sumsum lanjutan (medula oblongata) pengatur gerak sadar",
+      "D": "Kelenjar hipofisis yang memacu pertumbuhan tulang kaki"
+    },
+    "correctAnswer": "A",
+    "explanation": "Otak kecil (serebelum) berfungsi mengoordinasikan gerakan otot secara halus, menjaga postur, dan mempertahankan keseimbangan tubuh, sedangkan medula oblongata mengatur detak jantung dan pernapasan."
+  },
+  {
+    "id": 314,
+    "subjectId": "ipa",
+    "bab": "Bab 2 · Sistem Koordinasi, Reproduksi, dan Homeostasis",
+    "topic": "Lintasan Gerak Refleks",
+    "difficulty": "Sedang",
+    "text": "Saat tidak sengaja menyentuh tutup panci panas di dapur, tangan Edo langsung tertarik menjauh sebelum ia sempat memikirkan rasa sakitnya secara sadar. Urutan jalur impuls gerak refleks yang benar dari awal rangsangan adalah ....",
+    "options": {
+      "A": "Reseptor kulit -> saraf motorik -> otak besar -> saraf sensorik -> otot",
+      "B": "Reseptor kulit -> saraf sensorik -> sumsum tulang belakang -> saraf motorik -> otot",
+      "C": "Otak besar -> saraf sensorik -> sumsum lanjutan -> saraf motorik -> kulit",
+      "D": "Reseptor kulit -> sumsum tulang belakang -> otak kecil -> saraf sensorik -> otot"
+    },
+    "correctAnswer": "B",
+    "explanation": "Gerak refleks adalah respon cepat pelindung tubuh yang memotong jalur kesadaran otak dengan langsung melewati saraf penghubung di sumsum tulang belakang menuju saraf motorik dan otot efektor."
+  },
+  {
+    "id": 315,
+    "subjectId": "ipa",
+    "bab": "Bab 2 · Sistem Koordinasi, Reproduksi, dan Homeostasis",
+    "topic": "Kelainan Indra & Hormon",
+    "difficulty": "Sedang",
+    "text": "Perhatikan tabel hasil pemeriksaan siswa di UKS SMP Sidoarjo berikut! Pasangan nama kelainan atau fungsi hormon yang tepat untuk melengkapi baris nomor 1 dan nomor 3 secara berturut-turut adalah ....",
+    "table": {
+      "title": "Catatan Pemeriksaan Indra Penglihatan dan Sistem Hormon",
+      "headers": ["No", "Ciri Keluhan atau Kondisi Tubuh", "Nama Gangguan / Hormon Terkait"],
+      "rows": [
+        ["1", "Tidak dapat melihat tulisan papan tulis dari jauh; bayangan jatuh di depan retina", "( ... ) - dibantu kacamata lensa cekung"],
+        ["2", "Pankreas gagal mengatur kelebihan kadar glukosa darah", "Defisiensi hormon Insulin (Diabetes melitus)"],
+        ["3", "Detak jantung mendadak berdebar cepat saat menghadapi situasi berbahaya", "Peningkatan sekresi hormon ( ... )"]
+      ]
+    },
+    "options": {
+      "A": "Hipermetropi dan hormon tiroksin",
+      "B": "Presbiopi dan hormon estrogen",
+      "C": "Miopi dan hormon adrenalin",
+      "D": "Astigmatisma dan hormon oksitosin"
+    },
+    "correctAnswer": "C",
+    "explanation": "Miopi (rabun jauh) terjadi ketika bayangan jatuh di depan retina sehingga dikoreksi dengan lensa cekung (-), sedangkan hormon adrenalin memacu detak jantung dan kewaspadaan saat kondisi tegang."
+  },
+  {
+    "id": 316,
+    "subjectId": "ipa",
+    "bab": "Bab 2 · Sistem Koordinasi, Reproduksi, dan Homeostasis",
+    "topic": "Organ Reproduksi Pria",
+    "difficulty": "Sedang",
+    "text": "Di dalam sistem reproduksi pria, sel sperma dan hormon testosteron diproduksi oleh testis, namun sel sperma belum mampu bergerak aktif dan membuahi sebelum disimpan serta mengalami proses pematangan sementara di dalam saluran ....",
+    "options": {
+      "A": "Uretra yang juga menyalurkan urine keluar",
+      "B": "Kelenjar prostat penghasil cairan bersifat basa",
+      "C": "Vesikula seminalis penyimpan cadangan gula fruktosa",
+      "D": "Epididimis sebagai tempat penyimpanan pematangan sperma"
+    },
+    "correctAnswer": "D",
+    "explanation": "Setelah diproduksi dalam tubulus seminiferus testis, sel sperma dialirkan menuju epididimis untuk dimatangkan hingga memiliki kemampuan bergerak aktif sebelum melewati vas deferens."
+  },
+  {
+    "id": 317,
+    "subjectId": "ipa",
+    "bab": "Bab 2 · Sistem Koordinasi, Reproduksi, dan Homeostasis",
+    "topic": "Organ Reproduksi Wanita & Fertilisasi",
+    "difficulty": "Mudah",
+    "text": "Setelah sel telur matang dilepaskan dari ovarium, peristiwa bertemunya inti sel sperma dengan inti sel telur (fertilisasi) yang membentuk zigot secara normal berlangsung di dalam saluran bernama ....",
+    "options": {
+      "A": "Tuba fallopi atau oviduk",
+      "B": "Dinding endometrium pada rahim",
+      "C": "Serviks di bagian leher rahim",
+      "D": "Kelenjar ovarium sebelah kiri"
+    },
+    "correctAnswer": "A",
+    "explanation": "Fertilisasi terjadi di tuba fallopi (oviduk), kemudian zigot mengalami pembelahan sambil bergerak menuju uterus (rahim) untuk tertanam dan berkembang menjadi janin."
+  },
+  {
+    "id": 318,
+    "subjectId": "ipa",
+    "bab": "Bab 2 · Sistem Koordinasi, Reproduksi, dan Homeostasis",
+    "topic": "Siklus Menstruasi & Penyakit Reproduksi",
+    "difficulty": "Sedang",
+    "text": "Pada siklus menstruasi normal 28 hari, pelepasan sel telur matang dari ovarium (ovulasi) terjadi sekitar hari ke-14 akibat lonjakan hormon LH, lalu dinding rahim menebal guna persiapan kehamilan. Sementara itu, infeksi menular yang menyerang sistem kekebalan tubuh manusia disebabkan oleh ....",
+    "options": {
+      "A": "Bakteri Neisseria gonorrhoeae yang menyebabkan keputihan bernanah",
+      "B": "Virus HIV yang merusak sel darah putih limfosit T",
+      "C": "Bakteri Treponema pallidum penyebab luka borok penyakit sifilis",
+      "D": "Jamur Candida albicans yang tumbuh pada area lembap"
+    },
+    "correctAnswer": "B",
+    "explanation": "HIV (Human Immunodeficiency Virus) menyerang sistem imun (sel T-helper) sehingga penderita rentan terhadap infeksi penyerta (AIDS); sementara gonore dan sifilis disebabkan oleh bakteri."
+  },
+  {
+    "id": 319,
+    "subjectId": "ipa",
+    "bab": "Bab 2 · Sistem Koordinasi, Reproduksi, dan Homeostasis",
+    "topic": "Homeostasis Osmoregulasi Ginjal",
+    "difficulty": "HOTS",
+    "text": "Berdasarkan tabel hasil pengamatan homeostasis pengeluaran urine oleh ginjal di bawah ini, alasan biologis yang paling tepat menjelaskan kondisi urine Relawan B pada hari panas tanpa minum air yang cukup adalah ....",
+    "table": {
+      "title": "Perbandingan Pengaturan Cairan Tubuh (Osmoregulasi) Selama 4 Jam",
+      "headers": ["Subjek", "Asupan Air & Aktivitas", "Volume Urine", "Warna & Kepekatan Urine"],
+      "rows": [
+        ["Relawan A", "Minum 1.200 mL air, duduk di ruang ber-AC", "680 mL", "Jernih pucat, sangat encer"],
+        ["Relawan B", "Minum 150 mL air, lari di lapangan siang hari", "95 mL", "Kuning tua pekat"]
+      ]
+    },
+    "options": {
+      "A": "Kelenjar keringat berhenti bekerja agar air seluruhnya masuk ginjal",
+      "B": "Hipotalamus menurunkan hormon ADH sehingga penyaringan air dibuang bebas",
+      "C": "Hipotalamus memicu hormon ADH agar ginjal menyerap air kembali",
+      "D": "Ginjal menghentikan seluruh penyaringan darah selama tubuh sedang berkeringat"
+    },
+    "correctAnswer": "C",
+    "explanation": "Saat tubuh kekurangan cairan akibat berkeringat, hipotalamus meningkatkan sekresi hormon ADH (antidiuretik) yang memerintahkan tubulus ginjal menyerap kembali lebih banyak air sehingga urine sedikit dan pekat."
+  },
+  {
+    "id": 320,
+    "subjectId": "ipa",
+    "bab": "Bab 3 · Tekanan Zat dan Aplikasinya",
+    "topic": "Tekanan Udara & Ketinggian Tempat",
+    "difficulty": "Sedang",
+    "text": "Sekelompok siswa SMP Sidoarjo melakukan pendakian edukatif ke kawasan pegunungan di Jawa Timur dengan membawa barometer raksa. Jika tekanan udara di permukaan laut adalah 76 cmHg dan di suatu pos pendakian barometer terbaca 70 cmHg, maka perkiraan ketinggian pos tersebut di atas permukaan laut adalah ....",
+    "options": {
+      "A": "Ketinggian sekitar 400 meter dpl",
+      "B": "Ketinggian sekitar 500 meter dpl",
+      "C": "Ketinggian sekitar 700 meter dpl",
+      "D": "Ketinggian sekitar 600 meter dpl"
+    },
+    "correctAnswer": "D",
+    "explanation": "Setiap naik 100 meter, tekanan udara turun 1 cmHg. Rumus ketinggian h = (76 - P) x 100 m = (76 - 70) x 100 m = 6 x 100 m = 600 meter di atas permukaan laut."
+  },
+  {
+    "id": 321,
+    "subjectId": "ipa",
+    "bab": "Bab 3 · Tekanan Zat dan Aplikasinya",
+    "topic": "Perhitungan Tekanan Zat Padat",
+    "difficulty": "Sedang",
+    "text": "Sebuah peti kayu berisi peralatan laboratorium bermassa 60 kg (g = 10 m/s², sehingga gaya beratnya 600 N) diletakkan di atas lantai ubin dengan luas bidang alas kontak sebesar 0,15 m². Besar tekanan yang dikerjakan peti tersebut terhadap lantai adalah ....",
+    "options": {
+      "A": "4.000 Pa",
+      "B": "900 Pa",
+      "C": "400 Pa",
+      "D": "90 Pa"
+    },
+    "correctAnswer": "A",
+    "explanation": "Tekanan zat padat dihitung dengan rumus P = F / A = 600 N / 0,15 m² = 4.000 N/m² atau 4.000 Pa."
+  },
+  {
+    "id": 322,
+    "subjectId": "ipa",
+    "bab": "Bab 3 · Tekanan Zat dan Aplikasinya",
+    "topic": "Perhitungan Tekanan Hidrostatis",
+    "difficulty": "Sedang",
+    "text": "Seekor ikan bandeng berenang tenang pada kedalaman 4 meter dari permukaan air di sebuah kolam budidaya air tawar (massa jenis air 1.000 kg/m³ dan percepatan gravitasi 10 m/s²). Besar tekanan hidrostatis yang dialami ikan tersebut adalah ....",
+    "options": {
+      "A": "4.000 Pa",
+      "B": "40.000 Pa",
+      "C": "2.500 Pa",
+      "D": "250 Pa"
+    },
+    "correctAnswer": "B",
+    "explanation": "Tekanan hidrostatis P_h = ρ × g × h = 1.000 kg/m³ × 10 m/s² × 4 m = 40.000 Pa."
+  },
+  {
+    "id": 323,
+    "subjectId": "ipa",
+    "bab": "Bab 3 · Tekanan Zat dan Aplikasinya",
+    "topic": "Aplikasi Tekanan Hidrostatis",
+    "difficulty": "Mudah",
+    "text": "Bagian dinding bawah konstruksi bendungan penahan air selalu dibangun jauh lebih tebal dan kokoh dibandingkan bagian dinding atasnya. Rancangan teknik sipil tersebut bertujuan utama untuk ....",
+    "options": {
+      "A": "Menghemat pemakaian semen pada bagian atas dekat permukaan sungai",
+      "B": "Menurunkan massa jenis air sungai agar bendungan tidak meluap",
+      "C": "Menahan tekanan hidrostatis air yang paling besar di dasar",
+      "D": "Mempercepat aliran penguapan air permukaan saat musim hujan deras"
+    },
+    "correctAnswer": "C",
+    "explanation": "Karena tekanan hidrostatis P_h = ρ × g × h berbanding lurus dengan kedalaman h dari permukaan air, tekanan air pada bagian dasar bendungan adalah yang paling besar."
+  },
+  {
+    "id": 324,
+    "subjectId": "ipa",
+    "bab": "Bab 3 · Tekanan Zat dan Aplikasinya",
+    "topic": "Perhitungan Hukum Pascal Dongkrak Hidrolik",
+    "difficulty": "HOTS",
+    "text": "Sebuah dongkrak hidrolik di bengkel mobil Sidoarjo memiliki penampang pengisap kecil seluas 20 cm² dan penampang pengisap besar seluas 1.000 cm². Jika mobil yang akan diangkat memiliki berat total 15.000 N, gaya tekan minimal yang harus diberikan pada pengisap kecil adalah ....",
+    "options": {
+      "A": "750 N",
+      "B": "150 N",
+      "C": "3.000 N",
+      "D": "300 N"
+    },
+    "correctAnswer": "D",
+    "explanation": "Menurut Hukum Pascal, F1 / A1 = F2 / A2 -> F1 = (20 cm² / 1.000 cm²) × 15.000 N = 0,02 × 15.000 N = 300 N."
+  },
+  {
+    "id": 325,
+    "subjectId": "ipa",
+    "bab": "Bab 3 · Tekanan Zat dan Aplikasinya",
+    "topic": "Hukum Archimedes & Massa Jenis",
+    "difficulty": "HOTS",
+    "text": "Empat benda padat bervolume sama dimasukkan ke dalam tangki berisi air murni (massa jenis air = 1.000 kg/m³) seperti terlihat pada tabel hasil pengukuran berikut. Kombinasi posisi keempat benda tersebut di dalam tangki air yang benar adalah ....",
+    "table": {
+      "title": "Data Massa Jenis Empat Benda Uji dalam Air (1.000 kg/m³)",
+      "headers": ["Nama Benda", "Bahan Pembuat", "Massa Jenis Benda (kg/m³)"],
+      "rows": [
+        ["Benda P", "Kayu jati kering", "800"],
+        ["Benda Q", "Plastik khusus", "1.000"],
+        ["Benda R", "Batu kali padat", "2.700"],
+        ["Benda S", "Es batu murni", "920"]
+      ]
+    },
+    "options": {
+      "A": "P dan S terapung, Q melayang, sedangkan R tenggelam",
+      "B": "P terapung, Q dan S melayang, sedangkan R tenggelam",
+      "C": "P dan Q melayang, R tenggelam, sedangkan S terapung",
+      "D": "Q dan R tenggelam, P terapung, sedangkan S melayang"
+    },
+    "correctAnswer": "A",
+    "explanation": "Benda P (800) dan S (920) memiliki massa jenis lebih kecil daripada air (1.000) sehingga terapung; Q sama dengan air (1.000) sehingga melayang; sedangkan R lebih besar (2.700) sehingga tenggelam."
+  },
+  {
+    "id": 326,
+    "subjectId": "ipa",
+    "bab": "Bab 4 · Listrik, Magnet, dan Sumber Energi Alternatif",
+    "topic": "Hukum Ohm & Arus Listrik",
+    "difficulty": "Sedang",
+    "text": "Dalam percobaan rangkaian listrik di laboratorium IPA, sebuah hambatan lampu sebesar 24 ohm dihubungkan langsung pada sumber baterai dengan beda potensial tegangan 12 volt. Besar kuat arus listrik yang mengalir melalui lampu sesuai Hukum Ohm adalah ....",
+    "options": {
+      "A": "Kuat arus sebesar 2,0 A",
+      "B": "Kuat arus sebesar 0,5 A",
+      "C": "Kuat arus sebesar 1,5 A",
+      "D": "Kuat arus sebesar 3,0 A"
+    },
+    "correctAnswer": "B",
+    "explanation": "Menurut Hukum Ohm, V = I x R sehingga I = V / R = 12 volt / 24 ohm = 0,5 ampere."
+  },
+  {
+    "id": 327,
+    "subjectId": "ipa",
+    "bab": "Bab 4 · Listrik, Magnet, dan Sumber Energi Alternatif",
+    "topic": "Rangkaian Listrik Seri vs Paralel",
+    "difficulty": "HOTS",
+    "text": "Perhatikan tabel perbandingan karakteristik rangkaian listrik Seri dan Paralel di bawah ini! Alasan utama instalasi penerangan lampu di rumah tinggal dan sekolah selalu dipasang secara paralel adalah ....",
+    "table": {
+      "title": "Perbandingan Karakteristik Rangkaian Seri vs Paralel",
+      "headers": ["Aspek Pembanding", "Rangkaian Seri", "Rangkaian Paralel"],
+      "rows": [
+        ["Jalur Aliran Arus", "Satu jalur tunggal berurutan", "Memiliki cabang lebih dari satu"],
+        ["Besar Arus & Tegangan", "Arus I sama; Tegangan V terbagi", "Tegangan V sama; Arus I terbagi"],
+        ["Hambatan Pengganti", "R_s = R1 + R2 (makin besar)", "1/R_p = 1/R1 + 1/R2 (makin kecil)"],
+        ["Jika 1 Lampu Putus", "Semua lampu lainnya ikut padam", "Lampu cabang lain tetap menyala"]
+      ]
+    },
+    "options": {
+      "A": "Hambatan total rangkaian menjadi sangat besar sehingga hemat baterai",
+      "B": "Seluruh lampu di rumah otomatis padam serempak saat satu putus",
+      "C": "Tegangan tiap cabang sama dan lampu lain tetap menyala normal",
+      "D": "Kabel yang digunakan jauh lebih sedikit tanpa percabangan sakelar"
+    },
+    "correctAnswer": "C",
+    "explanation": "Pada rangkaian paralel, setiap cabang menerima tegangan penuh yang sama dari sumber (220 V) dan dapat dinyalakan atau dipadamkan secara mandiri tanpa mematikan lampu ruangan lain."
+  },
+  {
+    "id": 328,
+    "subjectId": "ipa",
+    "bab": "Bab 4 · Listrik, Magnet, dan Sumber Energi Alternatif",
+    "topic": "Daya, Energi, & Biaya Rekening Listrik",
+    "difficulty": "HOTS",
+    "text": "Rumah keluarga Pak Budi di Sidoarjo menggunakan 4 buah lampu LED masing-masing berdaya 25 watt serta 1 unit televisi berdaya 100 watt yang seluruhnya menyala rata-rata 5 jam setiap hari. Jika tarif dasar listrik sebesar Rp1.500,00 per kWh, biaya rekening listrik peralatan tersebut selama 30 hari adalah ....",
+    "options": {
+      "A": "Biaya tagihan Rp30.000,00 per bulan",
+      "B": "Biaya tagihan Rp60.000,00 per bulan",
+      "C": "Biaya tagihan Rp75.000,00 per bulan",
+      "D": "Biaya tagihan Rp45.000,00 per bulan"
+    },
+    "correctAnswer": "D",
+    "explanation": "Daya total = (4 x 25 W) + 100 W = 200 W. Energi harian = 200 W x 5 jam = 1.000 Wh = 1 kWh. Energi 30 hari = 30 x 1 kWh = 30 kWh. Biaya = 30 kWh x Rp1.500 = Rp45.000,00."
+  },
+  {
+    "id": 329,
+    "subjectId": "ipa",
+    "bab": "Bab 4 · Listrik, Magnet, dan Sumber Energi Alternatif",
+    "topic": "Induksi Elektromagnetik & Transformator",
+    "difficulty": "HOTS",
+    "text": "Adaptor pengisi daya (charger) laptop menggunakan transformator step-down untuk menurunkan tegangan listrik rumah. Jika kumparan primer memiliki 1.200 lilitan pada tegangan 220 volt dan kumparan sekunder memiliki 300 lilitan, besar tegangan keluaran sekunder adalah ....",
+    "options": {
+      "A": "Tegangan keluaran sebesar 55 volt",
+      "B": "Tegangan keluaran sebesar 110 volt",
+      "C": "Tegangan keluaran sebesar 440 volt",
+      "D": "Tegangan keluaran sebesar 880 volt"
+    },
+    "correctAnswer": "A",
+    "explanation": "Berdasarkan persamaan transformator ideal Vp / Vs = Np / Ns, diperoleh Vs = (Ns / Np) x Vp = (300 / 1.200) x 220 volt = 1/4 x 220 = 55 volt."
+  },
+  {
+    "id": 330,
+    "subjectId": "ipa",
+    "bab": "Bab 4 · Listrik, Magnet, dan Sumber Energi Alternatif",
+    "topic": "Sumber Energi Alternatif Ramah Lingkungan",
+    "difficulty": "Mudah",
+    "text": "Untuk mengurangi ketergantungan pada pembangkit listrik berbahan bakar fosil batu bara yang menghasilkan emisi gas karbon tinggi, sekolah di pesisir Sidoarjo memasang panel sel fotovoltaik di atap gedung. Sumber energi terbarukan yang dimanfaatkan teknologi tersebut adalah ....",
+    "options": {
+      "A": "Energi panas bumi dari kawah gunung berapi",
+      "B": "Energi cahaya matahari menjadi listrik langsung",
+      "C": "Energi nuklir dari pemecahan inti atom uranium",
+      "D": "Energi gas alam dari tambang lepas pantai"
+    },
+    "correctAnswer": "B",
+    "explanation": "Panel surya (sel fotovoltaik / PLTS) mengubah energi cahaya matahari secara langsung menjadi energi listrik ramah lingkungan."
+  },
+  {
+    "id": 331,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Menggambar Perspektif Titik Lenyap",
+    "difficulty": "Mudah",
+    "text": "Dalam pelajaran Unit 1 Seni Rupa Kelas IX, siswa menggambar suasana lorong koridor sekolah atau rel kereta api yang tampak menyempit jauh di bagian tengah garis cakrawala. Teknik menggambar konstruksi ruang tiga dimensi yang tepat digunakan adalah ....",
+    "options": {
+      "A": "Perspektif satu titik lenyap sejajar pandangan mata",
+      "B": "Perspektif tiga titik lenyap dari sudut udara tinggi",
+      "C": "Gambar siluet datar tanpa garis horizon mendatar",
+      "D": "Dekorasi mozaik geometris tanpa perbandingan ukuran ruang"
+    },
+    "correctAnswer": "A",
+    "explanation": "Perspektif satu titik lenyap digunakan ketika bidang depan objek sejajar dengan bidang pandang pengamat, sehingga seluruh garis kedalaman mengarah memusat ke satu titik hilang di garis horizon."
+  },
+  {
+    "id": 332,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Pencahayaan & Kesan Volume Benda",
+    "difficulty": "Sedang",
+    "text": "Agar sketsa kendi tanah liat dan kotak kubus pada kertas gambar tampak memiliki volume tiga dimensi serta tidak terlihat datar, siswa menambahkan gradasi arsiran gelap-terang dan bayangan jatuh. Unsur penting yang harus ditentukan pertama kali sebelum mengarsir adalah ....",
+    "options": {
+      "A": "Harga bingkai kayu yang cocok untuk ruang pameran",
+      "B": "Arah datangnya sumber cahaya menuju permukaan objek",
+      "C": "Jumlah pengunjung pameran saat hari pembukaan sekolah",
+      "D": "Berat jenis pensil warna tanpa memperhatikan arah sinar"
+    },
+    "correctAnswer": "B",
+    "explanation": "Menentukan arah datangnya cahaya menjadi patokan utama menetapkan sisi mana yang paling terang (highlight), sisi gelap, dan letak bayangan jatuh di permukaan bidang."
+  },
+  {
+    "id": 333,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Prinsip Desain Poster Kampanye",
+    "difficulty": "Sedang",
+    "text": "Sebuah kelompok siswa membuat poster kampanye kebersihan sungai di Sidoarjo, tetapi pesan utamanya sulit terbaca dari jarak dua meter karena semua huruf berukuran sama kecil dan latar terlalu ramai. Prinsip desain poster yang harus diperbaiki kelompok tersebut adalah ....",
+    "options": {
+      "A": "Mengganti kertas gambar menjadi ukuran lebih kecil",
+      "B": "Menambahkan lebih banyak paragraf cerita di sudut bawah",
+      "C": "Menerapkan penekanan focal point dan hierarki tipografi kontras",
+      "D": "Menghapus judul utama agar pembaca bebas menafsirkan gambar"
+    },
+    "correctAnswer": "C",
+    "explanation": "Poster efektif membutuhkan penekanan (focal point) serta hierarki ukuran huruf (judul besar kontras, subjudul, dan informasi ringkas) agar pesan cepat ditangkap pembaca dalam hitungan detik."
+  },
+  {
+    "id": 334,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Teknik Seni Grafis (Cetak Tinggi & Saring)",
+    "difficulty": "Mudah",
+    "text": "Dalam berkarya seni grafis dua dimensi untuk menggandakan gambar secara berulang, siswa kelas IX mencetak kaos bertuliskan tema pameran memakai kain kasa (screen) berpori dan rakel karet, sementara kelompok lain membuat stempel cukil kayu berpermukaan menonjol. Kedua teknik cetak tersebut secara berurutan adalah ....",
+    "options": {
+      "A": "Cetak dalam (intaglio) dan cetak datar (litografi)",
+      "B": "Cetak datar (litografi) dan cetak dalam (etsa)",
+      "C": "Cetak tinggi (relief) dan cetak datar (stempel)",
+      "D": "Cetak saring (sablon) dan cetak tinggi (relief)"
+    },
+    "correctAnswer": "D",
+    "explanation": "Sablon menggunakan screen kasa dan rakel disebut cetak saring (serigrafi), sedangkan cukil kayu di mana bagian menonjol mengantarkan tinta disebut cetak tinggi."
+  },
+  {
+    "id": 335,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Aliran-Aliran Seni Lukis",
+    "difficulty": "HOTS",
+    "text": "Perhatikan tabel pengamatan empat karya lukisan pada kegiatan apresiasi seni kelas IX di bawah ini! Berdasarkan ciri visualnya, pasangan lukisan yang menganut aliran Kubisme dan Ekspresionisme secara berurutan ditunjukkan oleh kode karya ....",
+    "table": {
+      "title": "Karakteristik Visual Karya Lukisan Pameran Sekolah",
+      "headers": ["Kode", "Gaya Penggambaran Objek pada Kanvas", "Ciri Warna & Sapuan Kuas"],
+      "rows": [
+        ["L1", "Pemandangan sawah persis memotret alam sangat indah", "Halus, proporsional, warna alami lembut"],
+        ["L2", "Wajah manusia disusun dari bidang kubus, segitiga, dan silinder", "Tegas, terfragmentasi dalam sudut geometris"],
+        ["L3", "Pohon berputar liar meluapkan kegelisahan batin pelukis", "Sapuan kuas ekspresif tebal, warna kontras emosi"],
+        ["L4", "Hanya berupa garis bebas dan cipratan warna tanpa bentuk benda", "Non-figuratif, murni susunan garis dan bidang"]
+      ]
+    },
+    "options": {
+      "A": "L1 (Naturalisme) dan L4 (Abstrak)",
+      "B": "L2 (Kubisme) dan L3 (Ekspresionisme)",
+      "C": "L3 (Realisme) dan L2 (Impresionisme)",
+      "D": "L2 (Romantisme) dan L1 (Kubisme)"
+    },
+    "correctAnswer": "B",
+    "explanation": "Aliran Kubisme menyederhanakan/memecah objek menjadi bidang geometris seperti kubus dan silinder (L2), sedangkan Ekspresionisme mengutamakan luapan perasaan batin secara spontan dan ekspresif (L3)."
+  },
+  {
+    "id": 336,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Teknik Berkarya Seni Lukis",
+    "difficulty": "Mudah",
+    "text": "Seorang pelukis menggunakan media cat air di atas kertas khusus dengan sapuan tipis berulang sehingga warna dasar kertas masih sedikit membayang transparan. Teknik melukis yang digunakan pada karya tersebut dikenal sebagai teknik ....",
+    "options": {
+      "A": "Aquarel karena memakai sapuan cat transparan tipis",
+      "B": "Plakat karena menumpuk cat tebal menutup seluruh permukaan",
+      "C": "Pointilis karena membentuk objek dari susunan titik warna",
+      "D": "Spray karena menyemprotkan cat menggunakan alat khusus"
+    },
+    "correctAnswer": "A",
+    "explanation": "Teknik aquarel memanfaatkan cat air atau cat berpelarut air dengan sapuan tipis bersifat transparan sehingga efek gradasi ringan terbentuk alami."
+  },
+  {
+    "id": 337,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Teknik Pembuatan Patung 3 Dimensi",
+    "difficulty": "Sedang",
+    "text": "Berdasarkan tabel daftar bahan dan alat berkarya seni patung tiga dimensi berikut, teknik yang paling sesuai diterapkan untuk membuat patung menggunakan bahan kayu jati keras serta bahan logam perunggu cair berturut-turut adalah ....",
+    "table": {
+      "title": "Identifikasi Bahan, Alat, dan Teknik Seni Patung",
+      "headers": ["Bahan Patung", "Sifat Fisik Bahan", "Alat Utama yang Dipakai"],
+      "rows": [
+        ["Tanah liat / Plastisin", "Lunak dan mudah dibentuk", "Sudip kayu / kawat butsir"],
+        ["Kayu jati / Batu andesit", "Keras dan padat", "Tatah / pahat dan palu"],
+        ["Logam perunggu / Gips", "Dicairkan lalu didinginkan", "Cetakan negatif (mold)"],
+        ["Besi bekas / Karton tebal", "Potongan terpisah yang digabung", "Lem kuat / las rakit"]
+      ]
+    },
+    "options": {
+      "A": "Teknik cetak cor untuk kayu dan pahat untuk logam",
+      "B": "Teknik butsir untuk kayu dan merakit untuk logam cair",
+      "C": "Teknik pahat untuk kayu jati dan teknik cor untuk perunggu",
+      "D": "Teknik pilin untuk kayu jati dan butsir untuk perunggu"
+    },
+    "correctAnswer": "C",
+    "explanation": "Bahan keras seperti batu dan kayu dibentuk dengan mengurangi bagian bahan menggunakan pahat (teknik pahat), sedangkan perunggu cair dituangkan ke dalam cetakan menggunakan teknik cor/cetak."
+  },
+  {
+    "id": 338,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Fungsi Jurnal Visual (Visual Journal)",
+    "difficulty": "Sedang",
+    "text": "Dalam Kurikulum Merdeka Buku Seni Rupa Kelas IX Unit 3, setiap siswa dianjurkan memiliki buku Jurnal Visual (Visual Journal). Manfaat utama jurnal visual selama proses penciptaan karya seni rupa adalah ....",
+    "options": {
+      "A": "Menjadi tiket masuk wajib bagi pengunjung pameran akhir tahun",
+      "B": "Menggantikan seluruh karya lukisan dan patung yang akan dipamerkan",
+      "C": "Mencatat daftar nilai rapor harian yang dikumpulkan oleh guru",
+      "D": "Mendokumentasikan sketsa ide, kliping referensi, dan refleksi proses"
+    },
+    "correctAnswer": "D",
+    "explanation": "Jurnal visual berfungsi sebagai buku rekam proses kreatif tempat siswa menuliskan gagasan, menggambar sketsa eksperimen, menempel kliping inspirasi, dan merefleksikan perkembangan karyanya."
+  },
+  {
+    "id": 339,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Visible Thinking Routines (See-Think-Wonder)",
+    "difficulty": "Sedang",
+    "text": "Guru mengajak siswa mengamati sebuah karya instalasi sampah plastik di halaman sekolah menggunakan metode See, Think, Wonder. Pertanyaan siswa: \"Mengapa seniman memilih membungkus botol plastik menjadi bentuk ikan besar, apakah sebagai sindiran pencemaran laut?\" mencerminkan tahapan ....",
+    "options": {
+      "A": "Think dan Wonder karena menafsirkan makna dan bertanya lanjut",
+      "B": "See karena sekadar menyebutkan warna dan jumlah botol",
+      "C": "Pelaksanaan pameran karena sudah memajang karya di ruang",
+      "D": "Teknik cetak tinggi karena membentuk cetakan relief"
+    },
+    "correctAnswer": "A",
+    "explanation": "Tahap See berfokus pada apa yang terlihat nyata secara fisik, Think menafsirkan ide/maksud di balik karya, dan Wonder memunculkan pertanyaan rasa ingin tahu lebih dalam."
+  },
+  {
+    "id": 340,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Tangga Umpan Balik (Ladder of Feedback)",
+    "difficulty": "HOTS",
+    "text": "Agar kritik dan masukan antarteman tetap santun sekaligus membangun mutu karya seni, Buku Panduan Seni Rupa Kelas IX menggunakan kerangka Tangga Umpan Balik (Ladder of Feedback). Berdasarkan tabel di bawah, langkah kedua setelah tahap Klarifikasi adalah ....",
+    "table": {
+      "title": "Urutan Langkah Tangga Umpan Balik Apresiasi Karya",
+      "headers": ["Tahap", "Fokus Utama saat Berdiskusi dengan Pembuat Karya"],
+      "rows": [
+        ["Langkah 1", "Klarifikasi: mengajukan pertanyaan untuk memahami maksud bagian karya yang belum jelas"],
+        ["Langkah 2", "( ... )"],
+        ["Langkah 3", "Perhatian: menyampaikan bagian yang kurang selaras dengan bahasa santun"],
+        ["Langkah 4", "Saran: mengusulkan ide konkret untuk menyempurnakan karya selanjutnya"]
+      ]
+    },
+    "options": {
+      "A": "Mengkritik keras kelemahan teknis warna sejak menit awal",
+      "B": "Menyampaikan apresiasi positif atas kelebihan dan kekuatan karya",
+      "C": "Langsung memberi nilai angka lulus atau tidak lulus",
+      "D": "Mengubah gambar teman memakai kuas tanpa persetujuan pembuat"
+    },
+    "correctAnswer": "B",
+    "explanation": "Urutan Tangga Umpan Balik yang benar adalah: (1) Klarifikasi, (2) Penilaian/Apresiasi positif atas kekuatan karya, (3) Perhatian/kekhawatiran konstruktif, dan (4) Saran perbaikan."
+  },
+  {
+    "id": 341,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Tahapan Kritik Karya Seni",
+    "difficulty": "Sedang",
+    "text": "Ketika menulis ulasan kritik seni secara lengkap dan objektif terhadap lukisan pameran sekolah, pengulas terlebih dahulu mendeskripsikan wujud objek yang tampak sebelum menganalisis tata letak unsur rupanya. Tahap lanjutan setelah analisis formal yang membahas pesan dan makna karya adalah ....",
+    "options": {
+      "A": "Tahap sketsa awal di atas kertas gambar polos",
+      "B": "Tahap kurasi pengumpulan seluruh karya dari gudang penyimpanan",
+      "C": "Tahap interpretasi untuk menafsirkan makna dan gagasan seniman",
+      "D": "Tahap penyusunan proposal dana konsumsi pembukaan pameran"
+    },
+    "correctAnswer": "C",
+    "explanation": "Empat tahapan kritik seni rupa secara berurutan adalah: (1) Deskripsi, (2) Analisis formal, (3) Interpretasi makna/pesan karya, dan (4) Evaluasi atau penilaian mutu."
+  },
+  {
+    "id": 342,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Perencanaan Pameran Seni Rupa",
+    "difficulty": "Mudah",
+    "text": "Panitia OSIS di sebuah SMP negeri di Sidoarjo berencana mengadakan pameran seni rupa akhir semester di aula. Kegiatan menyeleksi dan mengelompokkan karya siswa terbaik agar selaras dengan tema pameran sebelum dipajang disebut tahap ....",
+    "options": {
+      "A": "Publikasi brosur undangan untuk orang tua",
+      "B": "Pembubaran panitia sekaligus laporan keuangan akhir",
+      "C": "Dokumentasi foto setelah acara resmi berakhir",
+      "D": "Kurasi atau seleksi karya sebelum penataan display"
+    },
+    "correctAnswer": "D",
+    "explanation": "Kurasi karya adalah proses memilih, meninjau mutu, serta mengelompokkan karya seni berdasarkan tema agar tampilan pameran rapi, terarah, dan komunikatif."
+  },
+  {
+    "id": 343,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Klasifikasi Jenis Pameran Seni Rupa",
+    "difficulty": "Sedang",
+    "text": "Panitia pameran kelas IX hanya memajang karya seni lukis dari seluruh 32 siswa di dalam gedung aula sekolah tanpa menyertakan karya patung atau kriya. Berdasarkan tabel klasifikasi pameran berikut, penyelenggaraan acara tersebut termasuk kategori ....",
+    "table": {
+      "title": "Klasifikasi Pameran Seni Rupa Berdasarkan Aspek Penyelenggaraan",
+      "headers": ["Aspek Peninjauan", "Jenis A", "Jenis B"],
+      "rows": [
+        ["Jumlah Seniman", "Tunggal (1 seniman)", "Kelompok (>1 seniman)"],
+        ["Ragam Jenis Karya", "Homogen (1 jenis karya)", "Heterogen (beragam jenis karya)"],
+        ["Lokasi Pameran", "Indoor (dalam ruangan)", "Outdoor (ruang terbuka)"]
+      ]
+    },
+    "options": {
+      "A": "Pameran kelompok, homogen, dan indoor",
+      "B": "Pameran tunggal, heterogen, dan indoor",
+      "C": "Pameran kelompok, heterogen, dan outdoor",
+      "D": "Pameran tunggal, homogen, dan outdoor"
+    },
+    "correctAnswer": "A",
+    "explanation": "Peserta terdiri dari 32 siswa (kelompok), hanya menampilkan satu jenis karya yaitu lukisan (homogen), dan bertempat di dalam aula sekolah (indoor)."
+  },
+  {
+    "id": 344,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Teori Warna Primer & Sekunder",
+    "difficulty": "Mudah",
+    "text": "Ketika melukis pemandangan alam dengan cat akrilik, seorang siswa kehabisan stok cat warna sekunder hijau dan jingga. Agar tetap dapat mewarnai dedaunan serta matahari senja menggunakan tiga warna primer murni, pasangan warna yang harus dicampur siswa tersebut secara berurutan adalah ....",
+    "options": {
+      "A": "Merah dicampur biru, dan kuning dicampur biru",
+      "B": "Biru dicampur kuning, dan merah dicampur kuning",
+      "C": "Hitam dicampur putih, dan hijau dicampur ungu",
+      "D": "Ungu dicampur kuning, dan jingga dicampur merah"
+    },
+    "correctAnswer": "B",
+    "explanation": "Tiga warna primer murni adalah Merah, Kuning, Biru. Campuran Biru + Kuning menghasilkan warna sekunder Hijau, sedangkan Merah + Kuning menghasilkan warna sekunder Jingga."
+  },
+  {
+    "id": 345,
+    "subjectId": "seni",
+    "bab": "Bagian 1 · Seni Rupa",
+    "topic": "Solusi Masalah Tata Ruang Pameran",
+    "difficulty": "HOTS",
+    "text": "Saat simulasi penataan pameran di aula sekolah, panitia menemukan pengunjung saling berdesakan di pintu masuk dan sulit melihat karya kecil yang diletakkan terlalu rendah. Solusi tata letak pameran yang paling efektif dilakukan sebelum pembukaan adalah ....",
+    "options": {
+      "A": "Menumpuk semua lukisan bertingkat rapat di dekat pintu keluar",
+      "B": "Mematikan lampu utama ruangan agar terlihat lebih gelap dramatis",
+      "C": "Mengatur alur sirkulasi satu arah dan ketinggian sejajar mata",
+      "D": "Melarang pengunjung membawa catatan ulasan atau buku apresiasi"
+    },
+    "correctAnswer": "C",
+    "explanation": "Penataan display profesional mengatur jalur sirkulasi pengunjung satu arah agar tidak macet, menempatkan pusat karya setinggi pandangan mata rata-rata, dan memberi jarak aman antar-karya."
+  },
+  {
+    "id": 346,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Teknik Pernapasan Diafragma Vokal",
+    "difficulty": "Mudah",
+    "text": "Guru seni musik melatih siswa bernyanyi menggunakan teknik pernapasan diafragma dibandingkan pernapasan dada maupun bahu. Alasan teknik pernapasan diafragma dinilai paling ideal untuk menghasilkan kualitas suara vokal terbaik adalah ....",
+    "options": {
+      "A": "Bahu terangkat tinggi sehingga membuat suara terdengar makin cepat",
+      "B": "Suara dapat dinyanyikan tanpa perlu membuka mulut saat menyanyi",
+      "C": "Volume napas sedikit sehingga penyanyi mudah berhenti di tengah kata",
+      "D": "Kapasitas udara lebih banyak serta aliran napas terkontrol stabil"
+    },
+    "correctAnswer": "D",
+    "explanation": "Pernapasan diafragma mengoptimalkan turunnya sekat diafragma antara rongga dada dan perut sehingga paru-paru menampung udara maksimal dan mampu menyalurkan napas secara stabil tanpa menegangkan pita suara."
+  },
+  {
+    "id": 347,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Artikulasi, Intonasi, & Phrasering",
+    "difficulty": "Sedang",
+    "text": "Seorang siswa tampil bernyanyi solo dengan ketepatan tinggi-rendah nada yang sangat akurat, namun lirik lagunya terdengar kabur tidak jelas dan pemenggalan napasnya memutus arti kalimat lagu. Dua aspek teknik vokal yang perlu dilatih lebih baik oleh siswa tersebut adalah ....",
+    "options": {
+      "A": "Artikulasi pengucapan lirik dan phrasering pemenggalan kalimat",
+      "B": "Intonasi tinggi-rendah nada dan pemilihan kostum panggung",
+      "C": "Tempo permainan gitar pengiring dan jumlah anggota paduan suara",
+      "D": "Tangga nada pentatonis daerah dan ukuran mikrofon suara"
+    },
+    "correctAnswer": "A",
+    "explanation": "Kejelasan pengucapan huruf vokal dan konsonan disebut artikulasi, sedangkan pemenggalan kalimat musik dan lirik sesuai makna dan tarikan napas disebut phrasering (intonasi siswa sudah tepat)."
+  },
+  {
+    "id": 348,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Resonansi Suara dalam Bernyanyi",
+    "difficulty": "Sedang",
+    "text": "Untuk memantulkan getaran pita suara sehingga terdengar nyaring, jernih, dan bulat saat menyanyikan nada-nada tinggi tanpa berteriak memaksakan tenggorokan, penyanyi mengarahkan getaran suaranya ke ruang rongga ....",
+    "options": {
+      "A": "Perut bagian bawah dekat otot pinggang belakang",
+      "B": "Kepala bagian atas (head voice) dan rongga sinus",
+      "C": "Dada bagian tengah yang khusus untuk nada paling rendah",
+      "D": "Leher bagian bawah dekat tulang bahu depan"
+    },
+    "correctAnswer": "B",
+    "explanation": "Resonansi kepala mengoptimalkan ruang gema di rongga atas wajah/kepala sehingga nada-nada tinggi terdengar jernih, ringan, dan tidak melukai pita suara."
+  },
+  {
+    "id": 349,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Vokal Grup Kanon dan Akapela",
+    "difficulty": "Sedang",
+    "text": "Pada pentas perpisahan kelas IX, kelompok paduan suara menyanyikan lagu daerah dengan harmonisasi empat suara secara langsung tanpa diiringi satu pun alat musik pengiring. Format sajian vokal tanpa iringan instrumen tersebut disebut ....",
+    "options": {
+      "A": "Kanon karena menyanyikan melodi yang sama secara bersahut-sahutan",
+      "B": "Resital solo karena hanya diiringi oleh satu piano klasik",
+      "C": "Akapela karena memadukan harmonisasi vokal tanpa iringan instrumen",
+      "D": "Unisono karena seluruh penyanyi membawakan satu jalur nada rata"
+    },
+    "correctAnswer": "C",
+    "explanation": "Akapela (a cappella) adalah bernyanyi kelompok tanpa iringan alat musik, di mana peran melodi, harmoni, hingga efek ritmis dilakukan sepenuhnya oleh suara manusia."
+  },
+  {
+    "id": 350,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Wilayah Nada Suara Manusia (Ambitus)",
+    "difficulty": "Mudah",
+    "text": "Setiap penyanyi memiliki batas jangkauan nada tertinggi hingga terendah (ambitus) yang berbeda sesuai jenis kelamin dan pita suaranya. Urutan wilayah suara manusia untuk jenis suara wanita tinggi dan jenis suara pria rendah berturut-turut adalah ....",
+    "options": {
+      "A": "Alto untuk wanita tinggi dan Tenor untuk pria rendah",
+      "B": "Mezosopran untuk wanita tinggi dan Bariton untuk pria rendah",
+      "C": "Tenor untuk wanita tinggi dan Sopran untuk pria rendah",
+      "D": "Sopran untuk wanita tinggi dan Bas untuk pria rendah"
+    },
+    "correctAnswer": "D",
+    "explanation": "Wilayah suara wanita dari tinggi ke rendah adalah Sopran, Mezosopran, Alto; sedangkan wilayah suara pria dari tinggi ke rendah adalah Tenor, Bariton, Bas."
+  },
+  {
+    "id": 351,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Pengelompokan Fungsi Alat Musik Ansambel",
+    "difficulty": "Sedang",
+    "text": "Dalam latihan musik ansambel sekolah, siswa memainkan beberapa instrumen sesuai pembagian fungsinya pada tabel berikut. Pasangan alat musik yang berperan membawakan akor pengiring (harmonis) dan pengatur ketukan (ritmis) secara berurutan adalah ....",
+    "table": {
+      "title": "Pembagian Alat Musik Ansambel Kelas IX",
+      "headers": ["No", "Nama Alat Musik", "Cara Memainkan", "Karakter Bunyi yang Dihasilkan"],
+      "rows": [
+        ["1", "Rekorder & Pianika", "Ditiup sambil menekan lubang / tuts", "Menghasilkan rangkaian nada melodi utama"],
+        ["2", "Gitar Akustik", "Dipetik beberapa senar sekaligus", "Menghasilkan paduan nada akor pengiring"],
+        ["3", "Tamborin & Triangle", "Digoyangkan / dipukul teratur", "Menghasilkan ketukan irama tanpa tangga nada"]
+      ]
+    },
+    "options": {
+      "A": "Gitar akustik sebagai harmonis dan tamborin sebagai ritmis",
+      "B": "Rekorder sebagai harmonis dan gitar sebagai alat ritmis",
+      "C": "Tamborin sebagai harmonis dan pianika sebagai alat ritmis",
+      "D": "Pianika sebagai harmonis dan gitar sebagai alat melodis"
+    },
+    "correctAnswer": "A",
+    "explanation": "Gitar dapat dibunyikan beberapa senar serempak membentuk akor (harmonis), sedangkan tamborin dan triangle tidak memiliki nada berjenjang dan bertugas menjaga irama/ketukan (ritmis)."
+  },
+  {
+    "id": 352,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Ansambel Sejenis vs Ansambel Campuran",
+    "difficulty": "Mudah",
+    "text": "Sebanyak dua puluh siswa bermain bersama membawakan lagu 'Gundul-Gundul Pacul' dengan memadukan alat musik rekorder, pianika, gitar, dan kendang secara harmonis. Bentuk penyajian permainan musik bersama tersebut termasuk kategori ....",
+    "options": {
+      "A": "Ansambel sejenis karena semua siswa memainkan lagu yang sama",
+      "B": "Ansambel campuran karena menggabungkan beragam jenis alat musik",
+      "C": "Vokal grup akapela karena memadukan empat jenis suara manusia",
+      "D": "Orkestra solo karena lagu berasal dari daerah Nusantara"
+    },
+    "correctAnswer": "B",
+    "explanation": "Ansambel campuran memadukan berbagai jenis alat musik yang berbeda cara main dan fungsinya (melodis, harmonis, ritmis), sedangkan ansambel sejenis hanya memakai satu jenis instrumen saja."
+  },
+  {
+    "id": 353,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Unsur Melodi, Ritme, & Harmoni",
+    "difficulty": "Sedang",
+    "text": "Saat seorang pencipta lagu menyusun rangkaian nada naik-turun secara berurutan yang enak dinyanyikan sehingga menjadi ciri khas mudah diingat pendengar dalam suatu lagu, unsur dasar musik yang ia ciptakan disebut ....",
+    "options": {
+      "A": "Dinamika karena mengatur volume lembut dan keras lagu",
+      "B": "Ritme karena hanya menentukan lambat cepatnya suatu ketukan",
+      "C": "Melodi karena merupakan rangkaian nada berurutan yang bermakna",
+      "D": "Timbre karena membedakan warna bunyi antaralat musik"
+    },
+    "correctAnswer": "C",
+    "explanation": "Melodi adalah rangkaian tinggi-rendah dan panjang-pendek nada yang tersusun berurutan membentuk kalimat lagu, sedangkan harmoni merupakan paduan keselarasan bunyi beberapa nada serempak."
+  },
+  {
+    "id": 354,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Istilah Tempo & Dinamika Partitur",
+    "difficulty": "HOTS",
+    "text": "Pada partitur aransemen lagu perjuangan yang akan ditampilkan siswa di aula, tertulis tanda perintah tempo serta dinamika seperti tercantum pada tabel di bawah. Makna perubahan penyajian musik pada bagian tengah menuju puncak reffrein yang ditandai crescendo dan Allegro adalah ....",
+    "table": {
+      "title": "Penanda Ekspresi pada Partitur Lagu Kelas IX",
+      "headers": ["Bagian Lagu", "Tanda Tempo", "Tanda Dinamika"],
+      "rows": [
+        ["Bait Pembuka", "Andante / Moderato", "Piano (p) -> Mezzo forte (mf)"],
+        ["Puncak Reffrein", "Allegro", "Crescendo (<) menuju Forte (f)"]
+      ]
+    },
+    "options": {
+      "A": "Dimainkan sangat lambat dan makin melembut hingga hilang",
+      "B": "Dimainkan cepat bersemangat sambil berangsur menjadi makin lambat",
+      "C": "Dimainkan sedang beraturan dengan volume sangat pelan konstan",
+      "D": "Dimainkan cepat bersemangat dengan volume yang berangsur mengeras"
+    },
+    "correctAnswer": "D",
+    "explanation": "Tempo Allegro berarti cepat dan riang bersemangat, sedangkan tanda dinamika crescendo (<) bermakna volume suara berangsur-angsur makin keras hingga mencapai titik forte (f)."
+  },
+  {
+    "id": 355,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Tangga Nada Pentatonis & Tanda Birama",
+    "difficulty": "Sedang",
+    "text": "Berbeda dengan tangga nada diatonis yang memiliki tujuh nada pokok, musik gamelan tradisional Jawa dan Bali menggunakan tangga nada pentatonis yang hanya terdiri atas lima nada utama (Pelog dan Slendro). Sementara itu, makna angka tanda birama 3/4 di awal partitur sebuah lagu waltz adalah ....",
+    "options": {
+      "A": "Setiap satu birama terdiri atas tiga ketukan seperempat",
+      "B": "Setiap satu lagu dimainkan dalam waktu tiga menit",
+      "C": "Penyanyi wajib mengulang bagian reffrein sebanyak empat kali",
+      "D": "Lagu hanya boleh diiringi oleh empat instrumen tradisional"
+    },
+    "correctAnswer": "A",
+    "explanation": "Pada tanda birama 3/4, angka atas (3) menunjukkan terdapat 3 ketukan dalam setiap ruas birama, sedangkan angka bawah (4) menunjukkan tiap ketukan bernilai not seperempat."
+  },
+  {
+    "id": 356,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Modifikasi & Aransemen Lagu Sederhana",
+    "difficulty": "Sedang",
+    "text": "Kelompok musik kelas IX bertugas memodifikasi (mengaransemen) lagu daerah sederhana agar terdengar lebih segar saat pentas seni sekolah. Batasan utama yang wajib dijaga saat membuat aransemen baru atas lagu yang sudah ada adalah ....",
+    "options": {
+      "A": "Mengganti seluruh lirik asli menjadi syair bahasa asing baru",
+      "B": "Mempertahankan melodi pokok sehingga identitas lagu tetap dikenali",
+      "C": "Menghilangkan seluruh ketukan ritmis agar dimainkan sesuka hati",
+      "D": "Mengubah setiap tangga nada asli secara acak di tiap bait"
+    },
+    "correctAnswer": "B",
+    "explanation": "Aransemen atau modifikasi musik mengubah iringan, dinamika, tempo, atau pembagian suara agar lebih kaya dan ekspresif, tetapi tetap mempertahankan karakter melodi pokok aslinya."
+  },
+  {
+    "id": 357,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Alat Musik Tradisional Nusantara",
+    "difficulty": "Mudah",
+    "text": "Dalam proyek pengenalan musik tradisi Nusantara untuk kelas IX, alat musik tradisional berbahan bambu dari Jawa Barat yang dimainkan dengan cara digoyangkan sehingga berpadu membentuk harmoni akor secara gotong royong adalah ....",
+    "options": {
+      "A": "Sasando yang berasal dari Pulau Rote Nusa Tenggara Timur",
+      "B": "Kolintang yang berasal dari wilayah Sulawesi Utara",
+      "C": "Angklung yang dimainkan berkelompok secara saling bergantian",
+      "D": "Tifa yang dipukul sebagai pengiring tarian daerah Papua"
+    },
+    "correctAnswer": "C",
+    "explanation": "Angklung dari Jawa Barat terdiri atas tabung bambu bernada tertentu; karena satu alat biasanya hanya berbunyi satu nada, memainkannya harus kompak dalam kelompok."
+  },
+  {
+    "id": 358,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Klasifikasi Sumber Bunyi Alat Musik",
+    "difficulty": "Sedang",
+    "text": "Berdasarkan sumber getaran pembentuk bunyinya, kelompok alat musik Nusantara seperti kendang dan tifa bergetar melalui selaput kulit yang dibentangkan, sedangkan sasando dan gitar menghasilkan nada melalui getaran senar/dawai yang dipetik. Klasifikasi sumber bunyi kedua kelompok instrumen tersebut secara berurutan adalah ....",
+    "options": {
+      "A": "Idiofon dan aerofon berdasarkan getaran badan serta udara",
+      "B": "Aerofon dan elektrofon berdasarkan hembusan udara serta listrik",
+      "C": "Kordofon dan idiofon berdasarkan getaran dawai serta logam",
+      "D": "Membranofon dan kordofon berdasarkan getaran kulit serta dawai"
+    },
+    "correctAnswer": "D",
+    "explanation": "Membranofon menghasilkan bunyi dari selaput membran/kulit (kendang, tifa, drum), sedangkan kordofon menghasilkan bunyi dari getaran dawai/senar (sasando, gitar, biola)."
+  },
+  {
+    "id": 359,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Menyusun Ulasan Kritis Pertunjukan Musik",
+    "difficulty": "HOTS",
+    "text": "Sesuai capaian akhir Buku Panduan Seni Musik Kelas IX, siswa diminta menonton konser ansambel lalu menulis ulasan kritis pertunjukan musik. Susunan komponen penulisan resensi pertunjukan musik yang objektif dan runtut adalah ....",
+    "options": {
+      "A": "Identitas konser, deskripsi sajian, analisis teknik musik, dan kesimpulan",
+      "B": "Daftar harga karcis masuk dan jumlah penonton yang terlambat datang",
+      "C": "Komentar pribadi mengenai warna pakaian panitia tanpa bahas lagu",
+      "D": "Lirik lengkap seluruh lagu konser tanpa mengulas teknik penyajiannya"
+    },
+    "correctAnswer": "A",
+    "explanation": "Ulasan kritis musik memaparkan identitas pertunjukan (judul, penampil, waktu), deskripsi instrumen & tata panggung, analisis musikal (tempo, dinamika, harmoni), serta simpulan apresiatif."
+  },
+  {
+    "id": 360,
+    "subjectId": "seni",
+    "bab": "Bagian 2 · Seni Musik",
+    "topic": "Evaluasi Pemecahan Masalah Ansambel",
+    "difficulty": "HOTS",
+    "text": "Pada gladi bersih pentas seni di SMP Sidoarjo, permainan ansambel campuran kelas IX terdengar berantakan: kelompok pianika mempercepat tempo pada bagian reffrein, sedangkan pemain gitar tertinggal dua ketukan di belakang kendang. Langkah perbaikan latihan paling tepat adalah ....",
+    "options": {
+      "A": "Menghapus semua instrumen gitar agar tidak terdengar tertinggal lagi",
+      "B": "Berlatih kompak memakai metronom serta menunjuk dirigen pemandu tempo",
+      "C": "Meminta tiap pemain berlatih terpisah di rumah masing-masing sampai tampil",
+      "D": "Menaikkan volume pengeras suara mikrofon di atas panggung secara maksimal"
+    },
+    "correctAnswer": "B",
+    "explanation": "Ketidakkompakan tempo antar-kelompok instrumen diatasi dengan latihan bersama menggunakan ketukan patokan (metronom) secara perlahan lalu menunjuk dirigen pemberi aba-aba ketukan dan masuknya lagu."
   }
 ];

@@ -13,7 +13,9 @@ export const SUBJECT_SPREADSHEET_TITLES: Record<SubjectId, string> = {
   pjok: '07 - PJOK',
   prakarya: '08 - Prakarya',
   matematika: '09 - Matematika',
-  pkn: '10 - Pendidikan Pancasila (PKN)'
+  pkn: '10 - Pendidikan Pancasila (PKN)',
+  ipa: '11 - IPA (Ilmu Pengetahuan Alam)',
+  seni: '12 - Seni Budaya'
 };
 
 export const SHEET_HEADERS = [
@@ -341,6 +343,8 @@ function inferSubjectIdFromTitle(title: string): SubjectId {
   if (lower.includes('prakarya')) return 'prakarya';
   if (lower.includes('matematika') || lower.includes('mtk')) return 'matematika';
   if (lower.includes('pancasila') || lower.includes('pkn') || lower.includes('ppkn')) return 'pkn';
+  if (lower.includes('ipa') || lower.includes('alam')) return 'ipa';
+  if (lower.includes('seni') || lower.includes('rupa') || lower.includes('musik')) return 'seni';
   return 'indonesia';
 }
 

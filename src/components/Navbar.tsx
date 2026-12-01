@@ -139,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               disabled={isExamActive || isPrintingPdf}
               onClick={() => void handlePrintAllMateri()}
-              title="Download 1 file PDF seluruh 10 mapel (maksimal 2 halaman per mapel)"
+              title="Download 1 file PDF seluruh 12 mapel (maksimal 2 halaman per mapel)"
               className="flex items-center gap-1.5 whitespace-nowrap shrink-0 pb-0.5 text-[#93c5fd] hover:text-white transition-colors disabled:opacity-40"
             >
               <Printer className="w-4 h-4" />

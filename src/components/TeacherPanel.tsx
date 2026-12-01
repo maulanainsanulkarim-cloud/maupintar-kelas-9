@@ -72,10 +72,10 @@ Kriteria dan arsitektur wajib:
 6. Panel Guru:
    - Dilindungi sandi guru.
    - Menyediakan Analitik Nilai & Kejujuran Siswa.
-   - Peta Soal & Pembahasan Lengkap (300 soal) dengan filter bab, tingkat kesulitan, tabel ilustrasi, dan akurasi jawaban anak.`;
+   - Peta Soal & Pembahasan Lengkap (360 soal) dengan filter bab, tingkat kesulitan, tabel ilustrasi, dan akurasi jawaban anak.`;
 
 const APPS_SCRIPT_TEMPLATE = `// Google Apps Script Web App 24 Jam - MauPintar SAS Kelas 9
-// Otomatis membuat 1 Folder di Google Drive -> 10 Spreadsheet per Mapel -> Diurutkan A-Z per Nama Anak!
+// Otomatis membuat 1 Folder di Google Drive -> 12 Spreadsheet per Mapel -> Diurutkan A-Z per Nama Anak!
 // Cara pasang:
 // 1. Buka https://script.google.com -> New project -> Tempel kode ini
 // 2. (Opsional) Isi FOLDER_ID_DEFAULT jika ingin memakai folder Drive yang sudah Anda buat
@@ -96,7 +96,9 @@ var MAPEL_FILES = {
   pjok: '07 - PJOK',
   prakarya: '08 - Prakarya',
   matematika: '09 - Matematika',
-  pkn: '10 - Pendidikan Pancasila (PKN)'
+  pkn: '10 - Pendidikan Pancasila (PKN)',
+  ipa: '11 - IPA (Ilmu Pengetahuan Alam)',
+  seni: '12 - Seni Budaya'
 };
 
 var HEADERS = [
@@ -159,6 +161,8 @@ function inferSubjectIdFromFileName(name) {
   if (lower.indexOf('prakarya') >= 0) return 'prakarya';
   if (lower.indexOf('matematika') >= 0 || lower.indexOf('mtk') >= 0) return 'matematika';
   if (lower.indexOf('pancasila') >= 0 || lower.indexOf('pkn') >= 0 || lower.indexOf('ppkn') >= 0) return 'pkn';
+  if (lower.indexOf('ipa') >= 0 || lower.indexOf('alam') >= 0) return 'ipa';
+  if (lower.indexOf('seni') >= 0 || lower.indexOf('rupa') >= 0 || lower.indexOf('musik') >= 0) return 'seni';
   return 'indonesia';
 }
 
@@ -317,7 +321,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
   const [submissions, setSubmissions] = useState<SubmissionRecord[]>([]);
   const [loadingSubs, setLoadingSubs] = useState(false);
 
-  // Question Mapper States (Panel Guru 300 Soal & Pembahasan)
+  // Question Mapper States (Panel Guru 360 Soal & Pembahasan)
   const [questionSubject, setQuestionSubject] = useState<SubjectId>('indonesia');
   const [questionBabFilter, setQuestionBabFilter] = useState<string>('all');
   const [questionDifficultyFilter, setQuestionDifficultyFilter] = useState<string>('all');
@@ -599,7 +603,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
       soundEngine.playLevelUp();
       setStatusMessage({
         ok: true,
-        text: `Terhubung ke Google Drive (${user.email || 'Akun Google'}). Anda dapat langsung membuat/menyinkronkan Folder 10 Mapel.`
+        text: `Terhubung ke Google Drive (${user.email || 'Akun Google'}). Anda dapat langsung membuat/menyinkronkan Folder 12 Mapel.`
       });
     } catch (err: any) {
       soundEngine.playWarningBeep();
@@ -1409,7 +1413,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
           </div>
         </div>
       ) : activeTab === 'questions' ? (
-        /* Peta Soal & Pembahasan (300 Soal Kelas 9 Kurikulum Merdeka) */
+        /* Peta Soal & Pembahasan (360 Soal Kelas 9 Kurikulum Merdeka) */
         <div className="space-y-6">
           {/* Top Subject Selector Bar */}
           <div className="mc-panel p-4 space-y-3">
@@ -1426,7 +1430,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
             </div>
 
             {/* Subject Selector Buttons */}
-            <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-5 gap-2 pt-1">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 pt-1">
               {(Object.keys(SUBJECTS) as SubjectId[]).map(id => {
                 const sub = SUBJECTS[id];
                 const active = id === questionSubject;
@@ -1886,7 +1890,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                   }}
                   className="mc-btn-emerald px-5 py-2.5 text-xs sm:text-sm font-bold disabled:opacity-50"
                 >
-                  {driveBusy ? 'Memproses Drive...' : 'Siapkan Folder 10 Mapel & Sinkronkan'}
+                  {driveBusy ? 'Memproses Drive...' : 'Siapkan Folder 12 Mapel & Sinkronkan'}
                 </button>
 
                 <button
@@ -2023,7 +2027,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
           <div className="mc-panel p-6 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-pixel text-sm text-[#111827]">
-                Template Google Apps Script (1 Folder &rarr; 10 Mapel &rarr; Urut Nama Siswa)
+                Template Google Apps Script (1 Folder &rarr; 12 Mapel &rarr; Urut Nama Siswa)
               </h3>
               <button
                 type="button"
@@ -2057,7 +2061,7 @@ export const TeacherPanel: React.FC<TeacherPanelProps> = ({ onClose }) => {
                   Konfirmasi Pembuatan &amp; Penulisan Folder Drive
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-700 mt-1.5 leading-relaxed">
-                  Aplikasi akan membuat atau memperbarui <strong>1 folder</strong> di Google Drive Anda (<code>{driveFolderInput.trim() || 'MauPintar SAS Kelas 9 - Hasil Siswa'}</code>), membuat <strong>8 spreadsheet per mata pelajaran</strong>, menulis <strong>{submissions.length} data siswa</strong> tanpa duplikat, dan mengurutkan baris A&ndash;Z berdasarkan nama siswa.
+                  Aplikasi akan membuat atau memperbarui <strong>1 folder</strong> di Google Drive Anda (<code>{driveFolderInput.trim() || 'MauPintar SAS Kelas 9 - Hasil Siswa'}</code>), membuat <strong>12 spreadsheet per mata pelajaran</strong>, menulis <strong>{submissions.length} data siswa</strong> tanpa duplikat, dan mengurutkan baris A&ndash;Z berdasarkan nama siswa.
                 </p>
               </div>
             </div>

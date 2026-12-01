@@ -8,7 +8,9 @@ export type SubjectId =
   | 'pjok'
   | 'prakarya'
   | 'matematika'
-  | 'pkn';
+  | 'pkn'
+  | 'ipa'
+  | 'seni';
 
 export interface QuestionTable {
   title?: string;
