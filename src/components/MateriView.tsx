@@ -81,12 +81,12 @@ export const MateriView: React.FC<MateriViewProps> = ({
       sec.title,
       sec.summary,
       formatTablesForSpeech(index),
-      sec.keyPoints.join('. '),
+      sec.keyPoints && sec.keyPoints.length > 0 ? sec.keyPoints.join('. ') : '',
       sec.formulasOrRules && sec.formulasOrRules.length > 0
         ? (subjectId === 'english' ? 'Key rules: ' : 'Aturan atau rumus wajib: ') + sec.formulasOrRules.join('. ')
         : '',
       sec.thinkingPattern
-        ? (subjectId === 'english' ? 'Thinking pattern: ' : 'Pola berpikir menjawab soal: ') + sec.thinkingPattern
+        ? (subjectId === 'english' ? '1-breath trick: ' : 'Kunci hafal cepat: ') + sec.thinkingPattern
         : ''
     ].filter(Boolean);
 
@@ -97,7 +97,12 @@ export const MateriView: React.FC<MateriViewProps> = ({
     soundEngine.unlockAudio();
     soundEngine.playClick();
     const fullText = subject.materiSections
-      .map((sec, idx) => `${sec.title}. ${sec.summary}. ${formatTablesForSpeech(idx)}. ${sec.keyPoints.join('. ')}`)
+      .map(
+        (sec, idx) =>
+          `${sec.title}. ${sec.summary}. ${formatTablesForSpeech(idx)}. ${
+            sec.thinkingPattern ? sec.thinkingPattern : ''
+          }`
+      )
       .join('. ');
     soundEngine.speak(`${subject.materiTitle}. ${fullText}`, speechLang, true);
   };
@@ -215,7 +220,7 @@ export const MateriView: React.FC<MateriViewProps> = ({
               {subject.materiTitle}
             </h1>
             <p className="text-sm text-gray-700 leading-relaxed max-w-3xl">
-              Pelajari konsep kunci, definisi wajib, kaidah bahasa/rumus, dan pola cara berpikir di bawah ini sebelum mengerjakan soal ujian {subject.name}.
+              Pelajari tabel hafalan ringkas 1 tarikan napas di bawah ini (Pengertian, Ciri/Rumus, dan Contoh Kunci SAS) sebelum mengerjakan 30 soal ujian {subject.name}.
             </p>
           </div>
 
@@ -238,15 +243,22 @@ export const MateriView: React.FC<MateriViewProps> = ({
       {/* Materi Sections */}
       <div className="space-y-6">
         {subject.materiSections.map((sec, idx) => (
-          <section key={sec.title} className="mc-panel p-6 sm:p-7 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#c9c3b4] pb-4">
+          <section key={sec.title} className="mc-panel p-5 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#c9c3b4] pb-3.5">
               <div className="flex items-start gap-3">
                 <span className="mc-btn-emerald px-3 py-1 font-pixel text-xs shrink-0">
                   Bagian {idx + 1}
                 </span>
-                <h2 className="font-pixel text-base sm:text-lg text-[#1f2937] leading-snug">
-                  {sec.title}
-                </h2>
+                <div>
+                  <h2 className="font-pixel text-base sm:text-lg text-[#1f2937] leading-snug">
+                    {sec.title}
+                  </h2>
+                  {sec.summary && (
+                    <p className="text-xs sm:text-sm text-gray-600 mt-1 leading-snug">
+                      {sec.summary}
+                    </p>
+                  )}
+                </div>
               </div>
 
               <button
@@ -255,13 +267,9 @@ export const MateriView: React.FC<MateriViewProps> = ({
                 className="mc-btn-oak px-3.5 py-2 text-xs font-bold flex items-center gap-2 shrink-0 self-start sm:self-auto"
               >
                 <Volume2 className="w-4 h-4" />
-                <span>Bacakan Materi</span>
+                <span>Bacakan Tabel</span>
               </button>
             </div>
-
-            <p className="text-sm sm:text-base text-[#1f2937] font-medium leading-relaxed bg-white/80 border-2 border-[#d5cfc0] p-4">
-              {sec.summary}
-            </p>
 
             {/* Structured Comparison / Concept Tables */}
             {sec.tables && sec.tables.length > 0 && (
@@ -356,15 +364,15 @@ export const MateriView: React.FC<MateriViewProps> = ({
               </div>
             )}
 
-            {/* Thinking Pattern */}
+            {/* Thinking Pattern (1-Breath Shortcut) */}
             {sec.thinkingPattern && (
-              <div className="bg-[#fffbeb] border-3 border-[#b45309] p-4 flex items-start gap-3">
+              <div className="bg-[#fffbeb] border-3 border-[#b45309] p-3.5 flex items-start gap-3">
                 <Lightbulb className="w-5 h-5 text-[#b45309] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-pixel text-xs text-[#92400e] mb-1">
-                    Pola Cara Berpikir Menjawab Soal
+                  <div className="font-pixel text-xs text-[#92400e] mb-0.5">
+                    Kunci Hafal 1 Tarikan Napas & Trik Jawab Soal
                   </div>
-                  <p className="text-sm text-[#78350f] font-medium leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#78350f] font-semibold leading-relaxed">
                     {sec.thinkingPattern}
                   </p>
                 </div>

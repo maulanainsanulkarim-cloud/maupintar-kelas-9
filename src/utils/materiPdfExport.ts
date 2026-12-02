@@ -204,27 +204,29 @@ interface LayoutStyle {
   sectionGap: number;
   itemGap: number;
   boxPad: number;
+  cellPadY: number;
 }
 
+// Tier 0 enforces user's exact 11pt + Spasi 1 target; fallback tiers preserve <= 2 pages/subject hard limit
 const LAYOUT_TIERS: LayoutStyle[] = [
-  { fontSize: 8.4, titleSize: 9.8, lineHeight: 3.6, sectionGap: 3.2, itemGap: 1.3, boxPad: 2.2 },
-  { fontSize: 7.9, titleSize: 9.2, lineHeight: 3.35, sectionGap: 2.8, itemGap: 1.1, boxPad: 2.0 },
-  { fontSize: 7.4, titleSize: 8.7, lineHeight: 3.15, sectionGap: 2.3, itemGap: 0.95, boxPad: 1.8 },
-  { fontSize: 7.0, titleSize: 8.3, lineHeight: 2.95, sectionGap: 1.9, itemGap: 0.85, boxPad: 1.6 },
-  { fontSize: 6.6, titleSize: 7.9, lineHeight: 2.8, sectionGap: 1.6, itemGap: 0.7, boxPad: 1.45 },
-  { fontSize: 6.2, titleSize: 7.5, lineHeight: 2.65, sectionGap: 1.4, itemGap: 0.6, boxPad: 1.3 },
-  { fontSize: 5.8, titleSize: 7.1, lineHeight: 2.5, sectionGap: 1.2, itemGap: 0.5, boxPad: 1.15 },
-  { fontSize: 5.5, titleSize: 6.8, lineHeight: 2.35, sectionGap: 1.0, itemGap: 0.45, boxPad: 1.0 }
+  { fontSize: 11.0, titleSize: 11.2, lineHeight: 4.12, sectionGap: 1.5, itemGap: 0.7, boxPad: 0.95, cellPadY: 0.65 },
+  { fontSize: 10.5, titleSize: 10.8, lineHeight: 3.95, sectionGap: 1.4, itemGap: 0.65, boxPad: 0.9, cellPadY: 0.6 },
+  { fontSize: 10.0, titleSize: 10.3, lineHeight: 3.80, sectionGap: 1.3, itemGap: 0.6, boxPad: 0.85, cellPadY: 0.55 },
+  { fontSize: 9.5,  titleSize: 9.8,  lineHeight: 3.65, sectionGap: 1.2, itemGap: 0.55, boxPad: 0.8, cellPadY: 0.5 },
+  { fontSize: 9.0,  titleSize: 9.4,  lineHeight: 3.48, sectionGap: 1.1, itemGap: 0.5, boxPad: 0.75, cellPadY: 0.45 },
+  { fontSize: 8.5,  titleSize: 8.9,  lineHeight: 3.30, sectionGap: 1.0, itemGap: 0.45, boxPad: 0.7, cellPadY: 0.42 },
+  { fontSize: 8.0,  titleSize: 8.4,  lineHeight: 3.12, sectionGap: 0.9, itemGap: 0.4, boxPad: 0.65, cellPadY: 0.38 },
+  { fontSize: 7.5,  titleSize: 7.9,  lineHeight: 2.95, sectionGap: 0.8, itemGap: 0.35, boxPad: 0.6, cellPadY: 0.35 }
 ];
 
 const PAGE_W = 210;
 const PAGE_H = 297;
-const MARGIN_X = 11;
-const USABLE_W = PAGE_W - MARGIN_X * 2; // 188mm
-const FOOTER_RESERVE = 11;
-const PAGE_1_START_Y = 39;
-const PAGE_2_START_Y = 21;
-const MAX_Y = PAGE_H - FOOTER_RESERVE; // 286mm
+const MARGIN_X = 7;
+const USABLE_W = PAGE_W - MARGIN_X * 2; // 196mm
+const FOOTER_RESERVE = 7.5;
+const PAGE_1_START_Y = 23.5;
+const PAGE_2_START_Y = 14.5;
+const MAX_Y = PAGE_H - FOOTER_RESERVE; // 289.5mm
 
 function imageToDataUrl(img: HTMLImageElement | null): string | null {
   if (!img) return null;
@@ -243,7 +245,7 @@ function imageToDataUrl(img: HTMLImageElement | null): string | null {
 
 /**
  * Renders (or dry-runs when `dryRun === true`) one subject onto max 2 A4 pages.
- * Returns the page count used (1 or 2, or >=3 during dryRun if font tier is too large).
+ * Focuses on crisp tables at 11pt single spacing ("spasi 1") so students memorize easily.
  */
 function renderSubjectToPdf(
   doc: jsPDF,
@@ -264,71 +266,50 @@ function renderSubjectToPdf(
     pageNumbers.push(doc.getNumberOfPages());
 
     if (isFirstPage) {
-      // Dark Minecraft-inspired Header Banner
+      // Compact Minecraft-inspired Header Banner (y=6.5 to y=21.5)
       doc.setFillColor(30, 34, 40);
-      doc.rect(MARGIN_X, 9, USABLE_W, 20, 'F');
+      doc.rect(MARGIN_X, 6.5, USABLE_W, 13.5, 'F');
       doc.setFillColor(r, g, b);
-      doc.rect(MARGIN_X, 27, USABLE_W, 2, 'F');
+      doc.rect(MARGIN_X, 20.0, USABLE_W, 1.5, 'F');
 
       if (logoDataUrl) {
         try {
-          doc.addImage(logoDataUrl, 'PNG', MARGIN_X + 2.5, 10.5, 15, 15);
+          doc.addImage(logoDataUrl, 'PNG', MARGIN_X + 2, 7.6, 11.2, 11.2);
         } catch {
           // ignore
         }
       }
 
-      const textX = logoDataUrl ? MARGIN_X + 20 : MARGIN_X + 4;
+      const textX = logoDataUrl ? MARGIN_X + 15.2 : MARGIN_X + 3.5;
       doc.setTextColor(255, 216, 77);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(11);
       doc.text(
-        sanitizePdfText(`${subjectIndex + 1}. ${subject.name.toUpperCase()} - MATERI INTI SAS KELAS 9`),
+        sanitizePdfText(`${subjectIndex + 1}. ${subject.name.toUpperCase()} - TABEL HAFALAN SAS KELAS 9`),
         textX,
-        16.5
+        12.4
       );
 
       doc.setTextColor(229, 231, 235);
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.6);
+      doc.setFontSize(8.2);
       doc.text(
-        sanitizePdfText('MauPintar Bimbingan Belajar · Kurikulum Merdeka (Maks. 2 Halaman/Mapel)'),
+        sanitizePdfText(`MauPintar · ${subject.textbookReference.title}`),
         textX,
-        21.8
-      );
-
-      doc.setTextColor(147, 197, 253);
-      doc.setFontSize(7);
-      doc.text(
-        sanitizePdfText(`Rujukan: ${subject.textbookReference.title}`),
-        textX,
-        25.6,
-        { maxWidth: USABLE_W - (textX - MARGIN_X) - 3 }
-      );
-
-      // Reference URL line under banner
-      doc.setFillColor(243, 244, 246);
-      doc.rect(MARGIN_X, 30.2, USABLE_W, 6.2, 'F');
-      doc.setTextColor(30, 58, 138);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(6.6);
-      doc.text(
-        sanitizePdfText(`Sumber Resmi: ${subject.textbookReference.url}`),
-        MARGIN_X + 2.5,
-        34.5,
-        { maxWidth: USABLE_W - 5 }
+        17.6,
+        { maxWidth: USABLE_W - (textX - MARGIN_X) - 2 }
       );
     } else {
-      // Slim continuation banner for Page 2
+      // Slim continuation banner for Page 2 (y=6.5 to y=13)
       doc.setFillColor(r, g, b);
-      doc.rect(MARGIN_X, 9, USABLE_W, 8.5, 'F');
+      doc.rect(MARGIN_X, 6.5, USABLE_W, 6.5, 'F');
       doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9);
+      doc.setFontSize(9.5);
       doc.text(
-        sanitizePdfText(`LANJUTAN MATERI: ${subject.name.toUpperCase()} (KELAS 9 KURIKULUM MERDEKA)`),
+        sanitizePdfText(`LANJUTAN TABEL MATERI: ${subject.name.toUpperCase()} (KELAS 9 KURIKULUM MERDEKA)`),
         MARGIN_X + 3,
-        14.6
+        11.0
       );
     }
   };
@@ -345,121 +326,112 @@ function renderSubjectToPdf(
 
   drawPageHeader(true);
 
+  const tblFont = style.fontSize;
+  const tblLineH = style.lineHeight;
+  const cellPadX = 1.1;
+  const cellPadY = style.cellPadY;
+
   subject.materiSections.forEach((sec, secIdx) => {
-    // Section Header Bar
+    const hasTables = Boolean(sec.tables && sec.tables.length > 0);
+
+    // Compact Section Header Bar
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(style.titleSize);
     const secTitleLines = doc.splitTextToSize(
       sanitizePdfText(`${secIdx + 1}. ${sec.title}`),
-      USABLE_W - 6
+      USABLE_W - 5
     );
-    const secHeaderH = secTitleLines.length * (style.lineHeight + 0.4) + 3.2;
+    const secHeaderH = secTitleLines.length * (style.lineHeight + 0.15) + 1.8;
 
-    // Also keep at least the first few lines of summary with the section header
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(style.fontSize);
-    const summaryLines = doc.splitTextToSize(sanitizePdfText(sec.summary), USABLE_W - 5);
-    const summaryH = summaryLines.length * style.lineHeight + style.boxPad * 2;
-
-    ensureSpace(secHeaderH + Math.min(summaryH, 16));
+    // Prevent orphan section header without at least table header + 1st row
+    ensureSpace(secHeaderH + 18);
 
     if (!dryRun) {
       doc.setFillColor(240, 249, 244);
       doc.setDrawColor(r, g, b);
-      doc.setLineWidth(0.5);
+      doc.setLineWidth(0.45);
       doc.rect(MARGIN_X, y, USABLE_W, secHeaderH, 'FD');
       doc.setFillColor(r, g, b);
-      doc.rect(MARGIN_X, y, 2.2, secHeaderH, 'F');
+      doc.rect(MARGIN_X, y, 2.0, secHeaderH, 'F');
 
       doc.setTextColor(17, 24, 39);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(style.titleSize);
-      doc.text(secTitleLines, MARGIN_X + 4, y + style.lineHeight + 0.8);
+      doc.text(secTitleLines, MARGIN_X + 3.4, y + style.lineHeight + 0.15);
     }
-    y += secHeaderH + 1.5;
+    y += secHeaderH + 0.9;
 
-    // Summary Box
-    ensureSpace(summaryH);
-    if (!dryRun) {
-      doc.setFillColor(250, 248, 242);
-      doc.setDrawColor(213, 207, 192);
-      doc.setLineWidth(0.3);
-      doc.rect(MARGIN_X, y, USABLE_W, summaryH, 'FD');
-      doc.setTextColor(31, 41, 55);
+    // Fallback summary/keyPoints only if a section lacks tables
+    if (!hasTables && sec.summary) {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(style.fontSize);
-      doc.text(summaryLines, MARGIN_X + 2.5, y + style.boxPad + style.lineHeight - 0.8);
+      const summaryLines = doc.splitTextToSize(sanitizePdfText(sec.summary), USABLE_W - 4);
+      const summaryH = summaryLines.length * style.lineHeight + style.boxPad * 2;
+      ensureSpace(summaryH);
+      if (!dryRun) {
+        doc.setFillColor(250, 248, 242);
+        doc.setDrawColor(213, 207, 192);
+        doc.setLineWidth(0.3);
+        doc.rect(MARGIN_X, y, USABLE_W, summaryH, 'FD');
+        doc.setTextColor(31, 41, 55);
+        doc.text(summaryLines, MARGIN_X + 2, y + style.boxPad + style.lineHeight - 0.6);
+      }
+      y += summaryH + style.itemGap;
     }
-    y += summaryH + style.itemGap + 0.4;
 
-    // Structured Tables inside PDF
+    // Structured Tables inside PDF (Main Study Body at 11pt, spasi 1)
     if (sec.tables && sec.tables.length > 0) {
-      const tblFont = Math.max(5.2, style.fontSize - 0.55);
-      const tblLineH = Math.max(2.15, style.lineHeight - 0.45);
-      const cellPadX = 1.4;
-      const cellPadY = 1.15;
-
       sec.tables.forEach(tbl => {
         if (!tbl.headers || tbl.headers.length === 0) return;
         const colCount = tbl.headers.length;
         let colWidths: number[];
         if (colCount === 4) {
-          colWidths = [35, 53, 53, 47];
+          colWidths = [34, 51, 59, 52]; // total = 196mm
         } else if (colCount === 3) {
-          colWidths = [44, 72, 72];
+          colWidths = [44, 76, 76];
         } else if (colCount === 2) {
-          colWidths = [56, 132];
+          colWidths = [56, 140];
         } else {
           colWidths = Array.from({ length: colCount }, () => USABLE_W / colCount);
         }
 
-        const drawTableHeader = (includeTitle: boolean) => {
+        const drawTableHeader = () => {
           doc.setFont('helvetica', 'bold');
-          doc.setFontSize(tblFont);
+          doc.setFontSize(Math.min(tblFont, 10.4));
+          const hdrLineH = Math.min(tblLineH, 3.85);
           const headerCells = tbl.headers.map((h, i) =>
             doc.splitTextToSize(sanitizePdfText(String(h)), colWidths[i] - cellPadX * 2)
           );
           const maxHeaderLines = Math.max(...headerCells.map(c => c.length), 1);
-          const headerH = maxHeaderLines * tblLineH + cellPadY * 2;
-          const titleH = includeTitle && tbl.title ? tblLineH + 2.0 : 0;
+          const headerH = maxHeaderLines * hdrLineH + cellPadY * 2;
 
           if (!dryRun) {
-            if (titleH > 0 && tbl.title) {
-              doc.setFillColor(36, 40, 48);
-              doc.rect(MARGIN_X, y, USABLE_W, titleH, 'F');
-              doc.setTextColor(255, 216, 77);
-              doc.setFont('helvetica', 'bold');
-              doc.setFontSize(tblFont + 0.2);
-              doc.text(sanitizePdfText(tbl.title), MARGIN_X + 2, y + tblLineH + 0.4, {
-                maxWidth: USABLE_W - 4
-              });
-            }
-            const hy = y + titleH;
             let cx = MARGIN_X;
             headerCells.forEach((lines, i) => {
-              doc.setFillColor(236, 231, 219);
-              doc.setDrawColor(140, 133, 119);
-              doc.setLineWidth(0.28);
-              doc.rect(cx, hy, colWidths[i], headerH, 'FD');
-              doc.setTextColor(17, 24, 39);
+              doc.setFillColor(36, 40, 48);
+              doc.setDrawColor(90, 96, 106);
+              doc.setLineWidth(0.25);
+              doc.rect(cx, y, colWidths[i], headerH, 'FD');
+              doc.setTextColor(255, 216, 77);
               doc.setFont('helvetica', 'bold');
-              doc.setFontSize(tblFont);
-              doc.text(lines, cx + cellPadX, hy + cellPadY + tblLineH - 0.5);
+              doc.setFontSize(Math.min(tblFont, 10.4));
+              doc.text(lines, cx + cellPadX, y + cellPadY + hdrLineH - 0.55);
               cx += colWidths[i];
             });
           }
-          y += titleH + headerH;
+          y += headerH;
         };
 
-        // Measure first row too so header isn't orphaned
+        // Measure header + first row together so table header never orphans
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(tblFont);
+        doc.setFontSize(Math.min(tblFont, 10.4));
+        const hdrLineH = Math.min(tblLineH, 3.85);
         const hCells = tbl.headers.map((h, i) =>
           doc.splitTextToSize(sanitizePdfText(String(h)), colWidths[i] - cellPadX * 2)
         );
-        const estHeaderH = Math.max(...hCells.map(c => c.length), 1) * tblLineH + cellPadY * 2 + (tbl.title ? tblLineH + 2.0 : 0);
-        ensureSpace(estHeaderH + 8);
-        drawTableHeader(true);
+        const estHeaderH = Math.max(...hCells.map(c => c.length), 1) * hdrLineH + cellPadY * 2;
+        ensureSpace(estHeaderH + 9);
+        drawTableHeader();
 
         tbl.rows.forEach((row, rIdx) => {
           const wrappedCells = row.map((cell, cIdx) => {
@@ -475,7 +447,7 @@ function renderSubjectToPdf(
             if (!dryRun) doc.addPage();
             drawPageHeader(false);
             y = PAGE_2_START_Y;
-            drawTableHeader(false);
+            drawTableHeader();
           }
 
           if (!dryRun) {
@@ -490,7 +462,7 @@ function renderSubjectToPdf(
                 doc.setFillColor(248, 245, 236);
               }
               doc.setDrawColor(196, 189, 174);
-              doc.setLineWidth(0.22);
+              doc.setLineWidth(0.2);
               doc.rect(cx, y, cw, rowH, 'FD');
 
               doc.setFont('helvetica', cIdx === 0 ? 'bold' : 'normal');
@@ -498,108 +470,61 @@ function renderSubjectToPdf(
               if (cIdx === 0) {
                 doc.setTextColor(20, 83, 45);
               } else {
-                doc.setTextColor(31, 41, 55);
+                doc.setTextColor(17, 24, 39);
               }
-              doc.text(lines, cx + cellPadX, y + cellPadY + tblLineH - 0.5);
+              doc.text(lines, cx + cellPadX, y + cellPadY + tblLineH - 0.65);
               cx += cw;
             });
           }
           y += rowH;
         });
 
-        y += style.itemGap + 0.6;
+        y += style.itemGap;
       });
     }
 
-    // Key Points
-    sec.keyPoints.forEach(pt => {
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(style.fontSize);
-      const ptLines = doc.splitTextToSize(sanitizePdfText(pt), USABLE_W - 7);
-      const ptH = ptLines.length * style.lineHeight + style.itemGap;
-      ensureSpace(ptH);
-
-      if (!dryRun) {
-        doc.setFillColor(r, g, b);
-        doc.rect(MARGIN_X + 1.5, y + 1.0, 1.5, 1.5, 'F');
-        doc.setTextColor(17, 24, 39);
+    // Legacy fallback for keyPoints/formulas only if non-empty
+    if (sec.keyPoints && sec.keyPoints.length > 0) {
+      sec.keyPoints.forEach(pt => {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(style.fontSize);
-        doc.text(ptLines, MARGIN_X + 5, y + style.lineHeight - 0.6);
-      }
-      y += ptH;
-    });
-
-    // Formulas / Rules Box
-    if (sec.formulasOrRules && sec.formulasOrRules.length > 0) {
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(style.fontSize - 0.2);
-      const ruleWrapped: string[][] = sec.formulasOrRules.map(rule =>
-        doc.splitTextToSize(sanitizePdfText(`- ${rule}`), USABLE_W - 6)
-      );
-      const totalRuleLines = ruleWrapped.reduce((acc, l) => acc + l.length, 0);
-      const ruleBoxH = 4.2 + totalRuleLines * (style.lineHeight - 0.15) + style.boxPad * 1.4;
-      ensureSpace(ruleBoxH);
-
-      if (!dryRun) {
-        doc.setFillColor(239, 246, 255);
-        doc.setDrawColor(29, 78, 216);
-        doc.setLineWidth(0.35);
-        doc.rect(MARGIN_X, y, USABLE_W, ruleBoxH, 'FD');
-
-        doc.setTextColor(30, 64, 175);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(style.fontSize - 0.2);
-        doc.text('Kaidah / Rumus / Aturan Wajib Ingat:', MARGIN_X + 2.5, y + 3.4);
-
-        let ry = y + 3.4 + style.lineHeight - 0.2;
-        doc.setTextColor(30, 58, 138);
-        doc.setFont('helvetica', 'normal');
-        ruleWrapped.forEach(lines => {
-          doc.text(lines, MARGIN_X + 3, ry);
-          ry += lines.length * (style.lineHeight - 0.15);
-        });
-      }
-      y += ruleBoxH + style.itemGap;
+        const ptLines = doc.splitTextToSize(sanitizePdfText(pt), USABLE_W - 6);
+        const ptH = ptLines.length * style.lineHeight + style.itemGap;
+        ensureSpace(ptH);
+        if (!dryRun) {
+          doc.setFillColor(r, g, b);
+          doc.rect(MARGIN_X + 1.2, y + 0.9, 1.3, 1.3, 'F');
+          doc.setTextColor(17, 24, 39);
+          doc.text(ptLines, MARGIN_X + 4.2, y + style.lineHeight - 0.6);
+        }
+        y += ptH;
+      });
     }
 
-    // Thinking Pattern Box
+    // Compact 1-Breath Shortcut strip
     if (sec.thinkingPattern) {
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(style.fontSize - 0.2);
+      const tpFont = Math.min(style.fontSize, 10.2);
+      const tpLineH = Math.min(style.lineHeight, 3.8);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(tpFont);
       const tpLines = doc.splitTextToSize(
-        sanitizePdfText(`Cara Berpikir Cepat Menjawab Soal: ${sec.thinkingPattern}`),
-        USABLE_W - 6
+        sanitizePdfText(`Kunci 1 Napas: ${sec.thinkingPattern}`),
+        USABLE_W - 4
       );
-      const tpH = tpLines.length * (style.lineHeight - 0.1) + style.boxPad * 1.6;
+      const tpH = tpLines.length * tpLineH + style.boxPad * 1.4;
       ensureSpace(tpH);
 
       if (!dryRun) {
         doc.setFillColor(255, 251, 235);
         doc.setDrawColor(180, 83, 9);
-        doc.setLineWidth(0.35);
+        doc.setLineWidth(0.3);
         doc.rect(MARGIN_X, y, USABLE_W, tpH, 'FD');
         doc.setTextColor(120, 53, 15);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(style.fontSize - 0.2);
-        doc.text(tpLines, MARGIN_X + 2.5, y + style.boxPad + style.lineHeight - 1.0);
+        doc.setFontSize(tpFont);
+        doc.text(tpLines, MARGIN_X + 2, y + style.boxPad + tpLineH - 0.85);
       }
       y += tpH + style.itemGap;
-    }
-
-    // Section Verified Sources line
-    if (sec.sources && sec.sources.length > 0) {
-      const srcStr = sec.sources.map(s => `${s.title} (${s.url})`).join(' | ');
-      doc.setFont('helvetica', 'italic');
-      doc.setFontSize(Math.max(5.8, style.fontSize - 1.3));
-      const srcLines = doc.splitTextToSize(sanitizePdfText(`Sumber: ${srcStr}`), USABLE_W - 4);
-      const srcH = srcLines.length * (style.lineHeight - 0.6) + 1.0;
-      ensureSpace(srcH);
-      if (!dryRun) {
-        doc.setTextColor(75, 85, 99);
-        doc.text(srcLines, MARGIN_X + 2, y + style.lineHeight - 1.2);
-      }
-      y += srcH;
     }
 
     y += style.sectionGap;
@@ -607,8 +532,8 @@ function renderSubjectToPdf(
 
   // Optional visual reference strip (Aksara Jawa / Waqaf Arab rendered cleanly via Canvas)
   if (visualStripDataUrl) {
-    const stripH = 22;
-    ensureSpace(stripH + 2);
+    const stripH = 16.5;
+    ensureSpace(stripH + 1.5);
     if (!dryRun) {
       try {
         doc.addImage(visualStripDataUrl, 'PNG', MARGIN_X, y, USABLE_W, stripH);
@@ -616,7 +541,38 @@ function renderSubjectToPdf(
         // ignore
       }
     }
-    y += stripH + 2;
+    y += stripH + 1.5;
+  }
+
+  // Deduplicated Verified Textbook & Article Sources Block once at end of subject
+  const seenUrls = new Set<string>();
+  const allRefs: string[] = [];
+  if (subject.textbookReference?.url) {
+    seenUrls.add(subject.textbookReference.url);
+    allRefs.push(`Buku Kemendikbud/Modul: ${subject.textbookReference.url}`);
+  }
+  subject.materiSections.forEach(sec => {
+    (sec.sources || []).forEach(src => {
+      if (src.url && !seenUrls.has(src.url)) {
+        seenUrls.add(src.url);
+        allRefs.push(`${src.title}: ${src.url}`);
+      }
+    });
+  });
+
+  if (allRefs.length > 0) {
+    doc.setFont('helvetica', 'italic');
+    doc.setFontSize(6.6);
+    const refLines = doc.splitTextToSize(sanitizePdfText(`Rujukan Resmi: ${allRefs.join(' | ')}`), USABLE_W - 2);
+    const refH = refLines.length * 2.55 + 1.0;
+    ensureSpace(refH);
+    if (!dryRun) {
+      doc.setTextColor(55, 65, 81);
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(6.6);
+      doc.text(refLines, MARGIN_X + 1, y + 2.3);
+    }
+    y += refH;
   }
 
   // Draw Footers on pages belonging to this subject
@@ -625,21 +581,21 @@ function renderSubjectToPdf(
     pageNumbers.forEach((pNum, idx) => {
       doc.setPage(pNum);
       doc.setDrawColor(200, 200, 200);
-      doc.setLineWidth(0.25);
-      doc.line(MARGIN_X, PAGE_H - 9, PAGE_W - MARGIN_X, PAGE_H - 9);
+      doc.setLineWidth(0.22);
+      doc.line(MARGIN_X, PAGE_H - 6.8, PAGE_W - MARGIN_X, PAGE_H - 6.8);
       doc.setTextColor(107, 114, 128);
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7);
+      doc.setFontSize(6.8);
       doc.text(
-        sanitizePdfText(`MauPintar Bimbingan Belajar · Materi Siap SAS Kelas 9 · ${subject.name}`),
+        sanitizePdfText(`MauPintar Bimbingan Belajar · Materi Siap SAS Kelas 9 · ${subject.name} (Font ${style.fontSize}pt, Spasi 1)`),
         MARGIN_X,
-        PAGE_H - 4.8
+        PAGE_H - 3.6
       );
       doc.setFont('helvetica', 'bold');
       doc.text(
         `Halaman ${idx + 1} dari ${totalSubPages} (Maks. 2 Hal/Mapel)`,
         PAGE_W - MARGIN_X,
-        PAGE_H - 4.8,
+        PAGE_H - 3.6,
         { align: 'right' }
       );
     });
@@ -653,6 +609,7 @@ export async function buildAllMateriPdfDocument(): Promise<{
   totalPages: number;
   maxPagesPerSubject: number;
   pagesBySubject: Record<string, number>;
+  fontSizesBySubject: Record<string, number>;
 }> {
   const logoImg = await preloadMauPintarLogo();
   const logoDataUrl = imageToDataUrl(logoImg);
@@ -668,6 +625,7 @@ export async function buildAllMateriPdfDocument(): Promise<{
 
   let maxPagesUsed = 1;
   const pagesBySubject: Record<string, number> = {};
+  const fontSizesBySubject: Record<string, number> = {};
 
   SUBJECT_ORDER.forEach((subId, index) => {
     const subject = SUBJECTS[subId];
@@ -680,7 +638,7 @@ export async function buildAllMateriPdfDocument(): Promise<{
     const visualStrip =
       subId === 'jawa' ? aksaraStrip : subId === 'pai' ? waqafStrip : null;
 
-    // Pick the largest readable font tier that strictly fits in <= 2 A4 pages
+    // Pick the largest readable font tier (starting at exact 11pt, spasi 1) that strictly fits in <= 2 A4 pages
     let chosenTier = LAYOUT_TIERS[LAYOUT_TIERS.length - 1];
     for (const tier of LAYOUT_TIERS) {
       const measuredPages = renderSubjectToPdf(
@@ -708,6 +666,7 @@ export async function buildAllMateriPdfDocument(): Promise<{
       false
     );
     pagesBySubject[subId] = usedPages;
+    fontSizesBySubject[subId] = chosenTier.fontSize;
     if (usedPages > maxPagesUsed) {
       maxPagesUsed = usedPages;
     }
@@ -717,7 +676,8 @@ export async function buildAllMateriPdfDocument(): Promise<{
     doc,
     totalPages: doc.getNumberOfPages(),
     maxPagesPerSubject: maxPagesUsed,
-    pagesBySubject
+    pagesBySubject,
+    fontSizesBySubject
   };
 }
 
