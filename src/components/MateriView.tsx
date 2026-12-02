@@ -12,7 +12,8 @@ import {
   Lightbulb,
   Calculator,
   CheckCircle2,
-  Printer
+  Printer,
+  Table as TableIcon
 } from 'lucide-react';
 
 interface MateriViewProps {
@@ -53,6 +54,23 @@ export const MateriView: React.FC<MateriViewProps> = ({
     }
   };
 
+  const formatTablesForSpeech = (secIndex: number): string => {
+    const sec = subject.materiSections[secIndex];
+    if (!sec?.tables || sec.tables.length === 0) return '';
+    return sec.tables
+      .map(tbl => {
+        const rowsText = tbl.rows
+          .map(row =>
+            row
+              .map((cell, idx) => `${tbl.headers[idx] || ''}: ${String(cell)}`)
+              .join('. ')
+          )
+          .join('. ');
+        return `${tbl.title || 'Tabel Ringkasan'}. ${rowsText}`;
+      })
+      .join('. ');
+  };
+
   const handleReadSection = (index: number) => {
     const sec = subject.materiSections[index];
     if (!sec) return;
@@ -62,6 +80,7 @@ export const MateriView: React.FC<MateriViewProps> = ({
     const parts = [
       sec.title,
       sec.summary,
+      formatTablesForSpeech(index),
       sec.keyPoints.join('. '),
       sec.formulasOrRules && sec.formulasOrRules.length > 0
         ? (subjectId === 'english' ? 'Key rules: ' : 'Aturan atau rumus wajib: ') + sec.formulasOrRules.join('. ')
@@ -78,7 +97,7 @@ export const MateriView: React.FC<MateriViewProps> = ({
     soundEngine.unlockAudio();
     soundEngine.playClick();
     const fullText = subject.materiSections
-      .map(sec => `${sec.title}. ${sec.summary}. ${sec.keyPoints.join('. ')}`)
+      .map((sec, idx) => `${sec.title}. ${sec.summary}. ${formatTablesForSpeech(idx)}. ${sec.keyPoints.join('. ')}`)
       .join('. ');
     soundEngine.speak(`${subject.materiTitle}. ${fullText}`, speechLang, true);
   };
@@ -244,20 +263,80 @@ export const MateriView: React.FC<MateriViewProps> = ({
               {sec.summary}
             </p>
 
-            {/* Key Points */}
-            <div className="space-y-2.5">
-              <h3 className="font-pixel text-xs text-[#255917] uppercase tracking-wider">
-                Konsep Kunci & Definisi Wajib
-              </h3>
-              <ul className="space-y-2">
-                {sec.keyPoints.map((pt, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-sm text-[#111827] leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 text-[#3b8526] shrink-0 mt-1" />
-                    <span>{pt}</span>
-                  </li>
+            {/* Structured Comparison / Concept Tables */}
+            {sec.tables && sec.tables.length > 0 && (
+              <div className="space-y-4">
+                {sec.tables.map((tbl, tIdx) => (
+                  <div
+                    key={tIdx}
+                    className="overflow-hidden rounded border-3 border-[#2b2b2b] bg-[#fbf9f4] shadow-[0_3px_0_#181a1f]"
+                  >
+                    <div className="flex items-center gap-2 border-b-2 border-[#2b2b2b] bg-[#242830] px-4 py-2.5 text-white">
+                      <TableIcon className="h-4 w-4 text-[#ffd84d] shrink-0" />
+                      <span className="font-pixel text-xs tracking-wide text-[#ffd84d]">
+                        {tbl.title || `Tabel Ringkasan ${idx + 1}.${tIdx + 1}`}
+                      </span>
+                    </div>
+                    <div className="overflow-x-auto">
+                      <table className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm tabular-nums">
+                        <thead>
+                          <tr className="border-b-2 border-[#8c8577] bg-[#ece7db] text-[#111827]">
+                            {tbl.headers.map((header, hIdx) => (
+                              <th
+                                key={hIdx}
+                                className={`border-r border-[#8c8577] px-3.5 py-2.5 last:border-r-0 font-bold text-xs tracking-wide ${
+                                  hIdx === 0 ? 'w-[20%]' : hIdx === 1 ? 'w-[28%]' : hIdx === 2 ? 'w-[28%]' : 'w-[24%]'
+                                }`}
+                              >
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#d5cfc0]">
+                          {tbl.rows.map((row, rIdx) => (
+                            <tr
+                              key={rIdx}
+                              className={rIdx % 2 === 0 ? 'bg-white' : 'bg-[#f5f2e9]'}
+                            >
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className={`border-r border-[#e0dbce] px-3.5 py-3 align-top last:border-r-0 leading-relaxed ${
+                                    cIdx === 0
+                                      ? 'font-bold text-[#14532d] bg-[#f0fdf4]/60'
+                                      : 'text-[#1f2937] font-normal'
+                                  }`}
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
                 ))}
-              </ul>
-            </div>
+              </div>
+            )}
+
+            {/* Key Points */}
+            {sec.keyPoints && sec.keyPoints.length > 0 && (
+              <div className="space-y-2.5">
+                <h3 className="font-pixel text-xs text-[#255917] uppercase tracking-wider">
+                  Poin Penting Pendukung & Kesiapan SAS
+                </h3>
+                <ul className="space-y-2">
+                  {sec.keyPoints.map((pt, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-sm text-[#111827] leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 text-[#3b8526] shrink-0 mt-1" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Formulas or Rules */}
             {sec.formulasOrRules && sec.formulasOrRules.length > 0 && (

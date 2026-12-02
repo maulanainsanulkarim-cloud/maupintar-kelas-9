@@ -44,12 +44,26 @@ function sanitizePdfText(raw: string): string {
     .replace(/≥/g, '>=')
     .replace(/≤/g, '<=')
     .replace(/≠/g, '!=')
+    .replace(/×/g, 'x')
+    .replace(/÷/g, '/')
+    .replace(/±/g, '+/-')
+    .replace(/°/g, ' derajat')
     .replace(/π/g, 'pi')
     .replace(/ρ/g, 'rho')
     .replace(/Δ/g, 'delta')
+    .replace(/Ω/g, 'ohm')
     .replace(/μ/g, 'mikro')
+    .replace(/α/g, 'alfa')
+    .replace(/β/g, 'beta')
+    .replace(/γ/g, 'gamma')
     .replace(/√/g, 'akar ')
     .replace(/θ/g, 'theta')
+    .replace(/₀/g, '0')
+    .replace(/₁/g, '1')
+    .replace(/₂/g, '2')
+    .replace(/₃/g, '3')
+    .replace(/⁺/g, '+')
+    .replace(/⁻/g, '-')
     .replace(/²/g, '^2')
     .replace(/³/g, '^3')
     .replace(/¹/g, '^1')
@@ -193,12 +207,14 @@ interface LayoutStyle {
 }
 
 const LAYOUT_TIERS: LayoutStyle[] = [
-  { fontSize: 8.6, titleSize: 10.0, lineHeight: 3.7, sectionGap: 3.5, itemGap: 1.4, boxPad: 2.4 },
-  { fontSize: 8.1, titleSize: 9.4, lineHeight: 3.45, sectionGap: 3.0, itemGap: 1.2, boxPad: 2.2 },
-  { fontSize: 7.6, titleSize: 8.9, lineHeight: 3.25, sectionGap: 2.5, itemGap: 1.0, boxPad: 2.0 },
-  { fontSize: 7.2, titleSize: 8.5, lineHeight: 3.05, sectionGap: 2.1, itemGap: 0.9, boxPad: 1.8 },
-  { fontSize: 6.8, titleSize: 8.1, lineHeight: 2.9, sectionGap: 1.8, itemGap: 0.75, boxPad: 1.6 },
-  { fontSize: 6.4, titleSize: 7.7, lineHeight: 2.75, sectionGap: 1.6, itemGap: 0.65, boxPad: 1.4 }
+  { fontSize: 8.4, titleSize: 9.8, lineHeight: 3.6, sectionGap: 3.2, itemGap: 1.3, boxPad: 2.2 },
+  { fontSize: 7.9, titleSize: 9.2, lineHeight: 3.35, sectionGap: 2.8, itemGap: 1.1, boxPad: 2.0 },
+  { fontSize: 7.4, titleSize: 8.7, lineHeight: 3.15, sectionGap: 2.3, itemGap: 0.95, boxPad: 1.8 },
+  { fontSize: 7.0, titleSize: 8.3, lineHeight: 2.95, sectionGap: 1.9, itemGap: 0.85, boxPad: 1.6 },
+  { fontSize: 6.6, titleSize: 7.9, lineHeight: 2.8, sectionGap: 1.6, itemGap: 0.7, boxPad: 1.45 },
+  { fontSize: 6.2, titleSize: 7.5, lineHeight: 2.65, sectionGap: 1.4, itemGap: 0.6, boxPad: 1.3 },
+  { fontSize: 5.8, titleSize: 7.1, lineHeight: 2.5, sectionGap: 1.2, itemGap: 0.5, boxPad: 1.15 },
+  { fontSize: 5.5, titleSize: 6.8, lineHeight: 2.35, sectionGap: 1.0, itemGap: 0.45, boxPad: 1.0 }
 ];
 
 const PAGE_W = 210;
@@ -374,7 +390,126 @@ function renderSubjectToPdf(
       doc.setFontSize(style.fontSize);
       doc.text(summaryLines, MARGIN_X + 2.5, y + style.boxPad + style.lineHeight - 0.8);
     }
-    y += summaryH + style.itemGap + 0.6;
+    y += summaryH + style.itemGap + 0.4;
+
+    // Structured Tables inside PDF
+    if (sec.tables && sec.tables.length > 0) {
+      const tblFont = Math.max(5.2, style.fontSize - 0.55);
+      const tblLineH = Math.max(2.15, style.lineHeight - 0.45);
+      const cellPadX = 1.4;
+      const cellPadY = 1.15;
+
+      sec.tables.forEach(tbl => {
+        if (!tbl.headers || tbl.headers.length === 0) return;
+        const colCount = tbl.headers.length;
+        let colWidths: number[];
+        if (colCount === 4) {
+          colWidths = [35, 53, 53, 47];
+        } else if (colCount === 3) {
+          colWidths = [44, 72, 72];
+        } else if (colCount === 2) {
+          colWidths = [56, 132];
+        } else {
+          colWidths = Array.from({ length: colCount }, () => USABLE_W / colCount);
+        }
+
+        const drawTableHeader = (includeTitle: boolean) => {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(tblFont);
+          const headerCells = tbl.headers.map((h, i) =>
+            doc.splitTextToSize(sanitizePdfText(String(h)), colWidths[i] - cellPadX * 2)
+          );
+          const maxHeaderLines = Math.max(...headerCells.map(c => c.length), 1);
+          const headerH = maxHeaderLines * tblLineH + cellPadY * 2;
+          const titleH = includeTitle && tbl.title ? tblLineH + 2.0 : 0;
+
+          if (!dryRun) {
+            if (titleH > 0 && tbl.title) {
+              doc.setFillColor(36, 40, 48);
+              doc.rect(MARGIN_X, y, USABLE_W, titleH, 'F');
+              doc.setTextColor(255, 216, 77);
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(tblFont + 0.2);
+              doc.text(sanitizePdfText(tbl.title), MARGIN_X + 2, y + tblLineH + 0.4, {
+                maxWidth: USABLE_W - 4
+              });
+            }
+            const hy = y + titleH;
+            let cx = MARGIN_X;
+            headerCells.forEach((lines, i) => {
+              doc.setFillColor(236, 231, 219);
+              doc.setDrawColor(140, 133, 119);
+              doc.setLineWidth(0.28);
+              doc.rect(cx, hy, colWidths[i], headerH, 'FD');
+              doc.setTextColor(17, 24, 39);
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(tblFont);
+              doc.text(lines, cx + cellPadX, hy + cellPadY + tblLineH - 0.5);
+              cx += colWidths[i];
+            });
+          }
+          y += titleH + headerH;
+        };
+
+        // Measure first row too so header isn't orphaned
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(tblFont);
+        const hCells = tbl.headers.map((h, i) =>
+          doc.splitTextToSize(sanitizePdfText(String(h)), colWidths[i] - cellPadX * 2)
+        );
+        const estHeaderH = Math.max(...hCells.map(c => c.length), 1) * tblLineH + cellPadY * 2 + (tbl.title ? tblLineH + 2.0 : 0);
+        ensureSpace(estHeaderH + 8);
+        drawTableHeader(true);
+
+        tbl.rows.forEach((row, rIdx) => {
+          const wrappedCells = row.map((cell, cIdx) => {
+            doc.setFont('helvetica', cIdx === 0 ? 'bold' : 'normal');
+            doc.setFontSize(tblFont);
+            return doc.splitTextToSize(sanitizePdfText(String(cell)), (colWidths[cIdx] || 40) - cellPadX * 2);
+          });
+          const maxLines = Math.max(...wrappedCells.map(c => c.length), 1);
+          const rowH = maxLines * tblLineH + cellPadY * 2;
+
+          if (y + rowH > MAX_Y) {
+            pageInSubject += 1;
+            if (!dryRun) doc.addPage();
+            drawPageHeader(false);
+            y = PAGE_2_START_Y;
+            drawTableHeader(false);
+          }
+
+          if (!dryRun) {
+            let cx = MARGIN_X;
+            wrappedCells.forEach((lines, cIdx) => {
+              const cw = colWidths[cIdx] || 40;
+              if (cIdx === 0) {
+                doc.setFillColor(240, 253, 244);
+              } else if (rIdx % 2 === 0) {
+                doc.setFillColor(255, 255, 255);
+              } else {
+                doc.setFillColor(248, 245, 236);
+              }
+              doc.setDrawColor(196, 189, 174);
+              doc.setLineWidth(0.22);
+              doc.rect(cx, y, cw, rowH, 'FD');
+
+              doc.setFont('helvetica', cIdx === 0 ? 'bold' : 'normal');
+              doc.setFontSize(tblFont);
+              if (cIdx === 0) {
+                doc.setTextColor(20, 83, 45);
+              } else {
+                doc.setTextColor(31, 41, 55);
+              }
+              doc.text(lines, cx + cellPadX, y + cellPadY + tblLineH - 0.5);
+              cx += cw;
+            });
+          }
+          y += rowH;
+        });
+
+        y += style.itemGap + 0.6;
+      });
+    }
 
     // Key Points
     sec.keyPoints.forEach(pt => {

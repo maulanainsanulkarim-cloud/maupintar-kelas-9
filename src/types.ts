@@ -64,6 +64,7 @@ export interface MateriSourceLink {
 export interface MateriSection {
   title: string;
   summary: string;
+  tables?: QuestionTable[];
   keyPoints: string[];
   formulasOrRules?: string[];
   thinkingPattern?: string;
