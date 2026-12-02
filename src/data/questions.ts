@@ -24,27 +24,27 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
             rows: [
               [
                 'Teks Diskusi & Struktur',
-                'Ulasan berimbang isu aktual dari sudut pandang pro dan kontra.',
-                '1. Isu (latar masalah); 2. Argumen Mendukung (Pro) & Menentang (Kontra) + bukti; 3. Simpulan/Rekomendasi jalan tengah.',
-                'Isu AI atau medsos di kelas -> uraikan alasan manfaat (Pro) sekaligus risiko (Kontra).'
+                'Pengertian:\n1. Ulasan berimbang mengenai isu aktual.\n2. Menyajikan dua sudut pandang berbeda secara objektif.',
+                'Struktur Teks:\n1. Isu (latar belakang masalah).\n2. Argumen Mendukung (Pro) & Menentang (Kontra) + bukti.\n3. Simpulan / Rekomendasi jalan tengah.',
+                'Isu tentang penggunaan AI di kelas -> uraikan manfaat (Pro) sekaligus risiko (Kontra) secara adil.'
               ],
               [
                 'Kualitas & Kredibilitas Diskusi',
-                'Kelayakan teks diskusi dinilai dari logika argumen dan sumber sah.',
-                'Sumber tepercaya, data relevan, bebas bias/emosi, pakai kohesi-koherensi & konjungsi perlawanan (namun, sebaliknya).',
-                'Diskusi hanya mengandalkan rumor tanpa fakta riset dinilai berkredibilitas rendah.'
+                'Pengertian:\n1. Tingkat keandalan dan kepercayaan informasi dalam teks.\n2. Ukuran sahih tidaknya argumen penulis.',
+                'Kaidah & Ciri Kredibilitas:\n1. Menggunakan sumber referensi tepercaya dan data riset relevan.\n2. Bebas dari bias emosional.\n3. Menggunakan konjungsi perlawanan (namun, sebaliknya).',
+                'Diskusi yang hanya mengandalkan rumor tanpa rujukan data riset dinilai berkredibilitas rendah.'
               ],
               [
                 'Pantun (4 Baris a-b-a-b)',
-                'Puisi rakyat bertutur lisan berisi nasihat, jenaka, atau teka-teki.',
-                '1 bait 4 larik; 8-12 suku kata/barik; rima silang a-b-a-b; baris 1-2 = Sampiran; baris 3-4 = Isi/pesan.',
+                'Pengertian:\n1. Puisi rakyat bertutur lisan warisan leluhur.\n2. Berisi pesan moral, nasihat, jenaka, atau teka-teki.',
+                'Ciri-ciri:\n1. Terdiri atas 1 bait dengan 4 larik.\n2. Berisi 8-12 suku kata per barik.\n3. Rima akhir berselang a-b-a-b.\n4. Baris 1-2 = Sampiran; Baris 3-4 = Isi/pesan utama.',
                 'Larik 1-2 pengantar rima (sampiran), inti amanat pantun berada di larik 3-4.'
               ],
               [
                 'Syair & Gurindam',
-                'Bentuk puisi lama serumpun pembanding pantun dalam teks rakyat.',
-                'Syair: 4 baris/bait, rima a-a-a-a, SEMUA baris isi (tanpa sampiran). Gurindam: 2 baris/bait, rima a-a, sebab-akibat.',
-                'Syair "Negeri Barbari" seluruh lariknya cerita; Gurindam baris 1 syarat/sebab, baris 2 jawaban/akibat.'
+                'Pengertian:\n1. Syair: Puisi lama bercerita panjang.\n2. Gurindam: Puisi dua baris sebab-akibat.',
+                'Perbedaan Ciri:\n1. Syair: 4 baris/bait, rima a-a-a-a, SEMUA baris berupa isi.\n2. Gurindam: 2 baris/bait, rima a-a, baris 1 sebab/syarat, baris 2 akibat.',
+                'Syair "Negeri Barbari" seluruh lariknya bercerita; Gurindam baris 1 syarat, baris 2 jawaban.'
               ]
             ]
           }
@@ -203,26 +203,26 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
             rows: [
               [
                 'Report Text (Fauna)',
-                'Describes a general animal species using factual science.',
-                '1. General Classification; 2. Description (habitat, diet, body). Uses Simple Present.',
-                'Title "Bekantan" (general species) = Report, NOT Descriptive (1 specific place).'
+                'Meaning:\n1. Describes a general animal species using factual science.\n2. Based on systematic factual research.',
+                'Structure:\n1. General Classification (introduction of species).\n2. Description (habitat, diet, body features). Uses Simple Present Tense.',
+                'Title "Bekantan" (general species) = Report, NOT Descriptive (1 specific landmark).'
               ],
               [
                 'Noun Groups & Has/Have',
-                'Strings adjectives before a noun to detail traits.',
-                'Determiner + Adjectives + Noun. Singular takes "has"; Plural takes "have".',
+                'Meaning:\n1. Modifies a noun with descriptive adjectives to detail animal traits.',
+                'Pattern:\n1. Determiner + Adjectives + Noun.\n2. Singular subject takes "has"; Plural subject takes "have".',
                 '"Bekantan has a reddish-brown long-nosed face." "Orangutans have strong arms."'
               ],
               [
                 'Passive Voice (Present)',
-                'Highlights the object receiving an action.',
-                'Subject + is / am / are + Verb 3 (+ by ...). Match singular (is) vs plural (are).',
+                'Meaning:\n1. Focuses on the object receiving an action rather than the doer.',
+                'Pattern:\n1. Subject + is / am / are + Verb 3 (+ by agent).\n2. Match singular (is) vs plural (are).',
                 '"Bekantan habitats are protected..." vs "Bekantan is categorized..."'
               ],
               [
                 'Asking & Giving Opinions',
-                'Sharing views, agreeing, or disagreeing politely.',
-                'Ask/Give: "In my opinion..."; Agree: "I couldn\'t agree more!"; Disagree: "I\'m afraid I disagree."',
+                'Meaning:\n1. Expressing personal views, agreeing, or disagreeing politely.',
+                'Expressions:\n1. Ask/Give: "In my opinion...", "What do you think?"\n2. Agree: "I couldn\'t agree more!"\n3. Disagree: "I\'m afraid I disagree."',
                 'Trap: "I couldn\'t agree more!" means 100% AGREE, not disagree!'
               ]
             ]
@@ -255,26 +255,26 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
             rows: [
               [
                 'Recount & Connectors',
-                'Retells personal past trips in chronological order.',
-                'Orientation -> Events -> Re-orientation. Connectors: first, then, after that, finally.',
+                'Meaning:\n1. Retells personal past experiences and trips in chronological order.',
+                'Structure:\n1. Orientation -> Events -> Re-orientation.\n2. Connectors: first, then, after that, finally.',
                 '"First we boarded... After that we walked... Finally we went home."'
               ],
               [
                 'Past Continuous + Past',
-                'Long past activity interrupted by a sudden action.',
-                'Ongoing: S + was/were + V-ing (after "while"). Interruption: V2 (after "when").',
+                'Meaning:\n1. Long ongoing past activity interrupted by a sudden action.',
+                'Pattern:\n1. Ongoing: S + was/were + V-ing (after "while").\n2. Interruption: V2 (after "when").',
                 '"While we were taking photos, the boat arrived." (I/he/she + was; you/we/they + were).'
               ],
               [
                 'Reported Statements',
-                'Retells someone\'s statement without quotation marks.',
-                'Past reporting verb (said/told): backshift V1->V2, will->would, shift pronoun & time.',
+                'Meaning:\n1. Retells someone else\'s statement indirectly without quotation marks.',
+                'Rules (Past reporting verb said/told):\n1. Backshift tenses (V1->V2, will->would).\n2. Shift pronouns and time markers.',
                 '"I will go tomorrow" -> She said that she would go the next day.'
               ],
               [
                 'Reported Commands & Qs',
-                'Converts prohibitions & past Yes/No Qs indirectly.',
-                '"Don\'t + V1" -> told [obj] not to + V1. "Did S + V1?" -> asked if S + had + V3.',
+                'Meaning:\n1. Converts direct prohibitions and past Yes/No questions indirectly.',
+                'Rules:\n1. "Don\'t + V1" -> told [obj] not to + V1.\n2. "Did S + V1?" -> asked if S + had + V3.',
                 '"Don\'t litter!" -> told them not to litter. "yesterday" -> "the day before".'
               ]
             ]
@@ -307,33 +307,33 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
             rows: [
               [
                 'Narrative Text & Simple Past',
-                'Folk/fantasy story with conflict and moral values (Timun Mas).',
-                'Orientation -> Complication -> Resolution -> Re-orientation. Simple Past: V2 / did not + V1 / was-were.',
+                'Meaning:\n1. Folk or fantasy story featuring conflict and moral lessons.',
+                'Structure:\n1. Orientation -> Complication -> Resolution -> Re-orientation.\n2. Simple Past: V2 / did not + V1 / was-were.',
                 'Swim->swam; (-) did not build; saying verbs (said/asked). "Villagers were...", "hero was...".'
               ],
               [
                 'Descriptive Text',
-                'Describes one specific landmark vividly (e.g. Lusi Island).',
-                '1. Identification; 2. Description. Simple Present (singular V1-s/es; linking verb is/are).',
+                'Meaning:\n1. Vividly describes one specific landmark or place (e.g. Lusi Island).',
+                'Structure:\n1. Identification -> 2. Description.\n2. Simple Present (singular V1-s/es; linking verb is/are).',
                 'Question: "Does the boat trip take...?" -> Short answer: "Yes, it does."'
               ],
               [
                 'Present Perfect & Markers',
-                'States life experiences with no exact past time.',
-                '(+) S + have/has + V3; (-) have/has not + V3. For + durasi; Since + titik awal; Yet at end of (-)/(?).',
+                'Meaning:\n1. States life experiences without an exact past time reference.',
+                'Pattern:\n1. (+) S + have/has + V3; (-) have/has not + V3.\n2. For + duration; Since + starting point; Yet at end of (-)/(?).',
                 '"Nadia has visited..." | "for fifty years"; "since morning"; "haven\'t arrived yet".'
               ],
               [
                 'Past vs Present Perfect',
-                'Specific finished time vs open life experience.',
-                'Exact past time (last Sunday, yesterday, 2022) -> V2. No exact time / ever / for / since -> have/has + V3.',
+                'Meaning:\n1. Comparing exact finished past time vs open life experience.',
+                'Perbedaan:\n1. Exact past time (last Sunday, yesterday) -> Simple Past (V2).\n2. No exact time / ever / for / since -> Present Perfect (have/has + V3).',
                 '"I visited Lusi last Sunday" (V2) vs "I have visited Lusi twice" (Perfect).'
               ],
               [
                 'Irregular Verbs (V1-V2-V3)',
-                'Key irregular V3 forms after have/has & Passive.',
-                'Memorize high-frequency school exam V3 forms instead of adding -ed.',
-                'sing-sang-sung | win-won-won | wear-wore-worn | write-wrote-written | go-went-gone | see-saw-seen.'
+                'Meaning:\n1. High-frequency irregular verb forms required for Perfect & Passive tenses.',
+                'List Utama:\n1. sing-sang-sung\n2. win-won-won\n3. wear-wore-worn\n4. write-wrote-written\n5. go-went-gone\n6. see-saw-seen.',
+                'Memorize these core exam irregular forms instead of adding -ed.'
               ]
             ]
           }
@@ -384,33 +384,33 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
             rows: [
               [
                 'Struktur Dheskripsi',
-                'Urutan karangan pelukis adat mantu Jawa.',
-                '1. Idhentifikasi (jeneng/papan); 2. Dheskripsi Bagean (rinci ubarampe); 3. Dudutan (amanat).',
-                'Paragraf rinci ubarampe tarub kalebu Dheskripsi Bagean.'
+                'Tegese:\n1. Urutan karangan panyerat deskripsi adat mantu Jawa.\n2. Menggambarkan objek secara rinci.',
+                'Struktur Teks:\n1. Idhentifikasi (jeneng lan papan obyek).\n2. Dheskripsi Bagean (rinci ubarampe lan adicara).\n3. Dudutan (kesimpulan / amanat).',
+                'Paragraf sing maringi katerangan rinci ubarampe tarub kalebu bagean Dheskripsi Bagean.'
               ],
               [
                 'Ubarampe Tarub & Krobongan',
-                'Tetuwuhan simbol donga & papan khusus manten.',
-                'Tebu Wulung = antebing kalbu; Gedhang Raja = watak luhur mulya; Cengkir Gading = suci; Krobongan = senthong tengah.',
-                'Gedhang raja setandan nglambangake watak utama lan mulya.'
+                'Tegese:\n1. Tetuwuhan pralambang donga pangestu.\n2. Papan panggonan khusus temanten.',
+                'Makna Ubarampe:\n1. Tebu Wulung = antebing kalbu.\n2. Gedhang Raja = watak luhur mulya.\n3. Cengkir Gading = tekad suci.\n4. Krobongan = senthong tengah omah.',
+                'Gedhang raja setandan nglambangake pangajab watak utama lan mulya tumrap temanten.'
               ],
               [
                 'Siraman & Midodareni',
-                'Tata cara suci sadurunge akad utawa panggih.',
-                'Urut: Pasang Tarub -> Siraman (nyuwun pangestu) -> Midodareni (wengi sadurunge ijab) -> Ijab.',
-                'Wengi sadurunge akad supaya ayu kados widodari = Midodareni.'
+                'Tegese:\n1. Tata cara suci batin sadurunge akad nikah utawa upacara panggih.',
+                'Urutan Prosesi:\n1. Pasang Tarub & Bleketepe.\n2. Siraman (nyuwun pangestu sepuh).\n3. Midodareni (wengi sadurunge ijab).\n4. Akad Nikah.',
+                'Wengi sadurunge ijab supaya calon penganten putri ayu kados widodari diarani Midodareni.'
               ],
               [
                 'Balangan Gantal & Wiji Dadi',
-                'Wiwitane prosesi Panggih temanten kakung-putri.',
-                'Balangan Gantal = uncalan suruh katresnan; Wiji Dadi = kakung ngidak endhog banjur putri mijiki sikil.',
-                'Ciri khas Wiji Dadi: ngidak endhog pitik nganti pecah.'
+                'Tegese:\n1. Wiwitane prosesi Upacara Panggih temanten kakung lan putri.',
+                'Urutan Makna:\n1. Balangan Gantal = uncalan suruh pratandha sih katresnan.\n2. Wiji Dadi = kakung ngidak endhog pitik nganti pecah banjur putri mijiki sikil kakung.',
+                'Ciri khas adicara Wiji Dadi yaiku ngidak endhog pitik nganti pecah.'
               ],
               [
                 'Sinduran, Kacar-Kucur, Dulangan',
-                'Puncak adicara Panggih lan nyuwun pangestu.',
-                'Sinduran -> Kacar-Kucur/Tampa Kaya (nuang beras kuning/dhuwit = nafkah) -> Dulangan (suap) -> Sungkeman.',
-                'Kacar-Kucur lambang tanggung jawab nafkah kulawarga.'
+                'Tegese:\n1. Puncak adicara Panggih kanggo nyuwun berkah lan kerukunan.',
+                'Urutan Adicara:\n1. Sinduran (slendhang kabungkus pundhak).\n2. Kacar-Kucur / Tampa Kaya (nuang beras kuning lan dhuwit).\n3. Dulangan (suap-suapan).\n4. Sungkeman.',
+                'Kacar-Kucur nglambangake tanggung jawab kakung marang kulawarga.'
               ]
             ]
           }
@@ -434,32 +434,32 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
             rows: [
               [
                 'Tembang Dhandhanggula',
-                'Macapat watak luwes, manis, lan nyenengake ati.',
-                '10 Gatra: 10i, 10a, 8e, 7u, 9i, 7a, 6u, 8a, 12i, 7a. Nggancarake diawali negesi tembung angel; Sandi Asma = jeneng ing awal.',
-                'Gatra ka-1 guru wilangane 10 lan guru lagune "i" (10i).'
+                'Tegese:\n1. Tembang macapat kanthi watak luwes, manis, lan nyenengake ati.\n2. Digunakake kanggo medhar pitutur.',
+                'Paugeran Macapat:\n1. Cacah gatra: 10 gatra saben bait.\n2. Guru Wilangan & Lagu: 10i, 10a, 8e, 7u, 9i, 7a, 6u, 8a, 12i, 7a.\n3. Sandi Asma = jeneng ing awal.',
+                'Gatra ka-1 tembang Dhandhanggula nduweni guru wilangan 10 lan guru lagu "i" (10i).'
               ],
               [
                 'Serat Tripama (Mangkunegara IV)',
-                '3 patuladhan kaprajuritan lan setya bela negara.',
-                '1. Patih Suwanda (Tri Prakara: Guna-Kaya-Purun); 2. Kumbakarna (bela tanah air); 3. Adipati Karna (setya janji).',
-                'Mbela negara dudu mbela ratu angkara = watak Kumbakarna.'
+                'Tegese:\n1. Piwulang telung patuladhan kaprajuritan lan setya bela negara kinarya sesembahan.',
+                'Telung Tokoh Tripama:\n1. Patih Suwanda (Guna - Kaya - Purun).\n2. Kumbakarna (bela tanah air mbelani praja).\n3. Adipati Karna (setya janji marang sing mbarwemi).',
+                'Mbela negara dudu mbela ratu angkara = watak lan piwulang Kumbakarna.'
               ],
               [
                 'Basa Rinengga: Saroja & Entar',
-                'Tembung panggabung lan kiasan pengindah ukara.',
-                'Saroja = 2 tembung padha tegese kanggo mbangetake; Entar = tembung kiasan dudu teges salugune.',
+                'Tegese:\n1. Basa kang dipun-rengga utawa dipun-paesan supados endah lan ngresepake.',
+                'Jinise Basa Rinengga:\n1. Tembung Saroja = 2 tembung padha tegese digabung kanggo mbangetake.\n2. Tembung Entar = tembung kiasan (dudu teges salugune).',
                 'Saroja: andhap asor, babak bundhas. Entar: dawa tangane (nyolong).'
               ],
               [
                 'Pepindhan, Paribasan, Purwakanthi',
-                'Mbandingake sifat, pepatah lugas, lan rima swara.',
-                'Pepindhan = "kaya/lir/pindha"; Paribasan = ajeg teges lugas; Purwakanthi = swara (vokal), sastra (konsonan), lumaksita.',
-                'Pepindhan: "Polahe kaya gabah diinteri" (repot banget).'
+                'Tegese:\n1. Ukuran perumpamaan, unen-unen ajeg, lan rima swara basa Jawa.',
+                'Kaidah:\n1. Pepindhan = nganggo "kaya/lir/pindha".\n2. Paribasan = teges lugas tanpa pepindhan.\n3. Purwakanthi = runtute swara (vokal/sastra/lumaksita).',
+                'Pepindhan: "Polahe kaya gabah diinteri" (tegese obah ora tau mandheg).'
               ],
               [
                 '4 Jenis Cangkriman',
-                'Unen-unen bedhekan (teka-teki) khas Jawa.',
-                '1. Wancahan (singkatan); 2. Pepindhan (perumpamaan); 3. Blenderan (plesetan); 4. Sinawung tembang (Pocung).',
+                'Tegese:\n1. Unen-unen sing wujud batangan utawa teka-teki sing kudu dibatang.',
+                'Sekawan Jinise Cangkriman:\n1. Wancahan (wujud singkatan utawa wanda diwangkas).\n2. Pepindhan (ngumpamakake barang).\n3. Blenderan (plesetan sing ngapusi).\n4. Sinawung Tembang (dilagokake ing macapat Pocung).',
                 'Pakboletus (tapak kebo lelene satus) = Wancahan; sega sekepel dirubung tinggi = Pepindhan (salak).'
               ]
             ]
@@ -488,33 +488,33 @@ export const SUBJECTS: Record<SubjectId, SubjectInfo> = {
             rows: [
               [
                 'Aksara Swara (A I U E O)',
-                'Vokal mandhiri kanggo tembung asing utawa sasi.',
-                'ORA kena dadi pasangan lan ORA kena sandhangan swara.',
+                'Tegese:\n1. Aksara vokal mandhiri kanggo nulisake tembung manca utawa sasi.',
+                'Aturan Penulisan:\n1. ORA kena dadi pasangan.\n2. ORA kena sandhangan swara.',
                 'Agustus = ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀, Oktober = ꦎꦏ꧀ꦠꦺꦴꦧꦼꦂ.'
               ],
               [
                 'Aksara Rekan (Cecak 3)',
-                'Aksara serapan Arab/asing sing ora ana ing Carakan.',
-                'Kha, Dza, Fa/Va, Za, Gha — nganggo titik telu ing ndhuwur aksara.',
-                'zakat (ꦗ꦳ꦏꦠ꧀) lan fitrah (ꦥ꦳ꦶꦠꦿꦃ).'
+                'Tegese:\n1. Aksara kang dienggo nyerat tembung serapan basa Arab utawa asing.',
+                'Aturan Penulisan:\n1. Kha, Dza, Fa/Va, Za, Gha.\n2. Diwenehi tandha cecak telu ing ndhuwur aksara dasare.',
+                'zakat (ꦗ꦳ꦏꦠ꧀) lan fitrah (ꦥ꦳ꦶꦠꦿꦃ) nggunakake Aksara Rekan Za lan Fa.'
               ],
               [
                 'Aksara Murda (8 Huruf)',
-                'Pengganti huruf kapital kanggo kutha, gelar, tokoh.',
-                'Na, Ka, Ta, Sa, Pa, Nya, Ga, Ba — cukup 1 murda ing ngarep dhewe.',
-                'Surabaya = ꦯꦸꦫꦧꦪ, Sidoarjo = ꦯꦶꦢꦺꦴꦲꦂꦗ.'
+                'Tegese:\n1. Aksara khusus kanggo ngajeni (kaya huruf kapital) nulis jeneng kutha, gelar, tokoh.',
+                'Aturan Penulisan:\n1. Na, Ka, Ta, Sa, Pa, Nya, Ga, Ba.\n2. Cukup ditulis siji ing ngarep dhewe saben tembung.',
+                'Surabaya = ꦯꦸꦫꦧꦪ, Sidoarjo = ꦯꦶꦢꦺꦴꦲꦂꦗ (nggunakake Sa Murda).'
               ],
               [
                 'Angka & Sandhangan',
-                'Panulisan angka Jawa, vokal, lan sigeg wanda.',
-                'Angka wajib diapit Pada Pangkat (꧇...꧇). Swara: wulu(i), suku(u), taling(e), pepet(e), taling tarung(o). Panyigeg: wignyan(-h), layar(-r), cecak(-ng), pangkon.',
+                'Tegese:\n1. Angka Jawa lan sandhangan panyigeg wanda sarta swara.',
+                'Aturan Baku:\n1. Angka Jawa wajib diapit Pada Pangkat (꧇...꧇).\n2. Sandhangan Swara: wulu(i), suku(u), taling(e), pepet(e), taling tarung(o).\n3. Panyigeg: wignyan(-h), layar(-r), cecak(-ng), pangkon.',
                 '17 Agustus 1945 diapit Pada Pangkat. Mati "-ng"=Cecak; "-r"=Layar; "-h"=Wignyan.'
               ],
               [
                 'Ramayana & Krama Alus',
-                'Wiracarita Empu Walmiki lan basa pakurmatan.',
-                'Ramayana (Walmiki) vs Mahabharata (Wiyasa). Tokoh: Kumbakarna, Wibisana, Anoman.',
-                'Krama Alus: lunga->tindak, teka->rawuh, mangan->dhahar, ngomong->dhawuh, turu->sare, marang->dhateng.'
+                'Tegese:\n1. Wiracarita agung karya Empu Walmiki lan unggah-ungguh basa.',
+                'Kaidah Kunci:\n1. Ramayana (Walmiki) vs Mahabharata (Wiyasa).\n2. Krama Alus digunakake marang wong sing luwih tuwa utawa kinurmatan.',
+                'Krama Alus: lunga->tindak, teka->rawuh, mangan->dhahar, ngomong->dhawuh, turu->sare.'
               ]
             ]
           }
